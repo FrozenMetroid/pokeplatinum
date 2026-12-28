@@ -116,7 +116,7 @@ BOOL ScrCmd_CheckHasPartner(ScriptContext *ctx)
 BOOL ScrCmd_SetHasPartner(ScriptContext *ctx)
 {
     SystemFlag_SetHasPartner(SaveData_GetVarsFlags(ctx->fieldSystem->saveData));
-    Party_HealAllMembers(SaveData_GetParty(ctx->fieldSystem->saveData))
+    Party_HealAllMembers(SaveData_GetParty(ctx->fieldSystem->saveData));
     return FALSE;
 }
 

@@ -38,7 +38,6 @@
             [0, "MOVE_MACH_PUNCH"],
             [1, "MOVE_ABSORB"],
             [1, "MOVE_TACKLE"],
-            [1, "MOVE_SPORE"],
             [1, "MOVE_STUN_SPORE"],
             [1, "MOVE_POISON_POWDER"],
             [1, "MOVE_LEECH_SEED"],
@@ -54,7 +53,8 @@
             [33, "MOVE_SEED_BOMB"],
             [37, "MOVE_MIND_READER"],
             [41, "MOVE_SKY_UPPERCUT"],
-            [45, "MOVE_GIGA_DRAIN"],
+            [44, "MOVE_GIGA_DRAIN"],
+            [48, "MOVE_SPORE"],
             [51, "MOVE_CLOSE_COMBAT"],
             [56, "MOVE_DYNAMIC_PUNCH"]
         ],
