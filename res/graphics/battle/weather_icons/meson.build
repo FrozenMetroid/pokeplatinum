@@ -18,4 +18,6 @@ battle_sprites += [
     preserve_path_from: base_directory,
     extra_args: [ '-bitdepth', '4', '-clobbersize' ],
   ),
+
+  ncer_lz_gen.process(files('cell.json'), preserve_path_from: base_directory),
 ]

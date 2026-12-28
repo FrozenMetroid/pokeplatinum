@@ -14,6 +14,7 @@
 #include "struct_defs/struct_020127E8.h"
 
 #include "battle/battle_display.h"
+#include "battle/battle_lib.h"
 #include "battle/battle_system.h"
 #include "battle/move_display_info.h"
 #include "battle/ov16_0226DB7C.h"
@@ -58,6 +59,22 @@
 #include "type_icon.h"
 #include "unk_02012744.h"
 #include "unk_0208C098.h"
+
+#include "res/graphics/battle/sprites.naix"
+
+// these are arbitrary numbers to keep track of graphics -- same numbers as HGE
+#define WEATHER_ICON_CHAR_RESOURCE_ID 22056
+#define WEATHER_ICON_PLTT_RESOURCE_ID 22057
+#define WEATHER_ICON_CELL_RESOURCE_ID 22058
+#define WEATHER_ICON_ANIM_RESOURCE_ID 22059
+
+// these are the coordinates on the screen
+#define WEATHER_ICON_X 222
+#define WEATHER_ICON_Y 6
+
+// this is the animation index to use for the weather icon
+// we're gonna reuse the pokemon icon animation because why not
+#define WEATHER_ICON_ANIM 4
 
 typedef struct {
     UnkStruct_ov16_02268A14 *unk_00;
@@ -245,6 +262,8 @@ typedef struct UnkStruct_ov16_02268A14_t {
         u8 unk_05;
         u8 unk_06;
     } unk_6C4;
+    ManagedSprite *weatherIcon;
+    SysTask *weatherIconTask;
 } UnkStruct_ov16_02268A14_t;
 
 typedef struct {
@@ -289,6 +308,8 @@ static int ov16_0226A318(UnkStruct_ov16_02268A14 *param0, int param1, int param2
 static int ov16_0226A3F4(UnkStruct_ov16_02268A14 *param0, int param1, int param2);
 static void ov16_022699AC(UnkStruct_ov16_02268A14 *param0, int param1, int param2);
 static void DrawMoveTypeIcons(UnkStruct_ov16_02268A14 *param0);
+static void CreateWeatherIcon(UnkStruct_ov16_02268A14 *param0);
+static void DeleteWeatherIcon(UnkStruct_ov16_02268A14 *param0);
 static void ov16_0226AFF4(UnkStruct_ov16_02268A14 *param0);
 static void ov16_0226B028(UnkStruct_ov16_02268A14 *param0);
 static void ov16_0226B2BC(SysTaskFunc param0, UnkStruct_ov16_02268A14 *param1);
@@ -1904,6 +1925,7 @@ static void ov16_02269938(UnkStruct_ov16_02268A14 *param0, int param1, int param
     sub_020129D0(param0->unk_4CC[2].unk_00, 0);
 }
 
+// this is related to drawing the Fight screen graphics because DrawMoveTypeIcons is here
 static void ov16_022699AC(UnkStruct_ov16_02268A14 *param0, int param1, int param2)
 {
     UnkStruct_ov16_02260C00 *v0;
@@ -1921,6 +1943,7 @@ static void ov16_022699AC(UnkStruct_ov16_02268A14 *param0, int param1, int param
     v3 = ov16_0226ABD4(param0, v0->unk_10);
 
     DrawMoveTypeIcons(param0);
+    CreateWeatherIcon(param0);
 
     {
         ov16_0226A98C(param0, &param0->unk_4CC[0], NULL, FONT_SUBSCREEN, TEXT_COLOR(7, 8, 9), 3, 20023, 64, 46, 1, &v3->unk_28[0]);
@@ -2913,6 +2936,86 @@ static void DrawMoveTypeIcons(UnkStruct_ov16_02268A14 *param0)
     }
 }
 
+static void CreateWeatherIcon(UnkStruct_ov16_02268A14 *param0)
+{
+    BattleSystem *battleSys = param0->battleSys;
+    u32 mask = BattleContext_Get(battleSys, BattleSystem_GetBattleContext(battleSys), BATTLECTX_FIELD_CONDITIONS_MASK, 0);
+    int charFile, paletteFile;
+
+    if (mask & FIELD_CONDITION_RAINING) {
+        charFile = weather_icons_rain_NCGR_lz;
+        paletteFile = weather_icons_rain_NCLR;
+    } else if (mask & FIELD_CONDITION_SUNNY) {
+        charFile = weather_icons_sun_NCGR_lz;
+        paletteFile = weather_icons_sun_NCLR;
+    } else if (mask & FIELD_CONDITION_SANDSTORM) {
+        charFile = weather_icons_sandstorm_NCGR_lz;
+        paletteFile = weather_icons_sandstorm_NCLR;
+    } else if (mask & FIELD_CONDITION_HAILING) {
+        charFile = weather_icons_hail_NCGR_lz;
+        paletteFile = weather_icons_hail_NCLR;
+    } else if (mask & FIELD_CONDITION_DEEP_FOG) {
+        charFile = weather_icons_fog_NCGR_lz;
+        paletteFile = weather_icons_fog_NCLR;
+    } else {
+        return;
+    }
+
+    SpriteSystem *spriteSys = BattleSystem_GetSpriteSystem(battleSys);
+    SpriteManager *spriteMan = BattleSystem_GetSpriteManager(battleSys);
+    NARC *narc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ, HEAP_ID_BATTLE);
+    SpriteTemplate spriteTemplate = {
+        .x = WEATHER_ICON_X,
+        .y = WEATHER_ICON_Y,
+        .animIdx = WEATHER_ICON_ANIM,
+        .priority = 100,
+        .vramType = NNS_G2D_VRAM_TYPE_2DSUB,
+        .resources = {
+            WEATHER_ICON_CHAR_RESOURCE_ID,
+            WEATHER_ICON_PLTT_RESOURCE_ID,
+            WEATHER_ICON_CELL_RESOURCE_ID,
+            WEATHER_ICON_ANIM_RESOURCE_ID,
+            SPRITE_RESOURCE_NONE,
+            SPRITE_RESOURCE_NONE,
+        },
+        .bgPriority = 1,
+    };
+
+    SpriteSystem_LoadCharResObjFromOpenNarc(spriteSys, spriteMan, narc, charFile, TRUE, NNS_G2D_VRAM_TYPE_2DSUB, WEATHER_ICON_CHAR_RESOURCE_ID);
+    SpriteSystem_LoadPaletteBufferFromOpenNarc(BattleSystem_GetPaletteData(battleSys), PLTTBUF_SUB_OBJ, spriteSys, spriteMan, narc, paletteFile, FALSE, 1, NNS_G2D_VRAM_TYPE_2DSUB, WEATHER_ICON_PLTT_RESOURCE_ID);
+    SpriteSystem_LoadCellResObjFromOpenNarc(spriteSys, spriteMan, narc, weather_icons_cell_NCER_lz, TRUE, WEATHER_ICON_CELL_RESOURCE_ID);
+    
+    // reuse the animation from the pokemon icons
+    // we're gonna use the fourth one in the animation, so that's why WEATHER_ICON_ANIM is 4
+    SpriteSystem_LoadAnimResObj(spriteSys, spriteMan, NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON, PokeIcon32KAnimationFileIndex(), FALSE, WEATHER_ICON_ANIM_RESOURCE_ID);
+    NARC_dtor(narc);
+
+    param0->weatherIcon = SpriteSystem_NewSprite(spriteSys, spriteMan, &spriteTemplate);
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param0->weatherIcon, WEATHER_ICON_X, WEATHER_ICON_Y, (192 + 80) << FX32_SHIFT);
+
+    // the following is pulling from ov16_0226A7A4's implementation of the party icons on the Fight button
+    ManagedSprite_TickFrame(param0->weatherIcon);
+    param0->weatherIconTask = SysTask_Start(ov16_0226A928, param0->weatherIcon, 1300);
+}
+
+static void DeleteWeatherIcon(UnkStruct_ov16_02268A14 *param0)
+{
+    if (param0->weatherIcon == NULL) {
+        return;
+    }
+
+    SpriteManager *spriteMan = BattleSystem_GetSpriteManager(param0->battleSys);
+
+    SysTask_Done(param0->weatherIconTask);
+    param0->weatherIconTask = NULL;
+    Sprite_DeleteAndFreeResources(param0->weatherIcon);
+    param0->weatherIcon = NULL;
+    SpriteManager_UnloadCharObjById(spriteMan, WEATHER_ICON_CHAR_RESOURCE_ID);
+    SpriteManager_UnloadPlttObjById(spriteMan, WEATHER_ICON_PLTT_RESOURCE_ID);
+    SpriteManager_UnloadCellObjById(spriteMan, WEATHER_ICON_CELL_RESOURCE_ID);
+    SpriteManager_UnloadAnimObjById(spriteMan, WEATHER_ICON_ANIM_RESOURCE_ID);
+}
+
 static void ov16_0226AFF4(UnkStruct_ov16_02268A14 *param0)
 {
     int i;
@@ -3000,8 +3103,10 @@ static void ov16_0226B1C4(UnkStruct_ov16_02268A14 *param0, int param1, int param
     }
 }
 
+// seems to clean up the graphics on the bottom screen when changing windows
 static void ov16_0226B1E8(UnkStruct_ov16_02268A14 *param0)
 {
+    DeleteWeatherIcon(param0);
     ov16_0226AFF4(param0);
     ov16_0226B028(param0);
     ov16_0226AAC0(param0);
