@@ -12,7 +12,7 @@ VeilstoneCityPrizeExchange_Receptionist:
     PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
-    SetVar VAR_MAP_LOCAL_1, 19
+    SetVar VAR_MAP_LOCAL_1, 15 // number of prizes
     Message VeilstoneCityPrizeExchange_Text_ExchangeCoinsForPrizes
     ShowCoins 21, 1
     SetVar VAR_0x8005, 0

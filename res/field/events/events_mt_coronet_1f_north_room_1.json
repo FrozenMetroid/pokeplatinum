@@ -224,7 +224,7 @@
         },
         {
             "id": "LOCALID_ITEM_TM69",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
+            "graphics_id": "OBJ_EVENT_GFX_YELLOW_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM69",
@@ -254,7 +254,7 @@
         },
         {
             "id": "LOCALID_ITEM_TM02",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
+            "graphics_id": "OBJ_EVENT_GFX_YELLOW_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM02",

@@ -470,6 +470,7 @@ mmodel_files = files(
     'mmodel_00000468.bin',
     'mmodel_00000469.bin',
     'mmodel_00000470.bin',
+    'mmodel_00000471.bin',
 )
 
 mmodel_files_targets = []
