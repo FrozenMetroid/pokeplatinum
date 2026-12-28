@@ -12,7 +12,7 @@
         {
             "species": "SPECIES_MANKEY",
             "form": 0,
-            "level": 24,
+            "level": 25,
             "item": null,
             "moves": [
                 "MOVE_KARATE_CHOP",
@@ -26,7 +26,7 @@
         {
             "species": "SPECIES_MACHOP",
             "form": 0,
-            "level": 25,
+            "level": 26,
             "item": null,
             "moves": [
                 "MOVE_SEISMIC_TOSS",
@@ -41,7 +41,7 @@
         {
             "species": "SPECIES_MAKUHITA",
             "form": 0,
-            "level": 25,
+            "level": 26,
             "item": null,
             "moves": [
                 "MOVE_STRENGTH",

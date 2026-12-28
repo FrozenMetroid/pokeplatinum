@@ -8389,6 +8389,9 @@ int BattleContext_Get(BattleSystem *battleSys, BattleContext *battleCtx, enum Ba
 
     case BATTLECTX_NEXT_CONTROL_COMMAND:
         return battleCtx->commandNext;
+
+    case BATTLECTX_FIELD_CONDITIONS_MASK:
+        return battleCtx->fieldConditionsMask;
     }
 
     GF_ASSERT(FALSE);

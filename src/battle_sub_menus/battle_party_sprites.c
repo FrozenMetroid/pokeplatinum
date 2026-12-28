@@ -5,6 +5,7 @@
 
 #include "applications/party_menu/main.h"
 #include "applications/pokemon_summary_screen/main.h"
+#include "battle/battle_lib.h"
 #include "battle/battle_system.h"
 #include "battle/ov16_0226DB7C.h"
 #include "battle/struct_ov16_0226DC24_decl.h"
@@ -24,8 +25,10 @@
 #include "type_icon.h"
 #include "unk_0208C098.h"
 
-#define SPRITE_MANAGER_CHAR_RESOURCE_CAPACITY       18
-#define SPRITE_MANAGER_PLTT_RESOURCE_CAPACITY       6
+#include "res/graphics/battle/sprites.naix"
+
+#define SPRITE_MANAGER_CHAR_RESOURCE_CAPACITY       19
+#define SPRITE_MANAGER_PLTT_RESOURCE_CAPACITY       7
 #define SPRITE_MANAGER_CELL_RESOURCE_CAPACITY       6
 #define SPRITE_MANAGER_ANIM_RESOURCE_CAPACITY       6
 #define SPRITE_MANAGER_MULTI_CELL_RESOURCE_CAPACITY 0
@@ -77,6 +80,9 @@
 #define CURSOR_CELL_RESOURCE_ID 45068
 #define CURSOR_ANIM_RESOURCE_ID 45068
 
+#define WEATHER_ICON_CHAR_RESOURCE_ID 45081
+#define WEATHER_ICON_PLTT_RESOURCE_ID 45069
+
 #define LEARN_MOVE_SCREEN_CURSOR_ENABLED_POSITIONS_MASK                    (1 << BATTLE_LEARN_MOVE_SCREEN_BUTTON_MOVE_1 | 1 << BATTLE_LEARN_MOVE_SCREEN_BUTTON_MOVE_2 | 1 << BATTLE_LEARN_MOVE_SCREEN_BUTTON_MOVE_3 | 1 << BATTLE_LEARN_MOVE_SCREEN_BUTTON_MOVE_4 | 1 << BATTLE_LEARN_MOVE_SCREEN_BUTTON_MOVE_TO_LEARN | 1 << BATTLE_LEARN_MOVE_SCREEN_BUTTON_CANCEL)
 #define LEARN_MOVE_SCREEN_WITH_CONTEST_STATS_CURSOR_ENABLED_POSITIONS_MASK (LEARN_MOVE_SCREEN_CURSOR_ENABLED_POSITIONS_MASK | 1 << BATTLE_LEARN_MOVE_SCREEN_BUTTON_CONTEST_STATS)
 
@@ -115,6 +121,7 @@ static void DrawContestStatMovesSprites(BattleParty *battleParty);
 static void DrawContestStatSprites(BattleParty *battleParty);
 static void InitializeCursor(BattleParty *battleParty);
 static void CleanupCursor(BattleParty *battleParty);
+static void LoadBattleMenuSpriteData(BattleParty *battleParty);
 
 static const SpriteResourcesAndPriority sBattlePartySpriteResourcesAndPriority[] = {
     { .charResID = HELD_ITEMS_CHAR_RESOURCE_ID, .plttResID = HELD_ITEMS_PLTT_RESOURCE_ID, .cellResID = HELD_ITEMS_CELL_RESOURCE_ID, .animResID = HELD_ITEMS_ANIM_RESOURCE_ID, .priority = 0 },
@@ -294,6 +301,7 @@ void BattlePartySprites_InitializeSprites(BattleParty *battleParty)
     LoadTypesAndMovesSpriteData(battleParty);
     LoadHeldMailSpriteData(battleParty);
     LoadContestStatsSpriteData(battleParty);
+    LoadBattleMenuSpriteData(battleParty);
     InitializeSprites(battleParty);
     InitializeCursor(battleParty);
     GXLayers_EngineBToggleLayers(GX_PLANEMASK_OBJ, TRUE);
@@ -326,6 +334,39 @@ static void LoadPartyPokemonSpriteData(BattleParty *battleParty)
             SpriteSystem_LoadCharResObjFromOpenNarc(spriteSystem, battleParty->spriteManager, narc, PokeIconSpriteIndex(SPECIES_NONE, FALSE, 0), FALSE, NNS_G2D_VRAM_TYPE_2DSUB, PARTY_POKEMON_CHAR_RESOURCE_ID_OFFSET + i);
         }
     }
+
+    NARC_dtor(narc);
+}
+
+static void LoadBattleMenuSpriteData(BattleParty *battleParty)
+{
+    BattleSystem *battleSys = battleParty->context->battleSys;
+    u32 mask = BattleContext_Get(battleSys, BattleSystem_GetBattleContext(battleSys), BATTLECTX_FIELD_CONDITIONS_MASK, 0);
+    int charFile, paletteFile;
+
+    if (mask & FIELD_CONDITION_RAINING) {
+        charFile = weather_icons_rain_NCGR_lz;
+        paletteFile = weather_icons_rain_NCLR;
+    } else if (mask & FIELD_CONDITION_SUNNY) {
+        charFile = weather_icons_sun_NCGR_lz;
+        paletteFile = weather_icons_sun_NCLR;
+    } else if (mask & FIELD_CONDITION_SANDSTORM) {
+        charFile = weather_icons_sandstorm_NCGR_lz;
+        paletteFile = weather_icons_sandstorm_NCLR;
+    } else if (mask & FIELD_CONDITION_HAILING) {
+        charFile = weather_icons_hail_NCGR_lz;
+        paletteFile = weather_icons_hail_NCLR;
+    } else if (mask & FIELD_CONDITION_DEEP_FOG) {
+        charFile = weather_icons_fog_NCGR_lz;
+        paletteFile = weather_icons_fog_NCLR;
+    } else {
+        return;
+    }
+
+    SpriteSystem *spriteSystem = BattleSystem_GetSpriteSystem(battleSys);
+    NARC *narc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ, battleParty->context->heapID);
+    SpriteSystem_LoadCharResObjFromOpenNarc(spriteSystem, battleParty->spriteManager, narc, charFile, TRUE, NNS_G2D_VRAM_TYPE_2DSUB, WEATHER_ICON_CHAR_RESOURCE_ID);
+    SpriteSystem_LoadPaletteBufferFromOpenNarc(battleParty->palette, PLTTBUF_SUB_OBJ, spriteSystem, battleParty->spriteManager, narc, paletteFile, FALSE, 1, NNS_G2D_VRAM_TYPE_2DSUB, WEATHER_ICON_PLTT_RESOURCE_ID);
 
     NARC_dtor(narc);
 }

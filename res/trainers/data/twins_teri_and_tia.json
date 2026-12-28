@@ -10,7 +10,7 @@
         {
             "species": "SPECIES_TOGETIC",
             "form": 0,
-            "level": 23,
+            "level": 24,
             "item": null,
             "moves": [
                 "MOVE_GUST",
@@ -24,7 +24,7 @@
         {
             "species": "SPECIES_CLEFAIRY",
             "form": 0,
-            "level": 23,
+            "level": 24,
             "item": null,
             "moves": [
                 "MOVE_METRONOME",

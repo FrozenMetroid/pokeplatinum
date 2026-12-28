@@ -35,20 +35,6 @@
             ],
             "iv_scale": 30,
             "ball_seal": 0
-        },
-        {
-            "species": "SPECIES_GLIGAR",
-            "form": 0,
-            "level": 21,
-            "item": null,
-            "moves": [
-                "MOVE_AERIAL_ACE",
-                "MOVE_POISON_STING",
-                "MOVE_FURY_CUTTER",
-                "MOVE_SAND_TOMB"
-            ],
-            "iv_scale": 30,
-            "ball_seal": 0
         }
     ],
     "messages": [

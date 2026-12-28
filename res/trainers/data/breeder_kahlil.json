@@ -11,7 +11,7 @@
         {
             "species": "SPECIES_ELEKID",
             "form": 0,
-            "level": 23,
+            "level": 24,
             "item": null,
             "moves": [
                 "MOVE_SPARK",
@@ -25,7 +25,7 @@
         {
             "species": "SPECIES_MAGBY",
             "form": 0,
-            "level": 23,
+            "level": 24,
             "item": null,
             "moves": [
                 "MOVE_FIRE_SPIN",

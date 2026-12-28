@@ -25,6 +25,7 @@ Thank you!
 
 - Singleplayer Wonder Trade in the Global Terminal (!!!)
 - Toggleable party-wide Exp. Share (!!!)
+    - Yields 1/4 of the experience rather than 1/2 like later games because Sinnoh was not designed with party-wide Exp. Share in mind
 - Infinite TMs and forgettable HMs (!!!)
 - Use HMs without teaching the move (!!!)
     - Must have a Pokémon capable of using the move in your party, the associated Badge if there is one, and the HM in your Bag

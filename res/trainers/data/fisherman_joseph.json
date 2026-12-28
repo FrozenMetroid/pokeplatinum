@@ -20,6 +20,7 @@
                 "MOVE_HORN_ATTACK"
             ],
             "iv_scale": 20,
+            "ability": "ABILITY_DRIZZLE",
             "ball_seal": 0
         }
     ],

@@ -11,7 +11,7 @@
         {
             "species": "SPECIES_PONYTA",
             "form": 0,
-            "level": 24,
+            "level": 25,
             "item": null,
             "moves": [
                 "MOVE_FLAME_WHEEL",

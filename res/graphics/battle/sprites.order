@@ -341,3 +341,13 @@ ball_throws/mud.NCGR.lz
 interface/top_stock.NCGR.lz
 interface/top_stock_cell.NCER.lz
 interface/top_stock_anim.NANR.lz
+weather_icons/rain.NCGR.lz
+weather_icons/rain.NCLR
+weather_icons/sun.NCGR.lz
+weather_icons/sun.NCLR
+weather_icons/sandstorm.NCGR.lz
+weather_icons/sandstorm.NCLR
+weather_icons/hail.NCGR.lz
+weather_icons/hail.NCLR
+weather_icons/fog.NCGR.lz
+weather_icons/fog.NCLR

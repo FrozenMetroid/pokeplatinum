@@ -11,7 +11,7 @@
         {
             "species": "SPECIES_HAPPINY",
             "form": 0,
-            "level": 23,
+            "level": 24,
             "item": null,
             "moves": [
                 "MOVE_HYPER_VOICE",
@@ -23,15 +23,15 @@
             "ball_seal": 0
         },
         {
-            "species": "SPECIES_TOGEPI",
+            "species": "SPECIES_BUDEW",
             "form": 0,
-            "level": 23,
+            "level": 24,
             "item": null,
             "moves": [
-                "MOVE_CHARM",
-                "MOVE_SWIFT",
-                "MOVE_ENCORE",
-                "MOVE_SWEET_KISS"
+                "MOVE_TOXIC",
+                "MOVE_GROWTH",
+                "MOVE_MEGA_DRAIN",
+                "MOVE_ACID"
             ],
             "iv_scale": 60,
             "ball_seal": 0

@@ -11,6 +11,7 @@ subdir('misc')
 subdir('terrain')
 subdir('trainer_backs')
 subdir('type_icons')
+subdir('weather_icons')
 
 battle_sprites_narc = custom_target(
   'sprites.narc',
