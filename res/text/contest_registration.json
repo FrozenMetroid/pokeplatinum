@@ -1271,8 +1271,10 @@
       "id": "ContestRegistration_Text_GivePrismScale",
       "en_US": [
         "Thank you for participating.\n",
+        "Your Pokémon put on quite the\f",
+        "performance!\r",
         "Take this as a token of our\f",
-        "appreciation for joining a Contest.\f",
+        "appreciation for joining a Contest\f",
         "for the first time!\r"
       ]
     }

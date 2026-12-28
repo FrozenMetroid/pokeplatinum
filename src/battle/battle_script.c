@@ -2342,7 +2342,7 @@ static BOOL BtlCmd_CalcExpGain(BattleSystem *battleSys, BattleContext *battleCtx
             battleCtx->gainedExp = 1;
         }
         if (partyWideExpShare) {
-            battleCtx->sharedExp = battleCtx->gainedExp / 3; // reduce party wide exp from half to a third because Sinnoh was not designed with this feature in mind and I don't want to go through and change all of the levels
+            battleCtx->sharedExp = battleCtx->gainedExp / 4; // reduce party wide exp from half to a quarter because Sinnoh was not designed with this feature in mind and I don't want to go through and change all of the levels
             if (battleCtx->sharedExp == 0) {
                 battleCtx->sharedExp = 1;
             }
