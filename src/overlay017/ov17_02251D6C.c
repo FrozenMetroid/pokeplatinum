@@ -109,8 +109,8 @@ void ov17_02251D6C(UnkStruct_ov17_0224FCA0 *param0)
 
     v0.unk_00 = Unk_ov17_02254D18;
     v0.unk_04 = NELEMS(Unk_ov17_02254D18);
-    v0.playerContestantID = param0->unk_00->unk_00.playerContestantID;
-    v0.unk_08 = param0->unk_00->unk_00.unk_10C;
+    v0.playerContestantID = param0->unk_00->data.playerContestantID;
+    v0.unk_08 = param0->unk_00->data.hostContestantID;
     v0.isLinkContest = param0->unk_00->isLinkContest;
 
     ov17_0224F18C(&param0->unk_85C, &v0);
@@ -151,7 +151,7 @@ static void ov17_02251DE8(UnkStruct_ov17_0224F30C *param0, void *param1, const U
     v0->unk_39A = *v1;
 
     for (v2 = 0; v2 < 4; v2++) {
-        v0->unk_00->unk_00.unk_118[v2] = v1->unk_00[v2];
+        v0->unk_00->data.results[v2] = v1->unk_00[v2];
     }
 
     ov17_0224F26C(param0, param2, NULL, 0);
@@ -650,7 +650,7 @@ static void ov17_0225266C(SysTask *param0, void *param1)
     case 4: {
         int species = Pokemon_GetValue(v0->unk_00->unk_10.unk_00->contestMons[v0->winningContestantID], MON_DATA_SPECIES, NULL);
         int form = Pokemon_GetValue(v0->unk_00->unk_10.unk_00->contestMons[v0->winningContestantID], MON_DATA_FORM, NULL);
-        PlayCryWithParams(v0->unk_00->unk_00->chatotCry[v0->winningContestantID], POKECRY_NORMAL, species, form, 0, 127, NULL, HEAP_ID_24);
+        PlayCryWithParams(v0->unk_00->unk_00->chatotCry[v0->winningContestantID], POKECRY_NORMAL, species, form, 0, 127, FALSE, HEAP_ID_24);
     }
         v0->unk_10++;
         break;
@@ -781,7 +781,7 @@ static void ov17_02252858(SysTask *param0, void *param1)
             }
         }
 
-        Sound_StopEffect(1786, 0);
+        Sound_StopEffect(SEQ_SE_DP_CON_033_sseq, 0);
         v0->unk_10++;
         break;
     case 5:

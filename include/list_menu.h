@@ -4,7 +4,7 @@
 #include "constants/menu.h"
 
 #include "bg_window.h"
-#include "colored_arrow.h"
+#include "menu_cursor.h"
 #include "string_list.h"
 
 #define LIST_MENU_NO_SELECTION_YET 0xEEEE // Only used outside of list_menu, as a placeholder for before the player makes a choice
@@ -48,8 +48,8 @@ enum ListMenuAttribute {
 
 typedef struct ListMenu ListMenu;
 
-typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
-typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
+typedef void (*CursorCallback)(ListMenu *menu, MenuSelection index, u8 onInit);
+typedef void (*PrintCallback)(ListMenu *menu, MenuSelection index, u8 yOffset);
 
 typedef struct ListMenuTemplate {
     const StringList *choices;
@@ -84,7 +84,7 @@ struct ListMenu {
         u8 fontID : 7;
         u8 prefer : 1;
     } altFont;
-    ColoredArrow *cursor;
+    MenuCursor *cursor;
     u16 listPos;
     u16 cursorPos;
     u8 dummy2C;
@@ -95,7 +95,7 @@ struct ListMenu {
 };
 
 ListMenu *ListMenu_New(const ListMenuTemplate *template, u16 startListPos, u16 startCursorPos, u8 heapID);
-u32 ListMenu_ProcessInput(ListMenu *menu);
+MenuSelection ListMenu_ProcessInput(ListMenu *menu);
 void ListMenu_Free(ListMenu *menu, u16 *outListPos, u16 *outCursorPos);
 void ListMenu_Draw(ListMenu *menu);
 void ListMenu_SetTextColors(ListMenu *menu, u8 fg, u8 bg, u8 shadow);
@@ -104,8 +104,8 @@ void ListMenu_SetAltTextColors(ListMenu *menu, u8 fg, u8 bg, u8 shadow);
 void ListMenu_CalcTrueCursorPos(ListMenu *menu, u16 *outPos);
 void ListMenu_GetListAndCursorPos(ListMenu *menu, u16 *outListPos, u16 *outCursorPos);
 u8 ListMenu_GetLastAction(ListMenu *menu);
-u32 ListMenu_GetIndexOfChoice(ListMenu *menu, u16 choice);
-u32 ListMenu_GetAttribute(ListMenu *menu, u8 attribute);
+MenuSelection ListMenu_GetIndexOfChoice(ListMenu *menu, u16 choice);
+uPtr ListMenu_GetAttribute(ListMenu *menu, u8 attribute);
 void ListMenu_SetChoices(ListMenu *menu, StringList *choices);
 
 #endif // POKEPLATINUM_LIST_MENU_H

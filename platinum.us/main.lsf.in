@@ -55,7 +55,7 @@ Static main
 	Object src/string_list.c
 	Object src/screen_scroll_manager.c
 	Object src/particle_system.c
-	Object src/colored_arrow.c
+	Object src/menu_cursor.c
 	Object src/easy_chat_sentence.c
 	Object src/easy_chat_words.c
 	Object src/password_word_bank.c
@@ -119,7 +119,7 @@ Static main
 	Object src/pal_pad.c
 	Object src/mail.c
 	Object src/underground.c
-	Object src/unk_020298BC.c
+	Object src/image_clips.c
 	Object src/poffin.c
 	Object src/wifi_list.c
 	Object src/record_mixed_rng.c
@@ -131,7 +131,7 @@ Static main
 	Object src/play_time.c
 	Object src/chatot_cry.c
 	Object src/game_records.c
-	Object src/wifi_battle_tower_save.c
+	Object src/battle_tower_save.c
 	Object src/ribbon_save_data.c
 	Object src/special_encounter.c
 	Object src/global_trade.c
@@ -149,7 +149,7 @@ Static main
 	Object src/battle_arcade_save.c
 	Object src/battle_frontier_save.c
 	Object src/battle_hall_win_records.c
-	Object src/unk_02030A80.c
+	Object src/recorded_trainer_profile.c
 	Object src/unk_02030CE8.c
 	Object src/wifi_plaza_question_data.c
 	Object src/wireless_manager.c
@@ -192,9 +192,9 @@ Static main
 	Object src/scrcmd_trainer.c
 	Object src/scrcmd_group_connection.c
 	Object src/scrcmd_tv_broadcast.c
-	Object src/unk_020494DC.c
-	Object src/unk_02049D08.c
-	Object src/unk_0204AEE8.c
+	Object src/scrcmd_battle_tower.c
+	Object src/battle_tower.c
+	Object src/battle_tower_trainers.c
 	Object src/scrcmd_berry.c
 	Object src/scrcmd_mystery_gift.c
 	Object src/scrcmd_catching_show.c
@@ -239,7 +239,7 @@ Static main
 	Object src/comm_player_manager.c
 	Object src/field_comm_manager.c
 	Object src/unk_0205A0D8.c
-	Object src/unk_0205B33C.c
+	Object src/union_room.c
 	Object src/unk_0205C22C.c
 	Object src/appearance.c
 	Object src/underground_map_transition.c
@@ -324,9 +324,9 @@ Static main
 	Object src/applications/pokemon_summary_screen/subscreen.c
 	Object src/ribbon.c
 	Object src/unk_02092494.c
-	Object src/contest.c
-	Object src/unk_02094EDC.c
-	Object src/unk_02095AF0.c
+	Object src/contest/manager.c
+	Object src/contest/logic.c
+	Object src/contest/comm.c
 	Object src/applications/trade_room/comm.c
 	Object src/unk_02095E98.c
 	Object src/unk_020961E8.c
@@ -347,7 +347,7 @@ Static main
 	Object src/unk_02099500.c
 	Object src/wifi_overlays.c
 	Object src/poffin_berry_selection_context.c
-	Object src/unk_020996D0.c
+	Object src/geonet_locations.c
 	Object src/move_reminder_data.c
 	Object src/easy_chat_word_list.c
 	Object src/poketch_memory.c
@@ -358,7 +358,7 @@ Static main
 	Object src/shop_misc.c
 	Object src/pokedex_memory.c
 	Object src/unk_0209ACF4.c
-	Object src/unk_0209B344.c
+	Object src/intro_message_screen.c
 	Object src/error_message_reset.c
 	Object src/battle_frontier.c
 	Object src/unk_0209BA80.c
@@ -470,7 +470,7 @@ Overlay overlay5
 	Object src/overlay005/fog_manager.c
 	Object src/overlay005/model_attributes.c
 	Object src/overlay005/field_camera.c
-	Object src/overlay005/ov5_021D5BC0.c
+	Object src/overlay005/field_bottom_screen.c
 	Object src/overlay005/texture_resource_manager.c
 	Object src/overlay005/ov5_021D5EB8.c
 	Object src/overlay005/vs_seeker.c
@@ -491,7 +491,7 @@ Overlay overlay5
 	Object src/overlay005/encounter_effect_core.c
 	Object src/overlay005/daycare.c
 	Object src/overlay005/land_data.c
-	Object src/overlay005/ov5_021EA714.c
+	Object src/overlay005/field_poketch.c
 	Object src/overlay005/ov5_021EA874.c
 	Object src/overlay005/ov5_021EAFA4.c
 	Object src/overlay005/object_event_gfx_data.c
@@ -499,7 +499,7 @@ Overlay overlay5
 	Object src/overlay005/ov5_021ECA70.c
 	Object src/overlay005/ov5_021ECC20.c
 	Object src/overlay005/ov5_021ECE40.c
-	Object src/overlay005/ov5_021EE75C.c
+	Object src/overlay005/bicycle_slope.c
 	Object src/overlay005/size_contest.c
 	Object src/overlay005/loaded_map_buffers.c
 	Object src/overlay005/bdhc.c
@@ -587,7 +587,7 @@ Overlay overlay6
 	Object src/overlay006/lake_guardian_containment_units.c
 	Object src/overlay006/ov6_02248050.c
 	Object src/overlay006/ov6_02248948.c
-	Object src/overlay006/ov6_022489E4.c
+	Object src/contest/link_comm.c
 }
 
 Overlay overlay7
@@ -741,21 +741,21 @@ Overlay wfc_settings
 Overlay pc_boxes
 {
 	After main
-	Object src/applications/pc_boxes/box_app_manager.c
-	Object src/applications/pc_boxes/touch_dial.c
-	Object src/applications/pc_boxes/ov19_021D61B0.c
-	Object src/applications/pc_boxes/ov19_021D79F8.c
-	Object src/applications/pc_boxes/ov19_021D8B54.c
-	Object src/applications/pc_boxes/ov19_021DA270.c
-	Object src/applications/pc_boxes/ov19_021DA814.c
-	Object src/applications/pc_boxes/ov19_021DA92C.c
-	Object src/applications/pc_boxes/ov19_021DB2FC.c
-	Object src/applications/pc_boxes/ov19_021DB8E4.c
-	Object src/applications/pc_boxes/ov19_021DC5F0.c
-	Object src/applications/pc_boxes/ov19_021DCF88.c
-	Object src/applications/pc_boxes/ov19_021DE3E8.c
-	Object src/applications/pc_boxes/ov19_021DEC04.c
-	Object src/applications/pc_boxes/box_menu.c
+	Object src/applications/pc_boxes/application_manager.c
+	Object src/applications/pc_boxes/dial.c
+	Object src/applications/pc_boxes/graphics.c
+	Object src/applications/pc_boxes/view.c
+	Object src/applications/pc_boxes/cursor_graphics.c
+	Object src/applications/pc_boxes/icon_helper.c
+	Object src/applications/pc_boxes/buttons_graphics.c
+	Object src/applications/pc_boxes/preview_display.c
+	Object src/applications/pc_boxes/menu_graphics.c
+	Object src/applications/pc_boxes/popup_graphics.c
+	Object src/applications/pc_boxes/party_graphics.c
+	Object src/applications/pc_boxes/dial_graphics.c
+	Object src/applications/pc_boxes/item_icon_graphics.c
+	Object src/applications/pc_boxes/compare_graphics.c
+	Object src/applications/pc_boxes/menu.c
 }
 
 Overlay easy_chat
@@ -1329,16 +1329,16 @@ Overlay poffin_berry_selection
 	Object src/applications/poffin_berry_selection/callbacks.c
 }
 
-Overlay overlay83
+Overlay poffin_cooking
 {
 	After poffin_berry_selection
-	Object src/overlay083/ov83_0223B5A0.c
-	Object src/overlay083/ov83_0223C958.c
-	Object src/overlay083/ov83_0223D144.c
-	Object src/overlay083/ov83_0223D150.c
-	Object src/overlay083/ov83_0223D4CC.c
-	Object src/overlay083/ov83_0223D6A8.c
-	Object src/overlay083/ov83_0223F7F4.c
+	Object src/applications/poffin_cooking/main.c
+	Object src/applications/poffin_cooking/ov83_0223C958.c
+	Object src/applications/poffin_cooking/ov83_0223D144.c
+	Object src/applications/poffin_cooking/ov83_0223D150.c
+	Object src/applications/poffin_cooking/ov83_0223D4CC.c
+	Object src/applications/poffin_cooking/ov83_0223D6A8.c
+	Object src/applications/poffin_cooking/ov83_0223F7F4.c
 }
 
 Overlay bag
@@ -1495,17 +1495,17 @@ Overlay end_credits
 	Object src/cutscenes/end_credits/common.c
 }
 
-Overlay overlay100
+Overlay spear_pillar_cutscene
 {
 	After main
-	Object src/overlay100/ov100_021D0D80.c
-	Object src/overlay100/ov100_021D13E4.c
-	Object src/overlay100/ov100_021D1C44.c
-	Object src/overlay100/ov100_021D2F0C.c
-	Object src/overlay100/ov100_021D400C.c
-	Object src/overlay100/ov100_021D44C0.c
-	Object src/overlay100/ov100_021D46C8.c
-	Object src/overlay100/ov100_021D4E04.c
+	Object src/cutscenes/spear_pillar/main.c
+	Object src/cutscenes/spear_pillar/lake_guardians_arrival.c
+	Object src/cutscenes/spear_pillar/giratina_intervention.c
+	Object src/cutscenes/spear_pillar/dialga_palkia_arrival.c
+	Object src/cutscenes/spear_pillar/light_ball.c
+	Object src/cutscenes/spear_pillar/pose_sequence.c
+	Object src/cutscenes/spear_pillar/common.c
+	Object src/cutscenes/spear_pillar/screen_capture.c
 }
 
 Overlay overlay101
@@ -1549,10 +1549,10 @@ Overlay overlay104
 	Object src/overlay104/battle_arcade.c
 	Object src/overlay104/frscrcmd_sound.c
 	Object src/overlay104/frscrcmd_battle_tower.c
-	Object src/overlay104/ov104_022394A4.c
+	Object src/overlay104/battle_tower.c
 	Object src/overlay104/frscrcmd_wfc_facility_selector.c
 	Object src/overlay104/wfc_facility_selector.c
-	Object src/overlay104/ov104_0223A0C4.c
+	Object src/overlay104/battle_tower_helpers.c
 	Object src/overlay104/battle_factory_helpers.c
 	Object src/overlay104/battle_hall_helpers.c
 	Object src/overlay104/battle_castle_helpers.c
@@ -1631,10 +1631,10 @@ Overlay scratch_off_cards
 	Object src/applications/scratch_off_cards/windows.c
 }
 
-Overlay overlay112
+Overlay wifi_plaza_news
 {
 	After overlay66
-	Object src/overlay112/ov112_0225C700.c
+	Object src/applications/wifi_plaza/news.c
 }
 
 Overlay overlay113

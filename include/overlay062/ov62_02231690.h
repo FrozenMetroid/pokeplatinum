@@ -1,6 +1,8 @@
 #ifndef POKEPLATINUM_OV62_02231690_H
 #define POKEPLATINUM_OV62_02231690_H
 
+#include "constants/appearance.h"
+
 #include "struct_decls/struct_0202F41C_decl.h"
 #include "struct_defs/struct_0208B878.h"
 #include "struct_defs/struct_0208C06C.h"
@@ -28,14 +30,14 @@ void ov62_022318E8(UnkStruct_0208C06C *param0);
 u16 *ov62_Pokedex_Alphabetical(enum HeapID heapID, int unused, int *pokedexLength);
 void ov62_0223196C(UnkStruct_0208C06C *param0, BOOL param1);
 BOOL ov62_02231974(UnkStruct_0208C06C *param0);
-void ov62_0223197C(UnkStruct_0208C06C *param0, int param1);
+void ov62_0223197C(UnkStruct_0208C06C *param0, int entryID);
 void ov62_02231A1C(UnkStruct_0208C06C *param0);
 void ov62_02231A88(UnkStruct_0208C06C *param0);
-void ov62_02231AAC(UnkStruct_0208C06C *param0, int param1);
-void ov62_02231B3C(UnkStruct_0208C06C *param0, int param1);
+void ov62_02231AAC(UnkStruct_0208C06C *param0, int entryID);
+void ov62_02231B3C(UnkStruct_0208C06C *param0, int entryID);
 void ov62_02231B8C(UnkStruct_0208C06C *param0);
-void ov62_02231BC4(UnkStruct_0208C06C *param0, int param1);
-int ov62_02232234(int param0, int param1);
+void ov62_02231BC4(UnkStruct_0208C06C *param0, int entryID);
+int ov62_02232234(enum TrainerAppearance appearance, int param1);
 void ov62_02232378(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *param1);
 void ov62_02232394(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *param1);
 void ov62_022323B8(UnkStruct_ov62_022323B8 *param0, int param1);
@@ -65,7 +67,7 @@ void ov62_02233638(UnkStruct_ov62_0223359C *param0, UnkStruct_ov62_02233310 *par
 void ov62_02233664(UnkStruct_ov62_0223359C *param0);
 void ov62_02233704(UnkStruct_0208C06C *param0, u32 param1);
 void ov62_0223371C(UnkStruct_0208C06C *param0);
-void ov62_0223376C(UnkStruct_0208C06C *param0, int param1);
+void ov62_0223376C(UnkStruct_0208C06C *param0, enum DSScreen screen);
 BOOL ov62_02233790(UnkStruct_0208C06C *param0);
 void ov62_022337D4(UnkStruct_0208C06C *param0);
 BOOL ov62_022337F0(UnkStruct_0208C06C *param0, int param1, u8 param2);
@@ -75,7 +77,7 @@ void ov62_022338A8(UnkStruct_0208C06C *param0);
 void ov62_022339A0(UnkStruct_0208C06C *param0);
 void ov62_022339DC(UnkStruct_0208C06C *param0);
 void ov62_02233A44(UnkStruct_0208C06C *param0);
-NARC *ov62_02233A68(int param0);
+NARC *ov62_02233A68(enum HeapID heapIDUnused);
 void ov62_02233A74(NARC *param0);
 ManagedSprite *ov62_02233A7C(UnkStruct_0208C06C *param0, NARC *param1, int param2, int param3, int param4, int param5);
 void ov62_02233B24(UnkStruct_0208C06C *param0, int param1, ManagedSprite *param2);

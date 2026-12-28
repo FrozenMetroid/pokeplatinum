@@ -1561,7 +1561,7 @@ void BattleDisplay_PrintLinkWaitMessage(BattleSystem *battleSys, BattlerData *ba
         battleMsg.id = BattleStrings_Text_CommunicatingPleaseStandBy;
         battleMsg.tags = TAG_NONE;
 
-        BattleMessage_Print(battleSys, msgLoader, &battleMsg, NULL);
+        BattleMessage_Print(battleSys, msgLoader, &battleMsg, 0);
         BattleSystem_SetWaitDial(battleSys, Window_AddWaitDial(BattleSystem_GetWindow(battleSys, 0), 1));
     }
 
@@ -1781,7 +1781,7 @@ static void Task_SetEncounter(SysTask *task, void *data)
                     monEncounterData->formNum,
                     BATTLE_SOUND_PAN_RIGHT,
                     SOUND_VOLUME_MAX,
-                    NULL,
+                    FALSE,
                     HEAP_ID_BATTLE,
                     cryDelay);
 
@@ -1836,7 +1836,7 @@ static void Task_SetEncounter(SysTask *task, void *data)
                     monEncounterData->formNum,
                     BATTLE_SOUND_PAN_LEFT,
                     SOUND_VOLUME_MAX,
-                    NULL,
+                    FALSE,
                     HEAP_ID_BATTLE,
                     cryDelay);
 
@@ -1854,7 +1854,7 @@ static void Task_SetEncounter(SysTask *task, void *data)
             if (monEncounterData->isShiny) {
                 MoveAnimation moveAnim;
 
-                BattleController_SetMoveAnimation(monEncounterData->battleSys, NULL, &moveAnim, 1, 11, monEncounterData->battler, monEncounterData->battler, NULL);
+                BattleController_SetMoveAnimation(monEncounterData->battleSys, NULL, &moveAnim, 1, 11, monEncounterData->battler, monEncounterData->battler, MOVE_NONE);
                 BattleDisplay_PlayMoveAnimation(monEncounterData->battleSys, monEncounterData->battlerData, battleAnimSys, &moveAnim);
                 monEncounterData->state = 4;
             } else {
@@ -1931,7 +1931,7 @@ static void Task_SetGiratinaEncounter(SysTask *task, void *data)
                 monEncounterData->formNum,
                 BATTLE_SOUND_PAN_RIGHT,
                 SOUND_VOLUME_MAX,
-                NULL,
+                FALSE,
                 HEAP_ID_BATTLE,
                 cryDelay);
 
@@ -1947,7 +1947,7 @@ static void Task_SetGiratinaEncounter(SysTask *task, void *data)
             if (monEncounterData->isShiny) {
                 MoveAnimation moveAnim;
 
-                BattleController_SetMoveAnimation(monEncounterData->battleSys, NULL, &moveAnim, 1, 11, monEncounterData->battler, monEncounterData->battler, NULL);
+                BattleController_SetMoveAnimation(monEncounterData->battleSys, NULL, &moveAnim, 1, 11, monEncounterData->battler, monEncounterData->battler, MOVE_NONE);
                 BattleDisplay_PlayMoveAnimation(monEncounterData->battleSys, monEncounterData->battlerData, battleAnimSys, &moveAnim);
                 monEncounterData->state = 4;
             } else {
@@ -2087,7 +2087,7 @@ static void Task_ShowEncounter(SysTask *task, void *data)
                     monShowData->formNum,
                     BATTLE_SOUND_PAN_RIGHT,
                     SOUND_VOLUME_MAX,
-                    NULL,
+                    FALSE,
                     HEAP_ID_BATTLE,
                     cryDelay);
             } else {
@@ -2102,7 +2102,7 @@ static void Task_ShowEncounter(SysTask *task, void *data)
                     monShowData->formNum,
                     BATTLE_SOUND_PAN_LEFT,
                     SOUND_VOLUME_MAX,
-                    NULL,
+                    FALSE,
                     HEAP_ID_BATTLE,
                     cryDelay);
             }
@@ -2134,7 +2134,7 @@ static void Task_ShowEncounter(SysTask *task, void *data)
                     monShowData->formNum,
                     BATTLE_SOUND_PAN_RIGHT,
                     SOUND_VOLUME_MAX,
-                    NULL,
+                    FALSE,
                     HEAP_ID_BATTLE,
                     cryDelay);
             } else {
@@ -2149,7 +2149,7 @@ static void Task_ShowEncounter(SysTask *task, void *data)
                     monShowData->formNum,
                     BATTLE_SOUND_PAN_LEFT,
                     SOUND_VOLUME_MAX,
-                    NULL,
+                    FALSE,
                     HEAP_ID_BATTLE,
                     cryDelay);
             }
@@ -2186,7 +2186,7 @@ static void Task_ShowEncounter(SysTask *task, void *data)
                 MoveAnimation moveAnim;
 
                 monShowData->battleAnimSys = BattleAnimSystem_New(HEAP_ID_BATTLE);
-                BattleController_SetMoveAnimation(monShowData->battleSys, NULL, &moveAnim, 1, 11, monShowData->battler, monShowData->battler, NULL);
+                BattleController_SetMoveAnimation(monShowData->battleSys, NULL, &moveAnim, 1, 11, monShowData->battler, monShowData->battler, MOVE_NONE);
                 BattleDisplay_PlayMoveAnimation(monShowData->battleSys, monShowData->battlerData, monShowData->battleAnimSys, &moveAnim);
                 monShowData->state = 7;
             } else {
@@ -2330,7 +2330,7 @@ static void Task_ShowPokemon(SysTask *task, void *data)
                     monShowData->formNum,
                     BATTLE_SOUND_PAN_RIGHT,
                     SOUND_VOLUME_MAX,
-                    NULL,
+                    FALSE,
                     HEAP_ID_BATTLE,
                     cryDelay);
             } else {
@@ -2345,7 +2345,7 @@ static void Task_ShowPokemon(SysTask *task, void *data)
                     monShowData->formNum,
                     BATTLE_SOUND_PAN_LEFT,
                     SOUND_VOLUME_MAX,
-                    NULL,
+                    FALSE,
                     HEAP_ID_BATTLE,
                     cryDelay);
             }
@@ -2376,7 +2376,7 @@ static void Task_ShowPokemon(SysTask *task, void *data)
                     monShowData->formNum,
                     BATTLE_SOUND_PAN_RIGHT,
                     SOUND_VOLUME_MAX,
-                    NULL,
+                    FALSE,
                     HEAP_ID_BATTLE,
                     cryDelay);
             } else {
@@ -2391,7 +2391,7 @@ static void Task_ShowPokemon(SysTask *task, void *data)
                     monShowData->formNum,
                     BATTLE_SOUND_PAN_LEFT,
                     SOUND_VOLUME_MAX,
-                    NULL,
+                    FALSE,
                     HEAP_ID_BATTLE,
                     cryDelay);
             }
@@ -2425,7 +2425,7 @@ static void Task_ShowPokemon(SysTask *task, void *data)
             if (monShowData->isShiny) {
                 MoveAnimation moveAnim;
 
-                BattleController_SetMoveAnimation(monShowData->battleSys, NULL, &moveAnim, 1, 11, monShowData->battler, monShowData->battler, NULL);
+                BattleController_SetMoveAnimation(monShowData->battleSys, NULL, &moveAnim, 1, 11, monShowData->battler, monShowData->battler, MOVE_NONE);
                 BattleDisplay_PlayMoveAnimation(monShowData->battleSys, monShowData->battlerData, battleAnimSys, &moveAnim);
                 monShowData->state = 7;
             } else {
@@ -2447,7 +2447,7 @@ static void Task_ShowPokemon(SysTask *task, void *data)
         if (monShowData->isSubstitute) {
             MoveAnimation moveAnim;
 
-            BattleController_SetMoveAnimation(monShowData->battleSys, NULL, &moveAnim, 1, 15, monShowData->battler, monShowData->battler, NULL);
+            BattleController_SetMoveAnimation(monShowData->battleSys, NULL, &moveAnim, 1, 15, monShowData->battler, monShowData->battler, MOVE_NONE);
             BattleDisplay_PlayMoveAnimation(monShowData->battleSys, monShowData->battlerData, battleAnimSys, &moveAnim);
             monShowData->state++;
         } else {
@@ -2460,7 +2460,7 @@ static void Task_ShowPokemon(SysTask *task, void *data)
 
         BattleDisplay_PopulateBattlerContext(monShowData->battleSys, &monShowData->moveAnim, &battlerSpriteCtx, monShowData->battler);
         ov12_02238390(&battlerSpriteCtx, HEAP_ID_BATTLE);
-        BattleController_SetMoveAnimation(monShowData->battleSys, NULL, &moveAnim, 1, 16, monShowData->battler, monShowData->battler, NULL);
+        BattleController_SetMoveAnimation(monShowData->battleSys, NULL, &moveAnim, 1, 16, monShowData->battler, monShowData->battler, MOVE_NONE);
         BattleDisplay_PlayMoveAnimation(monShowData->battleSys, monShowData->battlerData, battleAnimSys, &moveAnim);
 
         monShowData->battlerData->isAlternateSprite = 1;
@@ -2484,7 +2484,7 @@ static void Task_ReturnPokemon(SysTask *task, void *data)
         if (monReturnData->isSubstitute) {
             MoveAnimation moveAnim;
 
-            BattleController_SetMoveAnimation(monReturnData->battleSys, NULL, &moveAnim, 1, 15, monReturnData->battler, monReturnData->battler, NULL);
+            BattleController_SetMoveAnimation(monReturnData->battleSys, NULL, &moveAnim, 1, 15, monReturnData->battler, monReturnData->battler, MOVE_NONE);
             BattleDisplay_PlayMoveAnimation(monReturnData->battleSys, monReturnData->battlerData, battleAnimSys, &moveAnim);
             monReturnData->state++;
         } else {
@@ -2497,7 +2497,7 @@ static void Task_ReturnPokemon(SysTask *task, void *data)
 
         BattleDisplay_PopulateBattlerContext(monReturnData->battleSys, &monReturnData->moveAnim, &battlerSpriteCtx, monReturnData->battler);
         ov12_022382BC(&battlerSpriteCtx, HEAP_ID_BATTLE);
-        BattleController_SetMoveAnimation(monReturnData->battleSys, NULL, &moveAnim, 1, 16, monReturnData->battler, monReturnData->battler, NULL);
+        BattleController_SetMoveAnimation(monReturnData->battleSys, NULL, &moveAnim, 1, 16, monReturnData->battler, monReturnData->battler, MOVE_NONE);
         BattleDisplay_PlayMoveAnimation(monReturnData->battleSys, monReturnData->battlerData, battleAnimSys, &moveAnim);
         monReturnData->battlerData->isAlternateSprite = 0;
         monReturnData->state++;
@@ -3264,29 +3264,29 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
             ov16_Dummy3(btlSubscreen, 1);
 
             if (BattleSystem_GetBattleStatusMask(commandSetData->battleSys) & BATTLE_STATUS_FIRST_BATTLE) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 6, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_FIRST_BATTLE, 0, &actionData);
             } else if (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_PAL_PARK) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 10, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PAL_PARK, 0, &actionData);
             } else if (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_SAFARI) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 8, 0, &actionData);
-            } else if (actionData.battlerType == 4 && (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_2vs2) == FALSE) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 4, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_SAFARI, 0, &actionData);
+            } else if (actionData.battlerType == BATTLER_TYPE_PLAYER_SIDE_SLOT_2 && (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_2vs2) == FALSE) {
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PLAYER_SLOT_2_SLIDE_IN, 0, &actionData);
             } else {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 3, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PLAYER_SLOT_1_SLIDE_IN, 0, &actionData);
             }
 
             BattleSystem_SetCommandSelectionFlags(commandSetData->battleSys, 1);
         } else {
             if (BattleSystem_GetBattleStatusMask(commandSetData->battleSys) & BATTLE_STATUS_FIRST_BATTLE) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 5, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_FIRST_BATTLE_SLIDE_IN, 0, &actionData);
             } else if (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_PAL_PARK) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 9, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PAL_PARK_SLIDE_IN, 0, &actionData);
             } else if (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_SAFARI) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 7, 0, &actionData);
-            } else if (actionData.battlerType != 4) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 1, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_SAFARI_SLIDE_IN, 0, &actionData);
+            } else if (actionData.battlerType != BATTLER_TYPE_PLAYER_SIDE_SLOT_2) {
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PLAYER_SLOT_1, 0, &actionData);
             } else {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 2, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PLAYER_SLOT_2, 0, &actionData);
             }
 
             battlerData->commandUIReady = 1;
@@ -3334,7 +3334,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
                 NARC *bgNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, HEAP_ID_BATTLE);
                 NARC *objNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ, HEAP_ID_BATTLE);
 
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
                 ov16_Dummy3(btlSubscreen, 0);
                 dummy_0226846C(healthbox);
                 Healthbox_Deactivate(commandSetData->healthbox);
@@ -3346,7 +3346,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
                 NARC *bgNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, HEAP_ID_BATTLE);
                 NARC *objNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ, HEAP_ID_BATTLE);
 
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
                 ov16_Dummy3(btlSubscreen, 0);
                 dummy_0226846C(healthbox);
                 Healthbox_Deactivate(commandSetData->healthbox);
@@ -3363,7 +3363,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
                     commandSetData->input = 0xFF;
                 }
 
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
                 NARC_dtor(bgNarc);
                 NARC_dtor(objNarc);
             } break;
@@ -3381,7 +3381,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
             NARC *bgNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, HEAP_ID_BATTLE);
             NARC *objNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ, HEAP_ID_BATTLE);
 
-            BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+            BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
             ov16_Dummy3(btlSubscreen, 0);
             dummy_0226846C(healthbox);
             Healthbox_Deactivate(commandSetData->healthbox);
@@ -3538,7 +3538,7 @@ static void Task_PlayerShowMoveSelectMenu(SysTask *task, void *data)
 
         moveSelectData.battlerType = moveSelectMenuData->battlerType;
 
-        BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 11, 0, &moveSelectData);
+        BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_SELECT_MOVE, 0, &moveSelectData);
         NARC_dtor(bgNarc);
         NARC_dtor(objNarc);
         moveSelectMenuData->state++;
@@ -3610,7 +3610,7 @@ static void Task_TrainerShowMoveSelectMenu(SysTask *task, void *data)
 
         action = validMoves[BattleSystem_RandNext(moveSelectMenuData->battleSys) % validMovesCount];
 
-        BattleContext_Set(moveSelectMenuData->battleSys, battleCtx, 11, moveSelectMenuData->battler, BattleSystem_Defender(moveSelectMenuData->battleSys, battleCtx, moveSelectMenuData->battler, moveSelectMenuData->moves[action - 1], 1, NULL));
+        BattleContext_Set(moveSelectMenuData->battleSys, battleCtx, 11, moveSelectMenuData->battler, BattleSystem_Defender(moveSelectMenuData->battleSys, battleCtx, moveSelectMenuData->battler, moveSelectMenuData->moves[action - 1], 1, RANGE_SINGLE_TARGET));
     }
 
     BattleController_EmitSelectedMove(moveSelectMenuData->battleSys, moveSelectMenuData->battler, action);
@@ -3687,7 +3687,7 @@ static void Task_PlayerShowTargetSelectMenu(SysTask *task, void *data)
         targetSelectData.battlerType = targetSelectMenuData->battlerType;
         targetSelectData.targetingLayout = GetTargetSelectLayout(targetSelectMenuData->range, targetSelectMenuData->battlerType);
 
-        BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 12, 0, &targetSelectData);
+        BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_SELECT_TARGET, 0, &targetSelectData);
         NARC_dtor(bgNarc);
         NARC_dtor(objNarc);
 
@@ -4064,7 +4064,7 @@ static void Task_PlayerShowBagMenu(SysTask *task, void *data)
     case 11: {
         MoveAnimation moveAnim;
 
-        BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 1, 9, bagMenuData->battler, bagMenuData->battler, NULL);
+        BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 1, 9, bagMenuData->battler, bagMenuData->battler, MOVE_NONE);
         BattleDisplay_PlayMoveAnimation(bagMenuData->battleSys, BattleSystem_GetBattlerData(bagMenuData->battleSys, bagMenuData->battler), BattleSystem_GetBattleAnimSystem(bagMenuData->battleSys), &moveAnim);
     }
         bagMenuData->state++;
@@ -4073,7 +4073,7 @@ static void Task_PlayerShowBagMenu(SysTask *task, void *data)
     case 25: {
         MoveAnimation moveAnim;
         int battler = bagMenuData->partyMenuData->battlePartyCtx->selectedPartyIndex * 2;
-        BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 1, 9, battler, battler, NULL);
+        BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 1, 9, battler, battler, MOVE_NONE);
         BattleDisplay_PlayMoveAnimation(bagMenuData->battleSys, BattleSystem_GetBattlerData(bagMenuData->battleSys, battler), BattleSystem_GetBattleAnimSystem(bagMenuData->battleSys), &moveAnim);
     }
         bagMenuData->state++;
@@ -4082,13 +4082,13 @@ static void Task_PlayerShowBagMenu(SysTask *task, void *data)
         MoveAnimation moveAnim;
 
         if (bagMenuData->battleBagCtx->selectedBattleBagItem == ITEM_GUARD_SPEC) {
-            BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 0, NULL, bagMenuData->battler, bagMenuData->battler, 54);
+            BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 0, 0, bagMenuData->battler, bagMenuData->battler, MOVE_MIST);
             BattleDisplay_PlayMoveAnimation(bagMenuData->battleSys, BattleSystem_GetBattlerData(bagMenuData->battleSys, bagMenuData->battler), BattleSystem_GetBattleAnimSystem(bagMenuData->battleSys), &moveAnim);
         } else if (bagMenuData->battleBagCtx->selectedBattleBagItem == ITEM_DIRE_HIT) {
-            BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 0, NULL, bagMenuData->battler, bagMenuData->battler, 116);
+            BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 0, 0, bagMenuData->battler, bagMenuData->battler, MOVE_FOCUS_ENERGY);
             BattleDisplay_PlayMoveAnimation(bagMenuData->battleSys, BattleSystem_GetBattlerData(bagMenuData->battleSys, bagMenuData->battler), BattleSystem_GetBattleAnimSystem(bagMenuData->battleSys), &moveAnim);
         } else {
-            BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 1, 12, bagMenuData->battler, bagMenuData->battler, NULL);
+            BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 1, 12, bagMenuData->battler, bagMenuData->battler, MOVE_NONE);
             BattleDisplay_PlayMoveAnimation(bagMenuData->battleSys, BattleSystem_GetBattlerData(bagMenuData->battleSys, bagMenuData->battler), BattleSystem_GetBattleAnimSystem(bagMenuData->battleSys), &moveAnim);
         }
 
@@ -4140,7 +4140,7 @@ static void Task_PlayerShowBagMenu(SysTask *task, void *data)
     case 27: {
         MoveAnimation moveAnim;
         int battler = bagMenuData->partyMenuData->battlePartyCtx->selectedPartyIndex * 2;
-        BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 1, 14, battler, battler, NULL);
+        BattleController_SetMoveAnimation(bagMenuData->battleSys, NULL, &moveAnim, 1, 14, battler, battler, MOVE_NONE);
         BattleDisplay_PlayMoveAnimation(bagMenuData->battleSys, BattleSystem_GetBattlerData(bagMenuData->battleSys, battler), BattleSystem_GetBattleAnimSystem(bagMenuData->battleSys), &moveAnim);
     }
         bagMenuData->state++;
@@ -4172,7 +4172,7 @@ static void Task_PlayerShowBagMenu(SysTask *task, void *data)
         HealthBox *healthbox = BattleSystem_GetHealthBox(bagMenuData->battleSys, battler);
 
         if (Healthbox_DrawHPBar(healthbox) == -1) {
-            HealthBox_DrawInfo(healthbox, NULL, HEALTHBOX_INFO_STATUS);
+            HealthBox_DrawInfo(healthbox, 0, HEALTHBOX_INFO_STATUS);
             bagMenuData->state++;
         }
     } break;
@@ -4642,7 +4642,7 @@ static void Task_PlayerShowYesNoMenu(SysTask *task, void *data)
             MessageLoader *msgLoader = BattleSystem_GetMessageLoader(yesNoMenuData->battleSys);
             BattleMessage battleMsg;
 
-            if (yesNoMenuData->yesNoType == 5) {
+            if (yesNoMenuData->yesNoType == YES_NO_GIVE_NICKNAME) {
                 battleMsg.tags = TAG_NICKNAME | 0x80;
                 battleMsg.params[0] = yesNoMenuData->nickname;
             } else {
@@ -4666,21 +4666,21 @@ static void Task_PlayerShowYesNoMenu(SysTask *task, void *data)
             giveUpMoveData.move = yesNoMenuData->move;
 
             switch (yesNoMenuData->yesNoType) {
-            case 0:
-            case 5:
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 13, 0, &giveUpMoveData);
+            case YES_NO_BASIC:
+            case YES_NO_GIVE_NICKNAME:
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_YES_NO_BASIC, 0, &giveUpMoveData);
                 break;
-            case 1:
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 14, 0, &giveUpMoveData);
+            case YES_NO_FORGET_MOVE:
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_YES_NO_FORGET_MOVE, 0, &giveUpMoveData);
                 break;
-            case 2:
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 15, 0, &giveUpMoveData);
+            case YES_NO_GIVE_UP_ON_MOVE:
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_YES_NO_GIVE_UP_ON_MOVE, 0, &giveUpMoveData);
                 break;
-            case 3:
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 16, 0, &giveUpMoveData);
+            case YES_NO_NEXT_MON:
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_YES_NO_NEXT_MON, 0, &giveUpMoveData);
                 break;
-            case 4:
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 17, 0, &giveUpMoveData);
+            case YES_NO_CHANGE_MON:
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_YES_NO_CHANGE_MON, 0, &giveUpMoveData);
                 break;
             default:
                 GF_ASSERT(FALSE);
@@ -4710,7 +4710,7 @@ static void Task_PlayerShowYesNoMenu(SysTask *task, void *data)
             BattlerData_StopIdleBounceAnim(battlerData);
             dummy_0226846C(healthbox);
             BattleSubscreen_HideBallSprites(btlSubscreen);
-            BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+            BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
 
             if (yesNoMenuData->input == 1) {
                 ov16_Dummy3(btlSubscreen, 0);
@@ -4782,7 +4782,7 @@ static void Task_SetMoveAnimation(SysTask *task, void *data)
         if (setMoveAnimationData->moveAnim.isSubstitute && setMoveAnimationData->moveAnim.animMode == 0 && PokemonSprite_GetAttribute(setMoveAnimationData->monSprite, MON_SPRITE_HIDE) == FALSE) {
             MoveAnimation moveAnim;
 
-            BattleController_SetMoveAnimation(setMoveAnimationData->battleSys, NULL, &moveAnim, 1, 15, setMoveAnimationData->battler, setMoveAnimationData->battler, NULL);
+            BattleController_SetMoveAnimation(setMoveAnimationData->battleSys, NULL, &moveAnim, 1, 15, setMoveAnimationData->battler, setMoveAnimationData->battler, MOVE_NONE);
             BattleDisplay_PlayMoveAnimation(setMoveAnimationData->battleSys, setMoveAnimationData->battlerData, setMoveAnimationData->battleAnimSys, &moveAnim);
             setMoveAnimationData->state = 1;
         } else {
@@ -4796,7 +4796,7 @@ static void Task_SetMoveAnimation(SysTask *task, void *data)
         BattleDisplay_PopulateBattlerContext(setMoveAnimationData->battleSys, &setMoveAnimationData->moveAnim, &battlerSpriteCtx, setMoveAnimationData->battler);
         ov12_022382BC(&battlerSpriteCtx, HEAP_ID_BATTLE);
 
-        BattleController_SetMoveAnimation(setMoveAnimationData->battleSys, NULL, &moveAnim, 1, 16, setMoveAnimationData->battler, setMoveAnimationData->battler, NULL);
+        BattleController_SetMoveAnimation(setMoveAnimationData->battleSys, NULL, &moveAnim, 1, 16, setMoveAnimationData->battler, setMoveAnimationData->battler, MOVE_NONE);
         BattleDisplay_PlayMoveAnimation(setMoveAnimationData->battleSys, setMoveAnimationData->battlerData, setMoveAnimationData->battleAnimSys, &moveAnim);
         setMoveAnimationData->battlerData->isAlternateSprite = 0;
         setMoveAnimationData->state++;
@@ -4829,7 +4829,7 @@ static void Task_SetMoveAnimation(SysTask *task, void *data)
         if (setMoveAnimationData->moveAnim.isSubstitute && setMoveAnimationData->moveAnim.animMode == 0 && PokemonSprite_GetAttribute(setMoveAnimationData->monSprite, MON_SPRITE_HIDE) == FALSE) {
             MoveAnimation moveAnim;
 
-            BattleController_SetMoveAnimation(setMoveAnimationData->battleSys, NULL, &moveAnim, 1, 15, setMoveAnimationData->battler, setMoveAnimationData->battler, NULL);
+            BattleController_SetMoveAnimation(setMoveAnimationData->battleSys, NULL, &moveAnim, 1, 15, setMoveAnimationData->battler, setMoveAnimationData->battler, MOVE_NONE);
             BattleDisplay_PlayMoveAnimation(setMoveAnimationData->battleSys, setMoveAnimationData->battlerData, setMoveAnimationData->battleAnimSys, &moveAnim);
             setMoveAnimationData->state = 7;
         } else {
@@ -4843,7 +4843,7 @@ static void Task_SetMoveAnimation(SysTask *task, void *data)
         BattleDisplay_PopulateBattlerContext(setMoveAnimationData->battleSys, &setMoveAnimationData->moveAnim, &battlerSpriteCtx, setMoveAnimationData->battler);
         ov12_02238390(&battlerSpriteCtx, HEAP_ID_BATTLE);
 
-        BattleController_SetMoveAnimation(setMoveAnimationData->battleSys, NULL, &moveAnim, 1, 16, setMoveAnimationData->battler, setMoveAnimationData->battler, NULL);
+        BattleController_SetMoveAnimation(setMoveAnimationData->battleSys, NULL, &moveAnim, 1, 16, setMoveAnimationData->battler, setMoveAnimationData->battler, MOVE_NONE);
         BattleDisplay_PlayMoveAnimation(setMoveAnimationData->battleSys, setMoveAnimationData->battlerData, setMoveAnimationData->battleAnimSys, &moveAnim);
         setMoveAnimationData->battlerData->isAlternateSprite = 1;
     }
@@ -4972,7 +4972,7 @@ static void Task_PlayFaintingSequence(SysTask *task, void *data)
         if (faintingSequenceData->isSubstitute) {
             MoveAnimation moveAnim;
 
-            BattleController_SetMoveAnimation(faintingSequenceData->battleSys, NULL, &moveAnim, 1, 15, faintingSequenceData->battler, faintingSequenceData->battler, NULL);
+            BattleController_SetMoveAnimation(faintingSequenceData->battleSys, NULL, &moveAnim, 1, 15, faintingSequenceData->battler, faintingSequenceData->battler, MOVE_NONE);
             BattleDisplay_PlayMoveAnimation(faintingSequenceData->battleSys, faintingSequenceData->battlerData, battleAnimSys, &moveAnim);
             faintingSequenceData->state++;
         } else {
@@ -4986,7 +4986,7 @@ static void Task_PlayFaintingSequence(SysTask *task, void *data)
         BattleDisplay_PopulateBattlerContext(faintingSequenceData->battleSys, &faintingSequenceData->moveAnim, &battlerSpriteCtx, faintingSequenceData->battler);
         ov12_022382BC(&battlerSpriteCtx, HEAP_ID_BATTLE);
 
-        BattleController_SetMoveAnimation(faintingSequenceData->battleSys, NULL, &moveAnim, 1, 16, faintingSequenceData->battler, faintingSequenceData->battler, NULL);
+        BattleController_SetMoveAnimation(faintingSequenceData->battleSys, NULL, &moveAnim, 1, 16, faintingSequenceData->battler, faintingSequenceData->battler, MOVE_NONE);
         BattleDisplay_PlayMoveAnimation(faintingSequenceData->battleSys, faintingSequenceData->battlerData, battleAnimSys, &moveAnim);
         faintingSequenceData->battlerData->isAlternateSprite = 0;
         faintingSequenceData->state++;
@@ -5134,7 +5134,7 @@ static void Task_ToggleVanish(SysTask *task, void *data)
         if (toggleVanishData->isSubstitute && toggleVanishData->battlerData->isAlternateSprite == 0) {
             MoveAnimation moveAnim;
 
-            BattleController_SetMoveAnimation(toggleVanishData->battleSys, NULL, &moveAnim, 1, 15, toggleVanishData->battler, toggleVanishData->battler, NULL);
+            BattleController_SetMoveAnimation(toggleVanishData->battleSys, NULL, &moveAnim, 1, 15, toggleVanishData->battler, toggleVanishData->battler, MOVE_NONE);
             BattleDisplay_PlayMoveAnimation(toggleVanishData->battleSys, toggleVanishData->battlerData, battleAnimSys, &moveAnim);
             toggleVanishData->state++;
         } else {
@@ -5148,7 +5148,7 @@ static void Task_ToggleVanish(SysTask *task, void *data)
         BattleDisplay_PopulateBattlerContext(toggleVanishData->battleSys, &toggleVanishData->moveAnim, &battlerSpriteCtx, toggleVanishData->battler);
         ov12_02238390(&battlerSpriteCtx, HEAP_ID_BATTLE);
 
-        BattleController_SetMoveAnimation(toggleVanishData->battleSys, NULL, &moveAnim, 1, 16, toggleVanishData->battler, toggleVanishData->battler, NULL);
+        BattleController_SetMoveAnimation(toggleVanishData->battleSys, NULL, &moveAnim, 1, 16, toggleVanishData->battler, toggleVanishData->battler, MOVE_NONE);
         BattleDisplay_PlayMoveAnimation(toggleVanishData->battleSys, toggleVanishData->battlerData, battleAnimSys, &moveAnim);
         toggleVanishData->battlerData->isAlternateSprite = 1;
         toggleVanishData->state++;

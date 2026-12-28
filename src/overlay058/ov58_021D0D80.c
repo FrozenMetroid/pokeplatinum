@@ -44,9 +44,9 @@
 #include "touch_pad.h"
 #include "touch_screen.h"
 #include "trainer_info.h"
+#include "union_room.h"
 #include "unk_02033200.h"
 #include "unk_020363E8.h"
-#include "unk_0205B33C.h"
 #include "unk_0205C22C.h"
 #include "unk_02095E98.h"
 #include "vram_transfer.h"
@@ -214,7 +214,7 @@ int ov58_021D0D80(ApplicationManager *appMan, int *param1)
         NetworkIcon_Init();
 
         if (CommSys_CurNetId() == 0) {
-            sub_0205BEA8(1);
+            UnionRoom_SetStatus(UR_STATUS_DRAWING);
             sub_02033ED4(1);
         }
 
@@ -300,7 +300,7 @@ int ov58_021D1018(ApplicationManager *appMan, int *param1)
 
     switch (*param1) {
     case 0:
-        journalEntryOnlineEvent = JournalEntry_CreateEventDrewPictures(39);
+        journalEntryOnlineEvent = JournalEntry_CreateEventDrewPictures(HEAP_ID_DRAWING);
 
         JournalEntry_SaveData(v1->unk_04, journalEntryOnlineEvent, JOURNAL_ONLINE_EVENT);
         SetVBlankCallback(NULL, NULL);
@@ -333,7 +333,7 @@ int ov58_021D1018(ApplicationManager *appMan, int *param1)
 
         GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
 
-        sub_0205BEA8(0);
+        UnionRoom_SetStatus(UR_STATUS_NONE);
         sub_02033ED4(0);
         (*param1)++;
         break;
@@ -609,7 +609,7 @@ static void ov58_021D1554(UnkStruct_02095EAC *param0, NARC *param1)
 
     NNS_G2dInitOamManagerModule();
 
-    RenderOam_Init(0, 126, 0, 32, 0, 126, 0, 32, 39);
+    RenderOam_Init(0, 126, 0, 32, 0, 126, 0, 32, HEAP_ID_DRAWING);
     param0->unk_34 = SpriteList_InitRendering(50 + 3, &param0->unk_38, HEAP_ID_DRAWING);
     SetSubScreenViewRect(&param0->unk_38, 0, 256 * FX32_ONE);
 
@@ -677,7 +677,7 @@ static void ov58_021D16D8(UnkStruct_02095EAC *param0)
 
             param0->unk_23C[v0] = SpriteList_AddAffine(&v1);
 
-            Sprite_SetAnimateFlag(param0->unk_23C[v0], 1);
+            Sprite_SetAnimateFlag(param0->unk_23C[v0], TRUE);
             Sprite_SetAnim(param0->unk_23C[v0], v0);
             Sprite_SetDrawFlag(param0->unk_23C[v0], FALSE);
         }
@@ -689,7 +689,7 @@ static void ov58_021D16D8(UnkStruct_02095EAC *param0)
 
             param0->unk_2AC[v0] = SpriteList_AddAffine(&v1);
 
-            Sprite_SetAnimateFlag(param0->unk_2AC[v0], 1);
+            Sprite_SetAnimateFlag(param0->unk_2AC[v0], TRUE);
             Sprite_SetAnim(param0->unk_2AC[v0], Unk_ov58_021D2EEC[v0][2]);
 
             if (v0 >= 8) {
@@ -705,7 +705,7 @@ static void ov58_021D16D8(UnkStruct_02095EAC *param0)
 
             param0->unk_274[v0] = SpriteList_AddAffine(&v1);
 
-            Sprite_SetAnimateFlag(param0->unk_274[v0], 1);
+            Sprite_SetAnimateFlag(param0->unk_274[v0], TRUE);
             Sprite_SetAnim(param0->unk_274[v0], v0);
             Sprite_SetPriority(param0->unk_274[v0], 1);
             Sprite_SetDrawFlag(param0->unk_274[v0], FALSE);
@@ -1776,7 +1776,7 @@ static int ov58_021D2B5C(UnkStruct_02095EAC *param0)
     case 2:
     case 3:
     case 4:
-        sub_0205BEA8(1);
+        UnionRoom_SetStatus(UR_STATUS_DRAWING);
 
         if (v0 < param0->unk_378) {
             if (param0->unk_9458 == 2) {
@@ -1787,7 +1787,7 @@ static int ov58_021D2B5C(UnkStruct_02095EAC *param0)
         }
         break;
     case 5:
-        sub_0205BEA8(8);
+        UnionRoom_SetStatus(UR_STATUS_UNK_08);
         break;
     }
 

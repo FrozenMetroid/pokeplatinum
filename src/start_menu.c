@@ -3,6 +3,7 @@
 #include <nitro.h>
 
 #include "constants/field/map_load.h"
+#include "constants/field/script_ranges.h"
 #include "constants/field_base_tiles.h"
 #include "constants/heap.h"
 #include "constants/start_menu.h"
@@ -78,10 +79,10 @@
 #include "text.h"
 #include "trainer_case.h"
 #include "trainer_info.h"
+#include "union_room.h"
 #include "unk_02033200.h"
 #include "unk_0203D1B8.h"
 #include "unk_020559DC.h"
-#include "unk_0205B33C.h"
 #include "unk_0205C22C.h"
 #include "unk_0206B9D8.h"
 #include "vars_flags.h"
@@ -705,9 +706,9 @@ static BOOL StartMenu_Select(FieldTask *fieldTask)
         menu->state = START_MENU_STATE_END;
         break;
     default:
-        if ((u32)sStartMenuActions[menu->input].callback == MENU_CANCEL) {
+        if ((MenuSelection)sStartMenuActions[menu->input].callback == MENU_CANCEL) {
             menu->state = START_MENU_STATE_END;
-        } else if ((u32)sStartMenuActions[menu->input].callback != MENU_NOTHING_CHOSEN) {
+        } else if ((MenuSelection)sStartMenuActions[menu->input].callback != MENU_NOTHING_CHOSEN) {
             FieldTaskFunc actionTask = sStartMenuActions[menu->input].callback;
             return actionTask(fieldTask);
         }
@@ -723,7 +724,7 @@ static void sub_0203B2EC(StartMenu *menu, FieldSystem *fieldSystem)
             sub_0205C2B0(fieldSystem->unk_80);
 
             CommManager_UnionRestartSearch();
-            sub_0205BEA8(0);
+            UnionRoom_SetStatus(UR_STATUS_NONE);
         }
     }
 }
@@ -1424,8 +1425,8 @@ static BOOL StartMenu_ExitChat(FieldTask *fieldTask)
         EasyChatArgs_CopySentenceTo(menu->taskData, &sentence);
 
         if (CommServerClient_IsInitialized()) {
-            sub_0205C12C(&sentence);
-            sub_0205C010(fieldSystem->unk_7C, &sentence);
+            UnionRoom_SetSentence(&sentence);
+            UnionRoom_SetPendingSentence(fieldSystem->unionRoomMan, &sentence);
         }
 
         menu->state = START_MENU_STATE_8;
@@ -1739,7 +1740,7 @@ static void StartMenu_EvolveInit(FieldTask *fieldTask)
     if (taskData->class == EVO_CLASS_BY_LEVEL) {
         evoData = Evolution_Begin(party, mon, taskData->targetSpecies, SaveData_GetOptions(fieldSystem->saveData), PokemonSummaryScreen_ShowContestData(fieldSystem->saveData), SaveData_GetPokedex(fieldSystem->saveData), SaveData_GetBag(fieldSystem->saveData), SaveData_GetGameRecords(fieldSystem->saveData), SaveData_GetPoketch(fieldSystem->saveData), taskData->method, 0x1, HEAP_ID_EVOLUTION);
     } else {
-        evoData = Evolution_Begin(party, mon, taskData->targetSpecies, SaveData_GetOptions(fieldSystem->saveData), PokemonSummaryScreen_ShowContestData(fieldSystem->saveData), SaveData_GetPokedex(fieldSystem->saveData), SaveData_GetBag(fieldSystem->saveData), SaveData_GetGameRecords(fieldSystem->saveData), SaveData_GetPoketch(fieldSystem->saveData), taskData->method, NULL, HEAP_ID_EVOLUTION);
+        evoData = Evolution_Begin(party, mon, taskData->targetSpecies, SaveData_GetOptions(fieldSystem->saveData), PokemonSummaryScreen_ShowContestData(fieldSystem->saveData), SaveData_GetPokedex(fieldSystem->saveData), SaveData_GetBag(fieldSystem->saveData), SaveData_GetGameRecords(fieldSystem->saveData), SaveData_GetPoketch(fieldSystem->saveData), taskData->method, 0, HEAP_ID_EVOLUTION);
     }
 
     u32 *slot = Heap_Alloc(HEAP_ID_FIELD2, sizeof(u32));

@@ -6,7 +6,6 @@
 
 #include "constants/communication/comm_available_connections.h"
 #include "constants/communication/comm_error.h"
-#include "constants/communication/comm_type.h"
 #include "constants/net.h"
 
 #include "nintendo_wfc/main.h"
@@ -290,10 +289,10 @@ void CommManager_ResetUndergroundServer(void)
 BOOL CommManager_IsConnectingUnderground(void)
 {
     int i;
-    u32 connectFunctions[] = {
-        (u32)CommTask_ConnectUndergroundClient, (u32)CommTask_ConnectUndergroundServer, 0
+    uPtr connectFunctions[] = {
+        (uPtr)CommTask_ConnectUndergroundClient, (uPtr)CommTask_ConnectUndergroundServer, 0
     };
-    u32 task = (u32)sCommMan->task;
+    uPtr task = (uPtr)sCommMan->task;
 
     if (sCommMan == NULL) {
         return FALSE;

@@ -538,7 +538,7 @@ static void WirelessManager_FinishStartScan(void *wm_startscancallback)
         if ((sWirelessManager->ggidScanCallback != NULL) && (callback->gameInfoLength >= 8)) {
             UnkStruct_0203330C *v1 = (UnkStruct_0203330C *)callback->gameInfo.userGameInfo;
 
-            sWirelessManager->ggidScanCallback(callback->gameInfo.ggid, v1->unk_04);
+            sWirelessManager->ggidScanCallback(callback->gameInfo.ggid, v1->commType);
         }
 
         if ((callback->gameInfoLength < 8) || (callback->gameInfo.ggid != sWirelessManager->parentParam.ggid)) {
@@ -1227,7 +1227,7 @@ static s16 WirelessManager_GetRandomChannel(u16 bitmap)
  */
 BOOL WirelessManager_Initialize(void *heap, BOOL isNotListening)
 {
-    u32 heapAddress = (u32)heap;
+    uPtr heapAddress = (uPtr)heap;
 
     if (heapAddress % 32) {
         heapAddress += 32 - (heapAddress % 32);

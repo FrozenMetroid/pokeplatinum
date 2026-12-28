@@ -20,6 +20,28 @@
 #include "sys_task.h"
 #include "touch_screen.h"
 
+enum {
+    BATTLE_MENU_CONFIG_BLANK,
+    BATTLE_MENU_CONFIG_PLAYER_SLOT_1,
+    BATTLE_MENU_CONFIG_PLAYER_SLOT_2,
+    BATTLE_MENU_CONFIG_PLAYER_SLOT_1_SLIDE_IN,
+    BATTLE_MENU_CONFIG_PLAYER_SLOT_2_SLIDE_IN,
+    BATTLE_MENU_CONFIG_FIRST_BATTLE_SLIDE_IN,
+    BATTLE_MENU_CONFIG_FIRST_BATTLE,
+    BATTLE_MENU_CONFIG_SAFARI_SLIDE_IN,
+    BATTLE_MENU_CONFIG_SAFARI,
+    BATTLE_MENU_CONFIG_PAL_PARK_SLIDE_IN,
+    BATTLE_MENU_CONFIG_PAL_PARK,
+    BATTLE_MENU_CONFIG_SELECT_MOVE,
+    BATTLE_MENU_CONFIG_SELECT_TARGET,
+    BATTLE_MENU_CONFIG_YES_NO_BASIC,
+    BATTLE_MENU_CONFIG_YES_NO_FORGET_MOVE,
+    BATTLE_MENU_CONFIG_YES_NO_GIVE_UP_ON_MOVE,
+    BATTLE_MENU_CONFIG_YES_NO_NEXT_MON,
+    BATTLE_MENU_CONFIG_YES_NO_CHANGE_MON,
+    BATTLE_MENU_CONFIG_STOP,
+};
+
 typedef struct SubscreenTilemapRect {
     u8 top;
     u8 bottom;
@@ -100,12 +122,12 @@ typedef struct PartyBallAnimState {
     u8 bounceCount;
 } PartyBallAnimState;
 
-typedef struct MenuCursor {
+typedef struct BattleMenuCursor {
     u8 isActive;
     s8 y;
     s8 x;
     u8 unused_03;
-} MenuCursor;
+} BattleMenuCursor;
 
 typedef struct ActionSelectData {
     u8 battlerType;
@@ -217,7 +239,7 @@ typedef struct BattleSubscreen {
     s32 slideSpeed;
     s32 targetOffset;
     CursorRenderer *cursorRenderer;
-    MenuCursor cursor;
+    BattleMenuCursor cursor;
     u8 suppressActivationSfx;
     u8 isWaitingForPartner;
     struct {

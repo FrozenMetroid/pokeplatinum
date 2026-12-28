@@ -1333,7 +1333,7 @@ static int ov109_021D19FC(UnkStruct_ov109_021D0F70 *param0)
 
 static int ov109_021D1A14(UnkStruct_ov109_021D0F70 *param0)
 {
-    void *journalEntryOnlineEvent = JournalEntry_CreateEventMisc(95, ONLINE_EVENT_SPIN_TRADE);
+    void *journalEntryOnlineEvent = JournalEntry_CreateEventMisc(HEAP_ID_95, ONLINE_EVENT_SPIN_TRADE);
 
     JournalEntry_SaveData(param0->unk_CC->unk_14.journalEntry, journalEntryOnlineEvent, JOURNAL_ONLINE_EVENT);
     GameRecords_IncrementRecordValue(param0->unk_CC->unk_14.records, RECORD_UNK_119);
@@ -3032,7 +3032,12 @@ static void ov109_021D3600(SysTask *param0, void *param1)
     switch (v0->unk_00) {
     case 0:
         if (v0->unk_0C < 4) {
-            int v1[4] = { 1501, 1501, 1501, 1603 };
+            int v1[4] = {
+                SEQ_SE_DP_DECIDE_sseq,
+                SEQ_SE_DP_DECIDE_sseq,
+                SEQ_SE_DP_DECIDE_sseq,
+                SEQ_SE_DP_CON_016_sseq,
+            };
 
             v0->unk_04--;
 

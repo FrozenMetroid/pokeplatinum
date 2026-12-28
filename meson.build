@@ -176,13 +176,15 @@ trainer_ai_o = custom_target(
     output: 'trainer_ai_script.o',
     input: files('src/battle/trainer_ai/script.s'),
     command: [
-        arm_none_eabi_gcc_exe,
-        '-I', meson.global_source_root() / 'include',
-        '-I', meson.global_source_root() / 'asm',
-        '-I', meson.global_build_root(),
-        '-x', 'assembler-with-cpp',
-        '-MD', '-MF', '@DEPFILE@',
-        '-c', '-o', '@OUTPUT@',
+        make_script_bin_sh,
+        '-i', meson.global_source_root() / 'include',
+        '-i', meson.global_source_root() / 'asm',
+        '-i', meson.global_build_root(),
+        '--depfile', '@DEPFILE@',
+        '--enumproc', enumproc_exe,
+        '--assembler', arm_none_eabi_gcc_exe,
+        '--compile-only',
+        '--output', '@OUTPUT@',
         '@INPUT@',
     ],
     depfile: '@BASENAME@.d',
@@ -202,7 +204,8 @@ main = executable('main',
     objects: trainer_ai_o,
     c_args: [
         pokeplatinum_args,
-        '-thumb'
+        '-thumb',
+        '-requireprotos'
     ],
     c_pch: 'include/pch/global_pch.h',
     include_directories: [
@@ -269,6 +272,7 @@ pokeplatinum_nds = custom_target('pokeplatinum.us.nds',
         rom_ini,
         filesys_csv,
     ],
+    depends: map_data_stamp,
     build_by_default: true
 )
 

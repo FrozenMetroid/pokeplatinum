@@ -4,9 +4,9 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/fieldmap.h"
 #include "generated/genders.h"
 #include "generated/hidden_locations.h"
-#include "generated/map_headers.h"
 #include "generated/signpost_types.h"
 
 #include "applications/town_map/defs.h"
@@ -1022,7 +1022,7 @@ static void Task_SwitchBottomScreenToZoomedMap(SysTask *sysTask, void *_appData)
     switch (graphicsMan->taskState) {
     case 0:
         Sprite_SetDrawFlag(graphicsMan->zoomBtnShockwave, TRUE);
-        Sprite_SetAnimateFlag(graphicsMan->zoomBtnShockwave, 1);
+        Sprite_SetAnimateFlag(graphicsMan->zoomBtnShockwave, TRUE);
         Sprite_SetAnimFrame(graphicsMan->zoomBtnShockwave, 1);
         Sound_PlayEffect(SEQ_SE_DP_BUTTON9_sseq);
         graphicsMan->taskState++;

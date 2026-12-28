@@ -135,7 +135,7 @@ static void RankingsMachine_InitSprites(RankingsMachineManager *machineMan);
 static void RankingsMachine_FreeSprites(RankingsMachineManager *machineMan);
 static void RankingsMachine_ShowRecordsList(RankingsMachineManager *machineMan, u16 startListPos, u16 startCursorPos);
 static void RankingsMachine_RemoveRecordsList(RankingsMachineManager *machineMan);
-static void RankingsMachine_SetCursorPos(ListMenu *listMenu, u32 unused, u8 mute);
+static void RankingsMachine_SetCursorPos(ListMenu *listMenu, MenuSelection unused, u8 mute);
 static void RankingsMachine_PrintDeleteInstruction(RankingsMachineManager *machineMan);
 static void RankingsMachine_PrepareForDeletingRecord(RankingsMachineManager *machineMan);
 static void RankingsMachine_PrintRecordExplanation(RankingsMachineManager *machineMan);
@@ -695,8 +695,8 @@ static void RankingsMachine_InitSprites(RankingsMachineManager *machineMan)
                 0x34D8,
                 0x34D8,
                 0x34D8,
-                NULL,
-                NULL,
+                0,
+                0,
             },
             .bgPriority = 1,
             .vramTransfer = FALSE,
@@ -714,8 +714,8 @@ static void RankingsMachine_InitSprites(RankingsMachineManager *machineMan)
                 0x34D8,
                 0x34D8,
                 0x34D8,
-                NULL,
-                NULL,
+                0,
+                0,
             },
             .bgPriority = 1,
             .vramTransfer = FALSE,
@@ -799,7 +799,7 @@ static void RankingsMachine_RemoveRecordsList(RankingsMachineManager *machineMan
     Bg_ScheduleTilemapTransfer(machineMan->bgConfig, BG_LAYER_MAIN_3);
 }
 
-static void RankingsMachine_SetCursorPos(ListMenu *listMenu, u32 unused, u8 mute)
+static void RankingsMachine_SetCursorPos(ListMenu *listMenu, MenuSelection unused, u8 mute)
 {
     u16 listPos, cursorPos, count;
     RankingsMachineManager *machineMan = (RankingsMachineManager *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);

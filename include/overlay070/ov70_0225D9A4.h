@@ -19,7 +19,7 @@
 int ov70_0225D9A4(ApplicationManager *appMan, int *param1);
 int ov70_0225DB90(ApplicationManager *appMan, int *param1);
 int ov70_0225DDF8(ApplicationManager *appMan, int *param1);
-UnkStruct_ov66_0222DFF8 *ov70_0225DEE8(UnkStruct_ov70_0225DEE8 *param0);
+WiFiPlazaSystem *ov70_0225DEE8(UnkStruct_ov70_0225DEE8 *param0);
 UnkStruct_ov70_02263910 *ov70_0225DEEC(UnkStruct_ov70_0225DEE8 *param0);
 UnkStruct_ov70_0225CA20 *ov70_0225DEF0(UnkStruct_ov70_0225DEE8 *param0);
 UnkStruct_ov70_02261E10 *ov70_0225DEF8(UnkStruct_ov70_0225DEE8 *param0);
@@ -54,7 +54,7 @@ const StringList *ov70_0225E054(const UnkStruct_ov70_0225DEE8 *param0);
 BOOL ov70_0225E064(const UnkStruct_ov70_0225DEE8 *param0, u32 param1);
 void ov70_0225E074(UnkStruct_ov70_0225DEE8 *param0, const ListMenuTemplate *param1, u16 param2, u16 param3);
 void ov70_0225E0A4(UnkStruct_ov70_0225DEE8 *param0, const ListMenuTemplate *param1, u16 param2, u16 param3, u8 param4, u8 param5, u8 param6);
-u32 ov70_0225E0D4(UnkStruct_ov70_0225DEE8 *param0);
+MenuSelection ov70_0225E0D4(UnkStruct_ov70_0225DEE8 *param0);
 void ov70_0225E0E4(UnkStruct_ov70_0225DEE8 *param0, u16 *param1, u16 *param2);
 void ov70_0225E0F4(UnkStruct_ov70_0225DEE8 *param0, BOOL param1);
 void ov70_0225E104(UnkStruct_ov70_0225DEE8 *param0, u8 param1, u8 param2, u8 param3, u8 param4);

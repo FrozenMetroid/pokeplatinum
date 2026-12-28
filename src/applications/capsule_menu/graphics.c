@@ -392,7 +392,7 @@ void CapsuleGraphics_OpenCapsuleSelectionMenu(BgConfig *bgConfig, Window *window
     int tilemapLeft, tilemapTop, width, height, baseTile, ySize;
     int stringIDs[4];
 
-    field = SealManger_CapsuleMenuField(appMan, capsuleIndex);
+    field = CapsuleManager_CapsuleSelectionField(appMan, capsuleIndex);
     baseTile = ((9 * 8) + ((27 * 2) + (0 + ((1 + (18 + 12)) + 9))));
     tilemapLeft = 21;
     width = 9;
@@ -444,7 +444,7 @@ void CapsuleGraphics_OpenCapsuleSelectionMenu(BgConfig *bgConfig, Window *window
     for (int i = 0; i < ySize; i++) {
         string = MessageLoader_GetNewString(messageLoader, gSealListMenuEntries[stringIDs[i]].index);
 
-        StringList_AddFromString(appMan->graphicsMan.stringList, string, gSealListMenuEntries[stringIDs[i]].func);
+        StringList_AddFromString(appMan->graphicsMan.stringList, string, (uPtr)gSealListMenuEntries[stringIDs[i]].func);
         String_Free(string);
     }
 

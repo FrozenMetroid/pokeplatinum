@@ -76,10 +76,10 @@ void sub_0208BA84(UnkStruct_0208BA84 *param0, BOOL param1, int param2)
     param0->unk_04 = param2;
 }
 
-static void sub_0208BA8C(SaveData *saveData, int param1, u32 param2)
+static void sub_0208BA8C(SaveData *saveData, enum HeapID heapID, u32 param2)
 {
     JournalEntry *journalEntry = SaveData_GetJournal(saveData);
-    void *journalEntryOnlineEvent = JournalEntry_CreateEventMisc(param1, param2);
+    void *journalEntryOnlineEvent = JournalEntry_CreateEventMisc(heapID, param2);
 
     JournalEntry_SaveData(journalEntry, journalEntryOnlineEvent, JOURNAL_ONLINE_EVENT);
 }
@@ -126,7 +126,7 @@ static void sub_0208BAAC(ApplicationManager *appMan, int param1)
         return;
     }
 
-    sub_0208BA8C(v0->saveData, 119, eventType);
+    sub_0208BA8C(v0->saveData, HEAP_ID_119, eventType);
 }
 
 static int sub_0208BB6C(ApplicationManager *appMan, int *param1)
@@ -206,7 +206,7 @@ static int sub_0208BC08(ApplicationManager *appMan, int *param1)
 {
     UnkStruct_0208BC3C *v0 = ApplicationManager_Data(appMan);
 
-    if (BattleRecording_Exists() == 1) {
+    if (BattleRecording_Exists() == TRUE) {
         BattleRecording_Free();
     }
 
@@ -254,15 +254,15 @@ static BOOL sub_0208BC8C(UnkStruct_0208BC3C *param0, enum HeapID heapID)
         param0->unk_00++;
         break;
     case 1: {
-        int v0;
+        int resultCode;
 
         param0->unk_10 = FieldBattleDTO_New(heapID, 0x0);
 
-        if (BattleRecording_Exists() == 0) {
-            sub_0202F298(param0->saveData, heapID, &v0, param0->unk_10, param0->unk_14->unk_86C);
+        if (!BattleRecording_Exists()) {
+            sub_0202F298(param0->saveData, heapID, &resultCode, param0->unk_10, param0->unk_14->unk_86C);
         } else {
             sub_0202FAFC(param0->unk_10, param0->saveData);
-            v0 = 1;
+            resultCode = LOAD_RESULT_OK;
         }
 
         param0->unk_10->bagCursor = BagCursor_New(heapID);
@@ -275,7 +275,7 @@ static BOOL sub_0208BC8C(UnkStruct_0208BC3C *param0, enum HeapID heapID)
 
         param0->unk_14->unk_874 = 1;
 
-        if (v0 != 1) {
+        if (resultCode != LOAD_RESULT_OK) {
             Heap_Free(param0->unk_10->bagCursor);
             FieldBattleDTO_Free(param0->unk_10);
             param0->unk_00 = 0;

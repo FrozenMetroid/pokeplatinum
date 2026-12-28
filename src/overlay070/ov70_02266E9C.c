@@ -72,15 +72,15 @@ typedef struct {
 static u32 ov70_02268A3C(const WiFiPlazaProfile *param0);
 static String *ov70_02268AAC(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2);
 static String *ov70_02268AF8(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2);
-static BOOL ov70_02268B50(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov66_0222DFF8 *param1, u32 param2);
+static BOOL ov70_02268B50(UnkStruct_ov70_02268BA0 *param0, WiFiPlazaSystem *param1, u32 param2);
 static void ov70_02268BA0(UnkStruct_ov70_02268BA0 *param0);
 static void ov70_02268BA4(UnkStruct_ov70_02268BA0 *param0, u8 param1, u8 param2, UnkStruct_ov70_02263344 *param3, u8 param4);
 static void ov70_02268BBC(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov70_02263344 *param1);
 static void ov70_02268BD8(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov70_02263344 *param1, UnkStruct_ov70_0225DEE8 *param2);
-static void ov70_02268BF4(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov66_0222DFF8 *param1, UnkStruct_ov70_0225DEE8 *param2, u32 param3, const WiFiPlazaProfile *param4, const WiFiPlazaProfile *param5);
+static void ov70_02268BF4(UnkStruct_ov70_02268BA0 *param0, WiFiPlazaSystem *param1, UnkStruct_ov70_0225DEE8 *param2, u32 param3, const WiFiPlazaProfile *param4, const WiFiPlazaProfile *param5);
 static void ov70_02268C44(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2, const WiFiPlazaProfile *param3);
-static BOOL ov70_02268CC8(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov66_0222DFF8 *param1, UnkStruct_ov70_0225DEE8 *param2);
-static void ov70_02268D38(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov66_0222DFF8 *param1, UnkStruct_ov70_0225DEE8 *param2, u32 param3, BOOL param4);
+static BOOL ov70_02268CC8(UnkStruct_ov70_02268BA0 *param0, WiFiPlazaSystem *param1, UnkStruct_ov70_0225DEE8 *param2);
+static void ov70_02268D38(UnkStruct_ov70_02268BA0 *param0, WiFiPlazaSystem *param1, UnkStruct_ov70_0225DEE8 *param2, u32 param3, BOOL param4);
 static void ov70_02268D70(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov70_0225DEE8 *param1);
 static void ov70_02268DB8(UnkStruct_ov70_02268BA0 *param0);
 static void ov70_02268DC4(UnkStruct_ov70_02268BA0 *param0);
@@ -94,8 +94,8 @@ static void ov70_02269018(UnkStruct_ov70_02268E44 *param0, UnkStruct_ov70_0225DE
 static void ov70_02269090(UnkStruct_ov70_02268E44 *param0, UnkStruct_ov70_0225DEE8 *param1);
 static void ov70_02269108(UnkStruct_ov70_02268E44 *param0, UnkStruct_ov70_0225DEE8 *param1);
 static void ov70_02269114(UnkStruct_ov70_02269114 *param0);
-static void ov70_0226911C(UnkStruct_ov70_02269114 *param0, const UnkStruct_ov66_0222DFF8 *param1, u16 param2, u16 param3);
-static void ov70_02269144(UnkStruct_ov70_02269114 *param0, UnkStruct_ov66_0222DFF8 *param1);
+static void ov70_0226911C(UnkStruct_ov70_02269114 *param0, const WiFiPlazaSystem *param1, u16 param2, u16 param3);
+static void ov70_02269144(UnkStruct_ov70_02269114 *param0, WiFiPlazaSystem *param1);
 static BOOL ov70_02269178(const UnkStruct_ov70_02269114 *param0);
 static u16 ov70_02269188(const UnkStruct_ov70_02269114 *param0);
 
@@ -482,7 +482,7 @@ static const UnkStruct_ov70_0226DD5C Unk_ov70_0226DD5C[] = {
 BOOL ov70_02266E9C(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *param1, u32 param2)
 {
     UnkStruct_ov70_02268BA0 *v0;
-    UnkStruct_ov66_0222DFF8 *v1;
+    WiFiPlazaSystem *v1;
     UnkStruct_ov70_022630A4 *v2;
     u32 v3;
     u32 v4;
@@ -865,13 +865,13 @@ BOOL ov70_02266E9C(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         ov70_02268DB8(v0);
         break;
     case 21: {
-        u32 v23;
+        MenuSelection v23;
 
         v23 = ov70_0225E0D4(param1);
 
         switch (v23) {
-        case 0xffffffff:
-        case 0xfffffffe:
+        case MENU_NOTHING_CHOSEN:
+        case MENU_CANCEL:
             ov70_02268DCC(v0, param1);
             break;
         default:
@@ -1100,7 +1100,7 @@ BOOL ov70_02266E9C(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
 BOOL ov70_02267A44(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *param1, u32 param2)
 {
     UnkStruct_ov70_02268BA0 *v0;
-    UnkStruct_ov66_0222DFF8 *v1;
+    WiFiPlazaSystem *v1;
     u32 v2;
     u32 v3;
     String *v4;
@@ -1570,7 +1570,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
 {
     UnkStruct_ov70_02268390 *v0;
     String *v1;
-    UnkStruct_ov66_0222DFF8 *v2;
+    WiFiPlazaSystem *v2;
 
     v0 = ov70_02262E80(param0);
     v2 = ov70_0225DEE8(param1);
@@ -1621,7 +1621,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         ov70_02262E88(param0, 6);
         break;
     case 6: {
-        u32 v3;
+        MenuSelection v3;
         BOOL v4 = 0;
 
         v3 = ov70_0225E0D4(param1);
@@ -1655,7 +1655,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
             ov70_02262E88(param0, 16);
             v4 = 1;
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
         case 7:
             ov70_02262E88(param0, 22);
@@ -1682,7 +1682,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         ov70_02262E88(param0, 9);
         break;
     case 9: {
-        u32 v5;
+        MenuSelection v5;
         BOOL v6 = 0;
 
         v5 = ov70_0225E0D4(param1);
@@ -1700,7 +1700,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
             ov70_02262E88(param0, 12);
             v6 = 1;
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
         case 3:
             ov70_02262E88(param0, 4);
@@ -1760,7 +1760,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         ov70_02262E88(param0, 17);
         break;
     case 17: {
-        u32 v7;
+        MenuSelection v7;
         BOOL v8 = 0;
 
         v7 = ov70_0225E0D4(param1);
@@ -1778,7 +1778,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
             ov70_02262E88(param0, 20);
             v8 = 1;
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
         case 3:
             ov70_02262E88(param0, 4);
@@ -1851,7 +1851,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
 BOOL ov70_0226889C(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *param1, u32 param2)
 {
     UnkStruct_ov70_02268390 *v0;
-    UnkStruct_ov66_0222DFF8 *v1;
+    WiFiPlazaSystem *v1;
     String *v2;
 
     v0 = ov70_02262E80(param0);
@@ -1990,7 +1990,7 @@ static u32 ov70_02268A3C(const WiFiPlazaProfile *param0)
 static String *ov70_02268AAC(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2)
 {
     BOOL v0;
-    UnkStruct_ov66_0222DFF8 *v1;
+    WiFiPlazaSystem *v1;
     int v2;
 
     v1 = ov70_0225DEE8(param0);
@@ -2011,7 +2011,7 @@ static String *ov70_02268AAC(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 pa
 static String *ov70_02268AF8(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2)
 {
     BOOL v0, v1;
-    UnkStruct_ov66_0222DFF8 *v2;
+    WiFiPlazaSystem *v2;
     u32 v3;
 
     v2 = ov70_0225DEE8(param0);
@@ -2030,7 +2030,7 @@ static String *ov70_02268AF8(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 pa
     return ov70_0225E20C(param0, 3, v3);
 }
 
-static BOOL ov70_02268B50(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov66_0222DFF8 *param1, u32 param2)
+static BOOL ov70_02268B50(UnkStruct_ov70_02268BA0 *param0, WiFiPlazaSystem *param1, u32 param2)
 {
     GF_ASSERT(param2 != DWC_LOBBY_INVALID_USER_ID);
 
@@ -2085,7 +2085,7 @@ static void ov70_02268BD8(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov70_022633
     }
 }
 
-static void ov70_02268BF4(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov66_0222DFF8 *param1, UnkStruct_ov70_0225DEE8 *param2, u32 param3, const WiFiPlazaProfile *param4, const WiFiPlazaProfile *param5)
+static void ov70_02268BF4(UnkStruct_ov70_02268BA0 *param0, WiFiPlazaSystem *param1, UnkStruct_ov70_0225DEE8 *param2, u32 param3, const WiFiPlazaProfile *param4, const WiFiPlazaProfile *param5)
 {
     u32 v0;
     u32 v1, v2;
@@ -2137,7 +2137,7 @@ static void ov70_02268C44(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param
     }
 }
 
-static BOOL ov70_02268CC8(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov66_0222DFF8 *param1, UnkStruct_ov70_0225DEE8 *param2)
+static BOOL ov70_02268CC8(UnkStruct_ov70_02268BA0 *param0, WiFiPlazaSystem *param1, UnkStruct_ov70_0225DEE8 *param2)
 {
     u32 v0;
     const WiFiPlazaProfile *v1;
@@ -2174,7 +2174,7 @@ static BOOL ov70_02268CC8(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov66_0222DF
     return 0;
 }
 
-static void ov70_02268D38(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov66_0222DFF8 *param1, UnkStruct_ov70_0225DEE8 *param2, u32 param3, BOOL param4)
+static void ov70_02268D38(UnkStruct_ov70_02268BA0 *param0, WiFiPlazaSystem *param1, UnkStruct_ov70_0225DEE8 *param2, u32 param3, BOOL param4)
 {
     u32 v0;
     const WiFiPlazaProfile *v1;
@@ -2194,7 +2194,7 @@ static void ov70_02268D38(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov66_0222DF
 
 static void ov70_02268D70(UnkStruct_ov70_02268BA0 *param0, UnkStruct_ov70_0225DEE8 *param1)
 {
-    UnkStruct_ov66_0222DFF8 *v0;
+    WiFiPlazaSystem *v0;
     String *v1;
 
     v0 = ov70_0225DEE8(param1);
@@ -2415,7 +2415,7 @@ static void ov70_02269114(UnkStruct_ov70_02269114 *param0)
     param0->unk_00 = 0;
 }
 
-static void ov70_0226911C(UnkStruct_ov70_02269114 *param0, const UnkStruct_ov66_0222DFF8 *param1, u16 param2, u16 param3)
+static void ov70_0226911C(UnkStruct_ov70_02269114 *param0, const WiFiPlazaSystem *param1, u16 param2, u16 param3)
 {
     GF_ASSERT(param0->unk_00 == 0);
     param0->unk_00 = 1;
@@ -2424,7 +2424,7 @@ static void ov70_0226911C(UnkStruct_ov70_02269114 *param0, const UnkStruct_ov66_
     param0->unk_06 = ov66_0222EE30(param1);
 }
 
-static void ov70_02269144(UnkStruct_ov70_02269114 *param0, UnkStruct_ov66_0222DFF8 *param1)
+static void ov70_02269144(UnkStruct_ov70_02269114 *param0, WiFiPlazaSystem *param1)
 {
     u32 v0;
 

@@ -1280,7 +1280,7 @@ u8 BattleSystem_CompareBattlerSpeed(BattleSystem *battleSys, BattleContext *batt
             battler1QuickClaw = 1;
 
             if (ignoreQuickClaw == FALSE) {
-                battleCtx->battleMons[battler1].moveEffectsData.quickClaw = 1;
+                battleCtx->battleMons[battler1].moveEffectsData.quickClaw = TRUE;
             }
         }
     }
@@ -1294,7 +1294,7 @@ u8 BattleSystem_CompareBattlerSpeed(BattleSystem *battleSys, BattleContext *batt
             battler1QuickClaw = 1;
 
             if (ignoreQuickClaw == FALSE) {
-                battleCtx->battleMons[battler1].moveEffectsData.custapBerry = 1;
+                battleCtx->battleMons[battler1].moveEffectsData.custapBerry = TRUE;
             }
         }
     }
@@ -1346,7 +1346,7 @@ u8 BattleSystem_CompareBattlerSpeed(BattleSystem *battleSys, BattleContext *batt
             battler2QuickClaw = 1;
 
             if (ignoreQuickClaw == FALSE) {
-                battleCtx->battleMons[battler2].moveEffectsData.quickClaw = 1;
+                battleCtx->battleMons[battler2].moveEffectsData.quickClaw = TRUE;
             }
         }
     }
@@ -1360,7 +1360,7 @@ u8 BattleSystem_CompareBattlerSpeed(BattleSystem *battleSys, BattleContext *batt
             battler2QuickClaw = 1;
 
             if (ignoreQuickClaw == FALSE) {
-                battleCtx->battleMons[battler2].moveEffectsData.custapBerry = 1;
+                battleCtx->battleMons[battler2].moveEffectsData.custapBerry = TRUE;
             }
         }
     }
@@ -3487,7 +3487,7 @@ static u16 sSoundMoves[] = {
 
 int BattleSystem_TriggerImmunityAbility(BattleContext *battleCtx, int attacker, int defender)
 {
-    int subscript = NULL, moveType;
+    int subscript = 0, moveType;
 
     if (Battler_Ability(battleCtx, attacker) == ABILITY_NORMALIZE) {
         moveType = TYPE_NORMAL;
@@ -3654,7 +3654,7 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
     int result;
     int battler;
     int maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
-    subscript = NULL;
+    subscript = 0;
     result = SWITCH_IN_CHECK_RESULT_CONTINUE;
 
     do {
@@ -3878,7 +3878,7 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
 
                                 if (move) {
                                     effectiveness = 0;
-                                    battleCtx->damage = BattleSystem_ApplyTypeChart(battleSys, battleCtx, move, NULL, j, battler, battleCtx->damage, &effectiveness);
+                                    battleCtx->damage = BattleSystem_ApplyTypeChart(battleSys, battleCtx, move, 0, j, battler, battleCtx->damage, &effectiveness);
 
                                     if ((effectiveness & MOVE_STATUS_INEFFECTIVE) == FALSE
                                         && MoveCannotTriggerAnticipation(battleCtx, move) == FALSE
@@ -6707,7 +6707,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         attackStat = attackStat * 2;
     }
     if (attackerParams.ability == ABILITY_SLOW_START
-        && BattleContext_Get(battleSys, battleCtx, BATTLECTX_TOTAL_TURNS, NULL)
+        && BattleContext_Get(battleSys, battleCtx, BATTLECTX_TOTAL_TURNS, 0)
                 - BattleMon_Get(battleCtx, attacker, BATTLEMON_SLOW_START_TURN_NUMBER, NULL)
             < 5) {
         attackStat /= 2;
@@ -6940,7 +6940,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         }
     }
 
-    if (MOVE_DATA(move).effect == BATTLE_EFFECT_HALVE_DEFENSE) {
+    if (MOVE_DATA(move).effect == BATTLE_EFFECT_FAINT_SELF_HALVE_TARGET_DEFENSE) {
         defenseStat = defenseStat / 2;
     }
 

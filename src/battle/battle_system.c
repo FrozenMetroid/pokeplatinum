@@ -4,13 +4,13 @@
 #include <string.h>
 
 #include "constants/battle.h"
+#include "constants/battle/backgrounds.h"
 #include "constants/battle/battle_script.h"
 #include "constants/game_options.h"
 #include "constants/heap.h"
 #include "constants/items.h"
 #include "constants/rtc.h"
 #include "generated/abilities.h"
-#include "generated/battle_backgrounds.h"
 #include "generated/species.h"
 #include "generated/trainer_message_types.h"
 #include "generated/trainer_score_events.h"
@@ -860,7 +860,7 @@ u8 BattleSystem_IsInitialized(BattleSystem *battleSys)
 u8 BattleSystem_GetSafariEscapeCount(BattleSystem *battleSys)
 {
     GF_ASSERT(battleSys->battleCtx != NULL);
-    return BattleContext_Get(battleSys, battleSys->battleCtx, BATTLECTX_SAFARI_ESCAPE_COUNT, NULL);
+    return BattleContext_Get(battleSys, battleSys->battleCtx, BATTLECTX_SAFARI_ESCAPE_COUNT, 0);
 }
 
 int BattleSystem_GetNumSafariBalls(BattleSystem *battleSys)

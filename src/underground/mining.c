@@ -1125,7 +1125,7 @@ static void Mining_ConfirmStartMiningTask(SysTask *sysTask, void *unused)
             sMiningEnv->printerID = -1;
         }
     } else {
-        int input = Menu_ProcessInputAndHandleExit(sMiningEnv->confirmStartMiningMenu, HEAP_ID_FIELD1);
+        MenuSelection input = Menu_ProcessInputAndHandleExit(sMiningEnv->confirmStartMiningMenu, HEAP_ID_FIELD1);
 
         u8 confirmResult;
         if (input == MENU_NOTHING_CHOSEN) {
@@ -2637,7 +2637,7 @@ static BOOL Mining_ProcessNextDugUpItem(MiningGameContext *ctx)
             if (Spheres_IsMiningItemSphere(itemID)) {
                 UndergroundRecord_AddNumSpheresDug(undergroundRecord, 1);
             } else {
-                FieldSystem_SaveTVSegment_UndergroundTreasuresCorner(sMiningEnv->fieldSystem, itemID, 1);
+                TVSegment_Save_UndergroundTreasuresCorner(sMiningEnv->fieldSystem, itemID, 1);
 
                 // possible bug: rare bones count toward the fossil total
                 if ((itemID >= MINING_TREASURE_HELIX_FOSSIL) && ((MINING_TREASURE_RARE_BONE + 1) > itemID) || (itemID == MINING_TREASURE_ARMOR_FOSSIL) || (itemID == MINING_TREASURE_SKULL_FOSSIL)) {

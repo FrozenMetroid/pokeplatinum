@@ -51,9 +51,9 @@
 #include "system.h"
 #include "text.h"
 #include "trainer_info.h"
+#include "union_room.h"
 #include "unk_020363E8.h"
 #include "unk_02038ED4.h"
-#include "unk_0205B33C.h"
 #include "unk_0209BDF8.h"
 #include "vram_transfer.h"
 #include "wireless_manager.h"
@@ -209,7 +209,7 @@ int ov109_021D3D50(ApplicationManager *appMan, int *param1)
         CommManager_SetMaxNumConnections(3);
 
         if (CommSys_CurNetId() == 0) {
-            sub_0205BEA8(13);
+            UnionRoom_SetStatus(UR_STATUS_SPIN_TRADING);
         }
 
         NetworkIcon_Init();
@@ -591,7 +591,7 @@ static void ov109_021D441C(UnkStruct_ov109_021D5140 *param0, NARC *param1)
     int v0;
 
     NNS_G2dInitOamManagerModule();
-    RenderOam_Init(0, 126, 0, 32, 0, 126, 0, 32, 95);
+    RenderOam_Init(0, 126, 0, 32, 0, 126, 0, 32, HEAP_ID_95);
 
     param0->unk_60 = SpriteList_InitRendering(30, &param0->unk_64, HEAP_ID_95);
     GF_ASSERT(param0->unk_60);
@@ -646,7 +646,7 @@ static void ov109_021D4518(UnkStruct_ov109_021D5140 *param0)
 
             param0->unk_29C[v0 + 1] = SpriteList_AddAffine(&v1);
 
-            Sprite_SetAnimateFlag(param0->unk_29C[v0 + 1], 1);
+            Sprite_SetAnimateFlag(param0->unk_29C[v0 + 1], TRUE);
             Sprite_SetAnim(param0->unk_29C[v0 + 1], 27 + (v0 - 1) * 2);
             Sprite_SetDrawFlag(param0->unk_29C[v0 + 1], FALSE);
         }
@@ -831,7 +831,7 @@ static const WindowTemplate Unk_ov109_021D5D94 = {
 
 static int ov109_021D4950(UnkStruct_ov109_021D5140 *param0, int param1)
 {
-    param0->unk_394 = Menu_MakeYesNoChoice(param0->unk_14, &Unk_ov109_021D5D94, 1 + (18 + 12), 11, 95);
+    param0->unk_394 = Menu_MakeYesNoChoice(param0->unk_14, &Unk_ov109_021D5D94, 1 + (18 + 12), 11, HEAP_ID_95);
     param0->unk_3B8 = 5;
 
     ov109_021D48D0(param0);
@@ -841,7 +841,7 @@ static int ov109_021D4950(UnkStruct_ov109_021D5140 *param0, int param1)
 static int ov109_021D4980(UnkStruct_ov109_021D5140 *param0, int param1)
 {
     int v0;
-    u32 v1;
+    MenuSelection v1;
 
     if (CommSys_CurNetId()) {
         if (param0->unk_10->unk_28) {
@@ -868,10 +868,10 @@ static int ov109_021D4980(UnkStruct_ov109_021D5140 *param0, int param1)
         return param1;
     }
 
-    v1 = Menu_ProcessInputAndHandleExit(param0->unk_394, 95);
+    v1 = Menu_ProcessInputAndHandleExit(param0->unk_394, HEAP_ID_95);
 
-    if (v1 != 0xffffffff) {
-        if (v1 == 0xfffffffe) {
+    if (v1 != MENU_NOTHING_CHOSEN) {
+        if (v1 == MENU_CANCEL) {
             if (CommSys_CurNetId() == 0) {
                 int v2 = 0;
 
@@ -955,7 +955,7 @@ static int ov109_021D4B44(UnkStruct_ov109_021D5140 *param0, int param1)
 
 static int ov109_021D4B64(UnkStruct_ov109_021D5140 *param0, int param1)
 {
-    param0->unk_394 = Menu_MakeYesNoChoice(param0->unk_14, &Unk_ov109_021D5D94, 1 + (18 + 12), 11, 95);
+    param0->unk_394 = Menu_MakeYesNoChoice(param0->unk_14, &Unk_ov109_021D5D94, 1 + (18 + 12), 11, HEAP_ID_95);
     param0->unk_3B8 = 23;
 
     ov109_021D48D0(param0);
@@ -966,7 +966,7 @@ static int ov109_021D4B64(UnkStruct_ov109_021D5140 *param0, int param1)
 static int ov109_021D4B94(UnkStruct_ov109_021D5140 *param0, int param1)
 {
     int v0;
-    u32 v1;
+    MenuSelection v1;
 
     if ((ov109_021D548C() != param0->unk_10->unk_2C) || (param0->unk_10->unk_30 != 0)) {
         if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
@@ -977,10 +977,10 @@ static int ov109_021D4B94(UnkStruct_ov109_021D5140 *param0, int param1)
         return param1;
     }
 
-    v1 = Menu_ProcessInputAndHandleExit(param0->unk_394, 95);
+    v1 = Menu_ProcessInputAndHandleExit(param0->unk_394, HEAP_ID_95);
 
-    if (v1 != 0xffffffff) {
-        if (v1 == 0xfffffffe) {
+    if (v1 != MENU_NOTHING_CHOSEN) {
+        if (v1 == MENU_CANCEL) {
             int v2 = 0;
 
             sub_0209BEBC(param0->unk_10, 7, &v2, 1);
@@ -990,7 +990,7 @@ static int ov109_021D4B94(UnkStruct_ov109_021D5140 *param0, int param1)
             if (CommSys_CurNetId() == 0) {
                 param0->unk_3B8 = 24;
                 param0->unk_4AB6 = ov109_021D548C();
-                sub_0205BEA8(12);
+                UnionRoom_SetStatus(UR_STATUS_UNK_12);
             } else {
                 GF_ASSERT(FALSE);
             }
@@ -1043,10 +1043,10 @@ static int ov109_021D4CC8(UnkStruct_ov109_021D5140 *param0, int param1)
 {
     gSystem.inhibitReset = 1;
 
-    void *journalEntryOnlineEvent = JournalEntry_CreateEventMixedRecords(95);
+    void *journalEntryOnlineEvent = JournalEntry_CreateEventMixedRecords(HEAP_ID_95);
     JournalEntry_SaveData(param0->unk_0C->unk_14.journalEntry, journalEntryOnlineEvent, JOURNAL_ONLINE_EVENT);
 
-    journalEntryOnlineEvent = JournalEntry_CreateEventMisc(95, ONLINE_EVENT_SPIN_TRADE);
+    journalEntryOnlineEvent = JournalEntry_CreateEventMisc(HEAP_ID_95, ONLINE_EVENT_SPIN_TRADE);
     JournalEntry_SaveData(param0->unk_0C->unk_14.journalEntry, journalEntryOnlineEvent, JOURNAL_ONLINE_EVENT);
     GameRecords_IncrementTrainerScore(param0->unk_0C->unk_14.records, TRAINER_SCORE_EVENT_UNK_20);
     sub_02038ED4(&param0->unk_414);
@@ -1062,7 +1062,7 @@ static int ov109_021D4D20(UnkStruct_ov109_021D5140 *param0, int param1)
     }
 
     if (sub_02038EDC(param0->unk_0C->unk_14.saveData, 2, &param0->unk_414)) {
-        Sound_StopEffect(1624, 8);
+        Sound_StopEffect(SEQ_SE_DP_F209_sseq, 8);
         ov109_021D55A8(param0, 13, 0);
         ov109_021D48EC(param0, 29);
 
@@ -1111,7 +1111,7 @@ static int ov109_021D4DBC(UnkStruct_ov109_021D5140 *param0, int param1)
 
 static int ov109_021D4DF8(UnkStruct_ov109_021D5140 *param0, int param1)
 {
-    param0->unk_394 = Menu_MakeYesNoChoice(param0->unk_14, &Unk_ov109_021D5D94, 1 + (18 + 12), 11, 95);
+    param0->unk_394 = Menu_MakeYesNoChoice(param0->unk_14, &Unk_ov109_021D5D94, 1 + (18 + 12), 11, HEAP_ID_95);
     param0->unk_3B8 = 12;
 
     ov109_021D48D0(param0);
@@ -1120,7 +1120,7 @@ static int ov109_021D4DF8(UnkStruct_ov109_021D5140 *param0, int param1)
 
 static int ov109_021D4E28(UnkStruct_ov109_021D5140 *param0, int param1)
 {
-    int v0;
+    MenuSelection v0;
 
     if ((param0->unk_10->unk_2C != ov109_021D548C()) || (param0->unk_10->unk_30 != 0)) {
         if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
@@ -1131,10 +1131,10 @@ static int ov109_021D4E28(UnkStruct_ov109_021D5140 *param0, int param1)
         return param1;
     }
 
-    v0 = Menu_ProcessInputAndHandleExit(param0->unk_394, 95);
+    v0 = Menu_ProcessInputAndHandleExit(param0->unk_394, HEAP_ID_95);
 
-    if (v0 != 0xffffffff) {
-        if (v0 == 0xfffffffe) {
+    if (v0 != MENU_NOTHING_CHOSEN) {
+        if (v0 == MENU_CANCEL) {
             int v1 = 0;
 
             param0->unk_3B8 = 0;
@@ -1285,7 +1285,7 @@ static int ov109_021D5098(UnkStruct_ov109_021D5140 *param0, int param1)
 
 static int ov109_021D510C(UnkStruct_ov109_021D5140 *param0, int param1)
 {
-    sub_0205BEA8(12);
+    UnionRoom_SetStatus(UR_STATUS_UNK_12);
     StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_CIRCLE_OUT, FADE_TYPE_CIRCLE_OUT, COLOR_BLACK, 16, 1, HEAP_ID_95);
 
     param0->unk_08 = 1;
@@ -1303,7 +1303,7 @@ void ov109_021D5140(UnkStruct_ov109_021D5140 *param0, int param1, u8 param2)
         break;
     case 13:
         if (param0->unk_394 != NULL) {
-            Menu_DestroyForExit(param0->unk_394, 95);
+            Menu_DestroyForExit(param0->unk_394, HEAP_ID_95);
             param0->unk_394 = NULL;
         }
 
@@ -1316,7 +1316,7 @@ void ov109_021D5140(UnkStruct_ov109_021D5140 *param0, int param1, u8 param2)
         ov109_021D55A8(param0, 12, 0);
 
         if (param0->unk_394 != NULL) {
-            Menu_DestroyForExit(param0->unk_394, 95);
+            Menu_DestroyForExit(param0->unk_394, HEAP_ID_95);
             param0->unk_394 = NULL;
         }
 
@@ -1333,7 +1333,7 @@ void ov109_021D5140(UnkStruct_ov109_021D5140 *param0, int param1, u8 param2)
         }
 
         if (param0->unk_394 != NULL) {
-            Menu_DestroyForExit(param0->unk_394, 95);
+            Menu_DestroyForExit(param0->unk_394, HEAP_ID_95);
             param0->unk_394 = NULL;
         }
 
@@ -1351,7 +1351,7 @@ void ov109_021D5140(UnkStruct_ov109_021D5140 *param0, int param1, u8 param2)
         }
 
         if (param0->unk_394 != NULL) {
-            Menu_DestroyForExit(param0->unk_394, 95);
+            Menu_DestroyForExit(param0->unk_394, HEAP_ID_95);
             param0->unk_394 = NULL;
         }
 
@@ -1730,7 +1730,7 @@ static int ov109_021D58AC(UnkStruct_ov109_021D5140 *param0, int param1)
         ov109_021D5858(param0, -1);
 
         if (param0->unk_394 != NULL) {
-            Menu_DestroyForExit(param0->unk_394, 95);
+            Menu_DestroyForExit(param0->unk_394, HEAP_ID_95);
             param0->unk_394 = NULL;
         }
         return 2;
@@ -1738,7 +1738,7 @@ static int ov109_021D58AC(UnkStruct_ov109_021D5140 *param0, int param1)
     case 2:
     case 3:
     case 4:
-        sub_0205BEA8(13);
+        UnionRoom_SetStatus(UR_STATUS_SPIN_TRADING);
 
         if (v0 < param0->unk_4AA8) {
             switch (param0->unk_4AB5) {
@@ -1754,7 +1754,7 @@ static int ov109_021D58AC(UnkStruct_ov109_021D5140 *param0, int param1)
         }
         break;
     case 5:
-        sub_0205BEA8(12);
+        UnionRoom_SetStatus(UR_STATUS_UNK_12);
         ov109_021D5858(param0, param1);
         break;
     }

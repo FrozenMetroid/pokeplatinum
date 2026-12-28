@@ -17,6 +17,7 @@
 #include "bag.h"
 #include "bag_context.h"
 #include "ball_seal_info.h"
+#include "battle_tower_save.h"
 #include "bg_window.h"
 #include "camera.h"
 #include "field_message.h"
@@ -59,7 +60,6 @@
 #include "unk_0203D1B8.h"
 #include "unk_0208C098.h"
 #include "vars_flags.h"
-#include "wifi_battle_tower_save.h"
 
 #include "res/graphics/shop_menu/shop_gra.naix"
 #include "res/graphics/sprite_templates/shop_menu.h"
@@ -83,8 +83,8 @@ static u8 Shop_MoveCamera(ShopMenu *shopMenu);
 static u8 Shop_SelectBuyMenu(ShopMenu *shopMenu);
 static u8 Shop_MoveCameraBack(FieldSystem *fieldSystem, ShopMenu *shopMenu);
 static void Shop_InitItemsList(ShopMenu *shopMenu);
-static void Shop_MenuCursorCallback(ListMenu *menu, u32 index, u8 onInit);
-static void Shop_MenuPrintCallback(ListMenu *menu, u32 index, u8 yOffset);
+static void Shop_MenuCursorCallback(ListMenu *menu, MenuSelection index, u8 onInit);
+static void Shop_MenuPrintCallback(ListMenu *menu, MenuSelection index, u8 yOffset);
 static void Shop_PrintCurrentMoney(ShopMenu *shopMenu, u8 clearCurrMoney);
 static u8 Shop_ShowPurchaseMenu(ShopMenu *shopMenu);
 static u8 Shop_SelectPurchaseMenu(ShopMenu *shopMenu);
@@ -695,7 +695,7 @@ static void Shop_InitItemsList(ShopMenu *shopMenu)
     shopMenu->listMenu = ListMenu_New(&listTemplate, 0, 0, HEAP_ID_FIELD2);
 }
 
-static void Shop_MenuCursorCallback(ListMenu *menu, u32 index, u8 onInit)
+static void Shop_MenuCursorCallback(ListMenu *menu, MenuSelection index, u8 onInit)
 {
     ShopMenu *shopMenu = (ShopMenu *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
@@ -759,7 +759,7 @@ static void Shop_MenuCursorCallback(ListMenu *menu, u32 index, u8 onInit)
     Window_ScheduleCopyToVRAM(&shopMenu->windows[SHOP_WINDOW_ITEM_DESCRIPTION]);
 }
 
-static void Shop_MenuPrintCallback(ListMenu *menu, u32 index, u8 yOffset)
+static void Shop_MenuPrintCallback(ListMenu *menu, MenuSelection index, u8 yOffset)
 {
     ShopMenu *shopMenu = (ShopMenu *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
@@ -858,7 +858,7 @@ static void Shop_PrintCurrentMoney(ShopMenu *shopMenu, u8 clearCurrMoney)
 
 static u8 Shop_SelectBuyMenu(ShopMenu *shopMenu)
 {
-    u32 input;
+    MenuSelection input;
     u16 prevPos, currPos;
 
     ListMenu_GetListAndCursorPos(shopMenu->listMenu, NULL, &prevPos);
@@ -1152,7 +1152,7 @@ static u8 Shop_ShowConfirmPurchase(ShopMenu *shopMenu)
 static u8 Shop_SelectConfirmPurchase(ShopMenu *shopMenu)
 {
     switch (Menu_ProcessInputAndHandleExit(shopMenu->choiceMenu, HEAP_ID_FIELD2)) {
-    case 0: {
+    case MENU_YES: {
         String *string;
 
         if (shopMenu->martType == MART_TYPE_NORMAL) {
@@ -1217,7 +1217,7 @@ static u8 Shop_ConfirmItemPurchase(ShopMenu *shopMenu)
 
     if (shopMenu->martType == MART_TYPE_NORMAL) {
         Bag_TryAddItem(shopMenu->destInventory, shopMenu->itemId, shopMenu->itemAmount, HEAP_ID_FIELD2);
-        FieldSystem_SaveTVSegment_SinnohShoppingChampCorner(shopMenu->saveData, shopMenu->itemId, shopMenu->itemAmount);
+        TVSegment_Save_SinnohShoppingChampCorner(shopMenu->saveData, shopMenu->itemId, shopMenu->itemAmount);
     } else if (shopMenu->martType == MART_TYPE_FRONTIER) {
         Bag_TryAddItem(shopMenu->destInventory, shopMenu->itemId, shopMenu->itemAmount, HEAP_ID_FIELD2);
     } else if (shopMenu->martType == MART_TYPE_DECOR) {

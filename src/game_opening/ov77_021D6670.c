@@ -77,17 +77,17 @@ static const u8 Unk_ov77_021D7930[4] = {
 
 static void ov77_021D6670()
 {
-    const int heapId = HEAP_ID_76;
+    const enum HeapID heapID = HEAP_ID_76;
 
     {
         CharTransferTemplate v1 = {
-            1, 0, 0, heapId
+            1, 0, 0, heapID
         };
 
         CharTransfer_Init(&v1);
     }
 
-    PlttTransfer_Init(1, heapId);
+    PlttTransfer_Init(1, heapID);
     CharTransfer_ClearBuffers();
     PlttTransfer_Clear();
 }
@@ -182,7 +182,7 @@ void ov77_021D67B0(UnkStruct_ov77_021D670C *param0)
 static void ov77_021D6800(UnkStruct_ov77_021D6800 *param0)
 {
     int i;
-    const int heapID = HEAP_ID_76;
+    const enum HeapID heapID = HEAP_ID_76;
 
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
@@ -240,7 +240,7 @@ static void ov77_021D6964(UnkStruct_ov77_021D6800 *param0)
 
         param0->unk_1B0[v0].unk_04 = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_1B0[v0].unk_04, 0);
+        Sprite_SetAnimateFlag(param0->unk_1B0[v0].unk_04, FALSE);
         Sprite_SetDrawFlag(param0->unk_1B0[v0].unk_04, FALSE);
     }
 }
@@ -298,7 +298,7 @@ static void ov77_021D6A44(UnkStruct_ov77_021D6ADC *param0, const u8 param1, cons
             Sprite_SetPosition(v1->unk_04, &v3);
         }
 
-        Sprite_SetAnimateFlag(v1->unk_04, 1);
+        Sprite_SetAnimateFlag(v1->unk_04, TRUE);
         Sprite_SetDrawFlag(v1->unk_04, TRUE);
 
         v1->unk_08 = SysTask_Start(ov77_021D6B48, v1, 20);
@@ -358,7 +358,7 @@ static void ov77_021D6B48(SysTask *param0, void *param1)
         SysTask_Done(param0);
         v0->unk_08 = NULL;
         v0->unk_00 = 0;
-        Sprite_SetAnimateFlag(v0->unk_04, 0);
+        Sprite_SetAnimateFlag(v0->unk_04, FALSE);
         Sprite_SetDrawFlag(v0->unk_04, FALSE);
     }
 }
@@ -389,7 +389,7 @@ static void ov77_021D6BAC(UnkStruct_ov77_021D6734 *param0, const u8 param1, int 
             Sprite_SetPosition(v2->unk_04, &v3);
         }
 
-        Sprite_SetAnimateFlag(v2->unk_04, 1);
+        Sprite_SetAnimateFlag(v2->unk_04, TRUE);
 
         if (param2 == 0) {
             Sprite_SetDrawFlag(v2->unk_04, TRUE);
@@ -411,7 +411,7 @@ static void ov77_021D6C44(SysTask *param0, void *param1)
         SysTask_Done(param0);
         v0->unk_08 = NULL;
         v0->unk_00 = 0;
-        Sprite_SetAnimateFlag(v0->unk_04, 0);
+        Sprite_SetAnimateFlag(v0->unk_04, FALSE);
         Sprite_SetDrawFlag(v0->unk_04, FALSE);
     }
 }

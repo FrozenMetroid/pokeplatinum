@@ -23,7 +23,7 @@
 
 typedef struct UnkStruct_ov70_0226C6F8_t {
     UnkStruct_ov70_0225DEE8 *unk_00;
-    UnkStruct_ov66_0222DFF8 *unk_04;
+    WiFiPlazaSystem *unk_04;
     UnkStruct_ov70_02261E10 *unk_08;
     UnkStruct_ov70_0225CA20 *unk_0C;
     UnkStruct_ov70_0226C39C *unk_10;
@@ -36,7 +36,7 @@ static u32 ov70_0226C848(PPW_LOBBY_TIME_EVENT param0);
 static u32 ov70_0226C87C(PPW_LOBBY_TIME_EVENT param0);
 static void ov70_0226C8A8(UnkStruct_ov70_0226C6F8 *param0);
 
-UnkStruct_ov70_0226C6F8 *ov70_0226C60C(u32 heapID, UnkStruct_ov70_0225DEE8 *param1)
+UnkStruct_ov70_0226C6F8 *ov70_0226C60C(enum HeapID heapID, UnkStruct_ov70_0225DEE8 *param1)
 {
     UnkStruct_ov70_0226C6F8 *v0;
     u32 v1, v2, v3;

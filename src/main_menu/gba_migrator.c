@@ -209,9 +209,6 @@ static void ov97_022349E0(GBAMigrator *migrator);
 static void ov97_02234ECC(GBAMigrator *migrator);
 static void ov97_02235310(GBAMigrator *migrator);
 static void CopySelectedMonToPalParkTransfer(GBAMigrator *migrator);
-void String_CopyNumChars(String *param0, const u16 *param1, u32 param2);
-void String_CopyChars(String *param0, const u16 *param1);
-void BoxMonGBAToBoxMon(GBABoxPokemon *gbaBoxMon, BoxPokemon *boxMon);
 
 UnkStruct_ov97_0223F434 *Unk_ov97_0223F434;
 
@@ -227,7 +224,7 @@ static int sGBAHMMoves[] = {
 };
 
 static int sMigrateFromGBAGameMessageIDs[] = {
-    NULL,
+    0,
     [VERSION_SAPPHIRE] = MigrateFromGBA_Text_FromSapphire,
     [VERSION_RUBY] = MigrateFromGBA_Text_FromRuby,
     [VERSION_EMERALD] = MigrateFromGBA_Text_FromEmerald,
@@ -236,7 +233,7 @@ static int sMigrateFromGBAGameMessageIDs[] = {
 };
 
 static int sSavingOnGBAGameAndPlatinumMessageIDs[] = {
-    NULL,
+    0,
     [VERSION_SAPPHIRE] = MigrateFromGBA_Text_SavingOnSapphireAndPlatinum,
     [VERSION_RUBY] = MigrateFromGBA_Text_SavingOnRubyAndPlatinum,
     [VERSION_EMERALD] = MigrateFromGBA_Text_SavingOnEmeraldAndPlatinum,
@@ -254,7 +251,7 @@ static u8 sGBAGameRectPalettes[] = {
 };
 
 static int sCannotMigrateMessageIDs[] = {
-    [CAN_MIGRATE] = NULL,
+    [CAN_MIGRATE] = 0,
     [CANNOT_MIGRATE_GBA_PAK_READ_ERROR] = MigrateFromGBA_Text_ErrorReadingGBAPak,
     [CANNOT_MIGRATE_WAIT_FOR_FULL_DAY] = MigrateFromGBA_Text_FullDayHasntPassed,
     [CANNOT_MIGRATE_DIFFERENT_CONSOLE] = MigrateFromGBA_Text_DifferentDsOrInternalClockAltered,
@@ -429,7 +426,7 @@ static void CopySelectedMonToPalParkTransfer(GBAMigrator *migrator)
         boxNum = migrator->selectedMonData[i].boxId;
         gbaBoxMon = &migrator->pokemonStorage->boxes[boxNum][boxPos];
 
-        BoxMonGBAToBoxMon(gbaBoxMon, boxMon);
+        GBABoxPokemon_ToBoxMon(gbaBoxMon, boxMon);
         BoxMonToTransferData(transfer, boxMon, i);
     }
 
@@ -803,7 +800,7 @@ static void InitBoxPokemonSprites(GBAMigrator *migrator)
                 migrator->unk_20C[count].monIconSprite = SpriteList_AddAffine(&v3);
             }
 
-            Sprite_SetAnimateFlag(migrator->unk_20C[count].monIconSprite, 1);
+            Sprite_SetAnimateFlag(migrator->unk_20C[count].monIconSprite, TRUE);
             Sprite_SetAnim(migrator->unk_20C[count].monIconSprite, 10 + count);
             Sprite_SetExplicitPriority(migrator->unk_20C[count].monIconSprite, 1);
             Sprite_SetDrawFlag(migrator->unk_20C[count].monIconSprite, TRUE);
@@ -816,7 +813,7 @@ static void InitBoxPokemonSprites(GBAMigrator *migrator)
                 migrator->unk_20C[count].heldItemSprite = SpriteList_AddAffine(&v3);
             }
 
-            Sprite_SetAnimateFlag(migrator->unk_20C[count].heldItemSprite, 1);
+            Sprite_SetAnimateFlag(migrator->unk_20C[count].heldItemSprite, TRUE);
             Sprite_SetAnim(migrator->unk_20C[count].heldItemSprite, 40);
             Sprite_SetExplicitPriority(migrator->unk_20C[count].heldItemSprite, 1);
             Sprite_SetDrawFlag(migrator->unk_20C[count].heldItemSprite, FALSE);
@@ -844,7 +841,7 @@ static Sprite *ov97_02234638(GBAMigrator *migrator, int param1, int param2, int 
 
     v1 = SpriteList_AddAffine(&v0);
 
-    Sprite_SetAnimateFlag(v1, 1);
+    Sprite_SetAnimateFlag(v1, TRUE);
     Sprite_SetAnim(v1, param3);
     Sprite_SetExplicitPriority(v1, 1);
     Sprite_SetDrawFlag(v1, param4);
@@ -1511,7 +1508,7 @@ static void ov97_02234F88(GBAMigrator *migrator)
 
         migrator->selectedMonIcons[i] = SpriteList_AddAffine(&v5);
 
-        Sprite_SetAnimateFlag(migrator->selectedMonIcons[i], 1);
+        Sprite_SetAnimateFlag(migrator->selectedMonIcons[i], TRUE);
         Sprite_SetAnim(migrator->selectedMonIcons[i], 10 + i);
         Sprite_SetExplicitPriority(migrator->selectedMonIcons[i], 1);
         Sprite_SetDrawFlag(migrator->selectedMonIcons[i], TRUE);

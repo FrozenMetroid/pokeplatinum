@@ -27,6 +27,8 @@
 #include "sys_task_manager.h"
 #include "system.h"
 
+#include "res/graphics/battle/background/background.naix"
+
 typedef struct PaletteShimmerSpark {
     PaletteShimmerEffect *shimmerEffect;
     int paletteIndex;
@@ -105,7 +107,7 @@ int TradeSequence_Init(ApplicationManager *appMan, int *unused)
 
             NNS_G2dInitOamManagerModule();
 
-            RenderOam_Init(0, 128, 0, 32, 1, 127, 0, 32, 57);
+            RenderOam_Init(0, 128, 0, 32, 1, 127, 0, 32, HEAP_ID_TRADE_SEQUENCE);
             sequenceData->spriteList = SpriteList_InitRendering(64, &sequenceData->renderer, HEAP_ID_TRADE_SEQUENCE);
             SetSubScreenViewRect(&(sequenceData->renderer), 0, 192 + 40 << FX32_SHIFT);
 
@@ -531,9 +533,9 @@ void TradeSequence_LoadPokemonPlatform(TradeSequenceData *sequenceData, int poke
     u32 narcMemberIdx;
 
     if (pokemonIndex == 0) {
-        narcMemberIdx = 262;
+        narcMemberIdx = pokemon_sprite_small_NSCR;
     } else {
-        narcMemberIdx = (sequenceData->flipSprite) ? 263 : 262;
+        narcMemberIdx = (sequenceData->flipSprite) ? pokemon_sprite_small_flipped_NSCR : pokemon_sprite_small_NSCR;
     }
 
     screenBuffer = Graphics_GetScrnData(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, narcMemberIdx, FALSE, &screenData, HEAP_ID_TRADE_SEQUENCE);
@@ -594,7 +596,7 @@ Sprite *TradeSequence_AddSprite(TradeSequenceData *sequenceData, SpriteResources
     sprite = SpriteList_Add(&template);
 
     if (sprite) {
-        Sprite_SetAnimateFlag(sprite, 1);
+        Sprite_SetAnimateFlag(sprite, TRUE);
         Sprite_SetAnimSpeed(sprite, FX32_ONE);
     }
 

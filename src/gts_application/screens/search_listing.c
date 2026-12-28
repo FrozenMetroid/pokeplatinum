@@ -207,7 +207,7 @@ static void GTSSearchListing_InitSprites(GTSApplicationState *appState)
 
     appState->listingCursorSprite = SpriteList_AddAffine(&template);
 
-    Sprite_SetAnimateFlag(appState->listingCursorSprite, 1);
+    Sprite_SetAnimateFlag(appState->listingCursorSprite, TRUE);
     Sprite_SetAnim(appState->listingCursorSprite, 37);
     NetworkIcon_Init();
 }
@@ -271,7 +271,7 @@ static void GTSSearchListing_InitStrings(GTSApplicationState *appState)
     }
 
     if (listing->trainerRegion != 0) {
-        StringTemplate_SetCityName(appState->stringTemplate, 9, listing->trainerCountry, listing->trainerRegion);
+        StringTemplate_SetRegionName(appState->stringTemplate, 9, listing->trainerCountry, listing->trainerRegion);
     }
 
     appState->trainerLocationStrings[0] = MessageUtil_ExpandedString(appState->stringTemplate, appState->gtsMessageLoader, Text_Gts_Template_Country, HEAP_ID_62);
@@ -348,7 +348,7 @@ static int GTSSearchListing_ShowConfirmationMenu(GTSApplicationState *appState)
 
 static int GTSSearchListing_HandleConfirmationMenu(GTSApplicationState *appState)
 {
-    int result = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
+    MenuSelection result = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
 
     if (result != MENU_NOTHING_CHOSEN) {
         if (result == MENU_CANCEL) {

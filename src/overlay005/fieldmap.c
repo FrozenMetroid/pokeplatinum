@@ -7,6 +7,7 @@
 #include "constants/field/field_effect_renderer.h"
 #include "constants/field/map.h"
 #include "constants/field/map_load.h"
+#include "constants/fieldmap.h"
 #include "constants/heap.h"
 
 #include "field/field_system.h"
@@ -14,10 +15,13 @@
 #include "field/field_system_sub2_t.h"
 #include "overlay005/area_data.h"
 #include "overlay005/area_light.h"
+#include "overlay005/bicycle_slope.h"
 #include "overlay005/dynamic_terrain_height.h"
+#include "overlay005/field_bottom_screen.h"
 #include "overlay005/field_camera.h"
 #include "overlay005/field_effect_manager.h"
 #include "overlay005/field_effect_renderer.h"
+#include "overlay005/field_poketch.h"
 #include "overlay005/fog_manager.h"
 #include "overlay005/hblank_system.h"
 #include "overlay005/honey_tree.h"
@@ -27,12 +31,9 @@
 #include "overlay005/map_prop_animation.h"
 #include "overlay005/model_attributes.h"
 #include "overlay005/ov5_021D1A94.h"
-#include "overlay005/ov5_021D5BC0.h"
 #include "overlay005/ov5_021D5EB8.h"
-#include "overlay005/ov5_021EA714.h"
 #include "overlay005/ov5_021ECC20.h"
 #include "overlay005/ov5_021ECE40.h"
-#include "overlay005/ov5_021EE75C.h"
 #include "overlay005/ov5_021EF4BC.h"
 #include "overlay005/ov5_021F10E8.h"
 #include "overlay005/secret_base_props.h"
@@ -634,7 +635,7 @@ static void ov5_021D1524(BgConfig *bgl)
 static void ov5_021D154C(void)
 {
     NNS_G2dInitOamManagerModule();
-    RenderOam_Init(0, 124, 0, 31, 0, 124, 0, 31, 4);
+    RenderOam_Init(0, 124, 0, 31, 0, 124, 0, 31, HEAP_ID_FIELD1);
 }
 
 static void ov5_021D1570(void)
@@ -655,7 +656,7 @@ void ov5_021D15B4(void)
 {
     {
         CharTransferTemplate v0 = {
-            20, 0x8000, 0x4000, 4
+            20, 0x8000, 0x4000, HEAP_ID_FIELD1
         };
 
         CharTransfer_InitWithVramModes(&v0, GX_OBJVRAMMODE_CHAR_1D_32K, GX_OBJVRAMMODE_CHAR_1D_32K);
@@ -888,7 +889,7 @@ static void ov5_021D1968(FieldSystem *fieldSystem)
 
     TextureResourceManager_LoadTexture(fieldSystem->unk_04->unk_10, AreaDataManager_GetMapTexture(fieldSystem->areaDataManager));
     DynamicMapFeatures_Init(fieldSystem);
-    ov5_021EE7C0(fieldSystem);
+    BicycleSlope_StartTask(fieldSystem);
     SetVBlankCallback(fieldmap, fieldSystem);
 }
 

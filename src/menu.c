@@ -1,9 +1,9 @@
 #include "menu.h"
 
 #include "bg_window.h"
-#include "colored_arrow.h"
 #include "font.h"
 #include "heap.h"
+#include "menu_cursor.h"
 #include "message.h"
 #include "render_window.h"
 #include "sound_playback.h"
@@ -25,7 +25,7 @@ Menu *Menu_New(const MenuTemplate *template, u8 xOffset, u8 yOffset, u8 cursorSt
     Menu *menu = Heap_Alloc(heapID, sizeof(Menu));
 
     menu->template = *template;
-    menu->cursor = ColoredArrow_New(heapID);
+    menu->cursor = MenuCursor_New(heapID);
     menu->cancelKeys = cancelKeys;
     menu->cursorPos = cursorStart;
     menu->width = CalcMaxEntryWidth(menu);
@@ -60,17 +60,17 @@ void Menu_Free(Menu *menu, u8 *outCursorPos)
         *outCursorPos = menu->cursorPos;
     }
 
-    ColoredArrow_Free(menu->cursor);
+    MenuCursor_Free(menu->cursor);
     Heap_FreeExplicit(menu->heapID, menu);
 }
 
-u32 Menu_ProcessInput(Menu *menu)
+MenuSelection Menu_ProcessInput(Menu *menu)
 {
     menu->lastAction = MENU_ACTION_NONE;
 
     if (JOY_NEW(PAD_BUTTON_A)) {
         Sound_PlayEffect(SE_CONFIRM_sseq_3);
-        return menu->template.choices[menu->cursorPos].callbackFunction;
+        return (MenuSelection)menu->template.choices[menu->cursorPos].callbackFunction;
     }
 
     if (JOY_NEW(menu->cancelKeys)) {
@@ -113,7 +113,7 @@ u32 Menu_ProcessInput(Menu *menu)
     return MENU_NOTHING_CHOSEN;
 }
 
-u32 Menu_ProcessInputWithSound(Menu *menu, u16 sdatID)
+MenuSelection Menu_ProcessInputWithSound(Menu *menu, u16 sdatID)
 {
     menu->lastAction = MENU_ACTION_NONE;
 
@@ -162,7 +162,7 @@ u32 Menu_ProcessInputWithSound(Menu *menu, u16 sdatID)
     return MENU_NOTHING_CHOSEN;
 }
 
-u32 Menu_ProcessExternalInput(Menu *menu, u8 input)
+MenuSelection Menu_ProcessExternalInput(Menu *menu, u8 input)
 {
     switch (input) {
     case MENU_INPUT_CONFIRM:
@@ -171,7 +171,7 @@ u32 Menu_ProcessExternalInput(Menu *menu, u8 input)
 
     case MENU_INPUT_CANCEL:
         Sound_PlayEffect(SE_CONFIRM_sseq_3);
-        return 0xfffffffe;
+        return MENU_CANCEL;
 
     case MENU_INPUT_MOVE_UP:
         TryMovingCursorAndPlaySound(menu, SCROLL_DIRECTION_UP, SE_CONFIRM_sseq_3);
@@ -339,7 +339,7 @@ static void DrawCursor(Menu *menu)
 
     u8 x, y;
     CalcCursorDrawCoords(menu, &x, &y, menu->cursorPos);
-    ColoredArrow_Print(menu->cursor, menu->template.window, x, y);
+    MenuCursor_Print(menu->cursor, menu->template.window, x, y);
 }
 
 static void CalcCursorDrawCoords(Menu *menu, u8 *outX, u8 *outY, u8 cursorPos)
@@ -378,9 +378,9 @@ Menu *Menu_MakeYesNoChoice(BgConfig *bgConfig, const WindowTemplate *winTemplate
     return Menu_MakeYesNoChoiceWithCursorAt(bgConfig, winTemplate, borderTileStart, borderPalette, 0, heapID);
 }
 
-u32 Menu_ProcessInputAndHandleExit(Menu *menu, u32 heapID)
+MenuSelection Menu_ProcessInputAndHandleExit(Menu *menu, u32 heapID)
 {
-    u32 result = Menu_ProcessInput(menu);
+    MenuSelection result = Menu_ProcessInput(menu);
     if (result != MENU_NOTHING_CHOSEN) {
         Menu_DestroyForExit(menu, heapID);
     }
@@ -388,9 +388,9 @@ u32 Menu_ProcessInputAndHandleExit(Menu *menu, u32 heapID)
     return result;
 }
 
-u32 Menu_ProcessExternalInputAndHandleExit(Menu *menu, u8 input, u32 heapID)
+MenuSelection Menu_ProcessExternalInputAndHandleExit(Menu *menu, u8 input, u32 heapID)
 {
-    u32 result = Menu_ProcessExternalInput(menu, input);
+    MenuSelection result = Menu_ProcessExternalInput(menu, input);
     if (result != MENU_NOTHING_CHOSEN) {
         Menu_DestroyForExit(menu, heapID);
     }

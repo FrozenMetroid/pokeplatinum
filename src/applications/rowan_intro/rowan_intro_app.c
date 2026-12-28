@@ -1042,7 +1042,7 @@ static BOOL RowanIntro_DisplayMessage(RowanIntro *manager, u32 textID, BOOL endE
     return isFinished;
 }
 
-static void RowanIntro_ListMenuCursorCallback(ListMenu *menu, u32 index, u8 onInit)
+static void RowanIntro_ListMenuCursorCallback(ListMenu *menu, MenuSelection index, u8 onInit)
 {
     if (onInit == FALSE) {
         Sound_PlayEffect(SE_CONFIRM_sseq_3);
@@ -1560,8 +1560,8 @@ static void RowanIntro_LoadBunearySprite(RowanIntro *manager)
         GENDER_MALE,
         FACE_FRONT,
         FALSE,
-        NULL,
-        NULL);
+        0,
+        0);
 
     rawData = Heap_Alloc(manager->heapID, (10 * 10) * 2);
 

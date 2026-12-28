@@ -53,6 +53,7 @@
 
 #include "battle_frontier.h"
 #include "battle_frontier_stats.h"
+#include "battle_tower_save.h"
 #include "bg_window.h"
 #include "brightness_controller.h"
 #include "comm_manager.h"
@@ -90,7 +91,6 @@
 #include "unk_02033200.h"
 #include "unk_020363E8.h"
 #include "vars_flags.h"
-#include "wifi_battle_tower_save.h"
 #include "wifi_list.h"
 
 #include "constdata/const_020EA358.h"
@@ -740,7 +740,7 @@ static BOOL WaitForYesNoResult(FrontierScriptContext *ctx)
 {
     FrontierScriptManager *scriptMan = ctx->scriptMan;
     u16 *destVar = FrontierScriptContext_GetVarPointer(ctx, ctx->data[0]);
-    u32 result = Menu_ProcessInputAndHandleExit(scriptMan->menu, scriptMan->heapID);
+    MenuSelection result = Menu_ProcessInputAndHandleExit(scriptMan->menu, scriptMan->heapID);
     if (result == MENU_NOTHING_CHOSEN) {
         return FALSE;
     }
@@ -1345,14 +1345,12 @@ static int ov104_02230A2C(u16 param0, u16 param1)
 
 static BOOL FrontierScrCmd_6E(FrontierScriptContext *ctx)
 {
-    int v0;
-    FieldBattleDTO *dto;
     FieldFrontierDTO *fieldData = BattleFrontier_GetFieldData(ctx->scriptMan->frontier);
-
-    dto = Heap_Alloc(HEAP_ID_FIELD2, sizeof(FieldBattleDTO));
+    FieldBattleDTO *dto = Heap_Alloc(HEAP_ID_FIELD2, sizeof(FieldBattleDTO));
     MI_CpuClear8(dto, sizeof(FieldBattleDTO));
 
-    sub_0202F298(fieldData->saveData, 11, &v0, dto, 0);
+    int resultCode;
+    sub_0202F298(fieldData->saveData, HEAP_ID_FIELD2, &resultCode, dto, 0);
     Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, BATTLE_TRAINER_sseq, 1);
     BattleFrontier_RunSubApp(ctx->scriptMan->frontier, &gBattleApplicationTemplate, dto, 1, NULL);
 
@@ -1367,11 +1365,11 @@ static BOOL FrontierScrCmd_FreeBattleRecording(FrontierScriptContext *ctx)
 
 static BOOL FrontierScrCmd_70(FrontierScriptContext *ctx)
 {
-    int v0;
+    int resultCode;
     FieldFrontierDTO *fieldData = BattleFrontier_GetFieldData(ctx->scriptMan->frontier);
     u16 *v2 = FrontierScriptContext_TryGetVarPointer(ctx);
 
-    *v2 = sub_0202F330(fieldData->saveData, 11, &v0, 0);
+    *v2 = sub_0202F330(fieldData->saveData, HEAP_ID_FIELD2, &resultCode, 0);
     return FALSE;
 }
 
@@ -1573,7 +1571,7 @@ static BOOL FrontierScrCmd_GiveBattlePoints(FrontierScriptContext *ctx)
 
     broadcast = SaveData_GetTVBroadcast(fieldData->saveData);
 
-    sub_0206D0C8(broadcast, battlePoints);
+    TVBroadcast_UpdateBattlePointData(broadcast, battlePoints);
     GameRecords_AddToRecordValue(SaveData_GetGameRecords(fieldData->saveData), RECORD_BATTLE_POINTS_RECEIVED, battlePoints);
     WifiBattleTowerRecord_UpdateBattlePoints(SaveData_GetWifiBattleTowerRecord(fieldData->saveData), battlePoints, BATTLE_POINTS_FUNC_ADD);
 
@@ -1911,7 +1909,7 @@ static void ov104_022313FC(SysTask *param0, void *param1)
                     v12 %= 256;
                 }
 
-                G2x_SetBGyAffine_((u32)&v2[v1].unk_00, &v5, 0, 0, v12, v13);
+                G2x_SetBGyAffine_((uPtr)&v2[v1].unk_00, &v5, 0, 0, v12, v13);
 
                 v12 = v8 + v4->unk_00[v0].unk_08;
                 v13 = v9 + v4->unk_00[v0].unk_0A;
@@ -1931,7 +1929,7 @@ static void ov104_022313FC(SysTask *param0, void *param1)
                     v12 %= 256;
                 }
 
-                G2x_SetBGyAffine_((u32)&v2[v1].unk_10, &v5, 0, 0, v12, v13);
+                G2x_SetBGyAffine_((uPtr)&v2[v1].unk_10, &v5, 0, 0, v12, v13);
             }
         }
 
@@ -1976,7 +1974,7 @@ static void ov104_022313FC(SysTask *param0, void *param1)
                 v16 %= 256;
             }
 
-            G2x_SetBGyAffine_((u32)&v2[v1].unk_00, &v5, 0, 0, v16, v17);
+            G2x_SetBGyAffine_((uPtr)&v2[v1].unk_00, &v5, 0, 0, v16, v17);
 
             v16 = v8 + v4->unk_00[v0].unk_08;
             v17 = v9 + v4->unk_00[v0].unk_0A;
@@ -1996,7 +1994,7 @@ static void ov104_022313FC(SysTask *param0, void *param1)
                 v16 %= 256;
             }
 
-            G2x_SetBGyAffine_((u32)&v2[v1].unk_10, &v5, 0, 0, v16, v17);
+            G2x_SetBGyAffine_((uPtr)&v2[v1].unk_10, &v5, 0, 0, v16, v17);
         }
     }
 }
@@ -2020,7 +2018,7 @@ static BOOL ov104_02231720(UnkStruct_ov104_02231148 *param0)
         param0->unk_10 = 0;
         param0->unk_24 = Heap_Alloc(HEAP_ID_94, sizeof(UnkStruct_ov104_022313FC));
         param0->unk_24->unk_604 = 1;
-        param0->unk_24->unk_600 = ov104_0223F1B4((u32)&reg_G2_BG2PA, &v0, HEAP_ID_94);
+        param0->unk_24->unk_600 = ov104_0223F1B4((uPtr)&reg_G2_BG2PA, &v0, HEAP_ID_94);
 
         int v1;
 
@@ -2078,7 +2076,7 @@ static BOOL ov104_02231864(UnkStruct_ov104_02231148 *param0)
         param0->unk_10 = 0;
         param0->unk_24 = Heap_Alloc(HEAP_ID_94, sizeof(UnkStruct_ov104_022313FC));
         param0->unk_24->unk_604 = 2;
-        param0->unk_24->unk_600 = ov104_0223F1B4((u32)&reg_G2_BG2PA, &v0, HEAP_ID_94);
+        param0->unk_24->unk_600 = ov104_0223F1B4((uPtr)&reg_G2_BG2PA, &v0, HEAP_ID_94);
 
         int v1;
 
@@ -2135,7 +2133,7 @@ static BOOL ov104_022319CC(UnkStruct_ov104_02231148 *param0)
         param0->unk_04++;
         break;
     case 1:
-        ov104_0223F0B0(&param0->unk_18, 0, 191, (0xFFFF / 192) * 2, FX32_CONST(18), 4 * 100, REG_BG3HOFS_ADDR, 0, 5 - 1);
+        ov104_0223F0B0(&param0->unk_18, 0, 191, (0xFFFF / 192) * 2, FX32_CONST(18), 4 * 100, (uPtr)REG_BG3HOFS_ADDR, 0, 5 - 1);
         param0->unk_04++;
         break;
     default:

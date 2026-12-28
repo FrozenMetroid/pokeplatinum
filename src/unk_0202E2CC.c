@@ -6,7 +6,6 @@
 #include "constants/tv_broadcast.h"
 
 #include "struct_defs/struct_0202E7E4.h"
-#include "struct_defs/struct_0202E7F0.h"
 #include "struct_defs/struct_0202E7FC.h"
 #include "struct_defs/struct_0202E808.h"
 #include "struct_defs/struct_0202E810.h"
@@ -15,6 +14,7 @@
 #include "struct_defs/struct_0202E834.h"
 #include "struct_defs/tv.h"
 #include "struct_defs/tv_segment_contest_hall_showcased_pokemon.h"
+#include "struct_defs/tv_segment_poffin_cooking_poffin_data.h"
 
 #include "inlines.h"
 #include "rtc.h"
@@ -435,9 +435,9 @@ UnkStruct_0202E7E4 *sub_0202E7E4(TVBroadcast *broadcast)
     return &broadcast->unk_ADE;
 }
 
-UnkStruct_0202E7F0 *sub_0202E7F0(TVBroadcast *broadcast)
+TVSegment_PoffinCooking_PoffinData *TVBroadcast_GetPoffinData(TVBroadcast *broadcast)
 {
-    return &broadcast->unk_B02;
+    return &broadcast->poffinData;
 }
 
 UnkStruct_0202E7FC *sub_0202E7FC(TVBroadcast *broadcast)
@@ -460,12 +460,12 @@ UnkStruct_0202E81C *sub_0202E81C(TVBroadcast *broadcast)
     return &broadcast->unk_B2E;
 }
 
-UnkStruct_0202E828 *sub_0202E828(TVBroadcast *broadcast)
+TVBroadcast_BattlePointData *TVBroadcast_GetBattlePointData(TVBroadcast *broadcast)
 {
-    return &broadcast->unk_B44;
+    return &broadcast->battlePointData;
 }
 
-UnkStruct_0202E834 *sub_0202E834(TVBroadcast *broadcast)
+TVBroadcast_GTSData *TVBroadcast_GetGTSData(TVBroadcast *broadcast)
 {
-    return &broadcast->unk_B4C;
+    return &broadcast->gtsData;
 }

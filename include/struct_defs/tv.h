@@ -4,7 +4,6 @@
 #include "constants/tv_broadcast.h"
 
 #include "struct_defs/struct_0202E7E4.h"
-#include "struct_defs/struct_0202E7F0.h"
 #include "struct_defs/struct_0202E7FC.h"
 #include "struct_defs/struct_0202E808.h"
 #include "struct_defs/struct_0202E810.h"
@@ -12,6 +11,9 @@
 #include "struct_defs/struct_0202E828.h"
 #include "struct_defs/struct_0202E834.h"
 #include "struct_defs/tv_segment_contest_hall_showcased_pokemon.h"
+#include "struct_defs/tv_segment_poffin_cooking_poffin_data.h"
+
+#include "charcode.h"
 
 #define TV_BROADCAST_MAX_PLAYED_SEGMENTS 4
 
@@ -27,7 +29,7 @@ typedef struct TVEpisode {
     u8 gameVersion;
     u8 language;
     u8 gender;
-    u16 name[8];
+    charcode_t name[8];
     TVSegmentInstance *details;
 } TVEpisode;
 
@@ -52,13 +54,13 @@ typedef struct TVBroadcast {
     TVWifiEpisode unk_8AC[8];
     TVSegment_ContestHall_ShowcasedPokemon showcasedPokemon;
     UnkStruct_0202E7E4 unk_ADE;
-    UnkStruct_0202E7F0 unk_B02;
+    TVSegment_PoffinCooking_PoffinData poffinData;
     UnkStruct_0202E7FC unk_B04;
     UnkStruct_0202E808 safariGame;
     UnkStruct_0202E810 unk_B10;
     UnkStruct_0202E81C unk_B2E;
-    UnkStruct_0202E828 unk_B44;
-    UnkStruct_0202E834 unk_B4C;
+    TVBroadcast_BattlePointData battlePointData;
+    TVBroadcast_GTSData gtsData;
 } TVBroadcast;
 
 #endif // POKEPLATINUM_STRUCT_DEF_TV_H

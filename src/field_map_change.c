@@ -4,14 +4,17 @@
 #include <string.h>
 
 #include "constants/field/map_load.h"
+#include "constants/field/script_ranges.h"
 #include "constants/field_base_tiles.h"
 #include "constants/heap.h"
 #include "constants/overworld_weather.h"
 
+#include "struct_defs/events.h"
 #include "struct_defs/map_load_mode.h"
 #include "struct_defs/player_data.h"
 
 #include "field/field_system.h"
+#include "overlay005/field_bottom_screen.h"
 #include "overlay005/map_name_popup.h"
 #include "overlay005/ov5_021E135C.h"
 #include "overlay005/save_info_window.h"
@@ -66,9 +69,9 @@
 #include "trainer_info.h"
 #include "underground.h"
 #include "underground_map_transition.h"
+#include "union_room.h"
 #include "unk_0203D1B8.h"
 #include "unk_020559DC.h"
-#include "unk_0205B33C.h"
 #include "unk_0205C22C.h"
 #include "vars_flags.h"
 
@@ -167,11 +170,11 @@ static void FieldTask_FadeInFieldWarp(FieldTask *task);
 static BOOL FieldTask_StartUndergroundMapTransition(FieldTask *task, enum UGMapTransition param1);
 
 static const MapLoadMode sMapLoadMode[] = {
-    { 0x1, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000 },
-    { 0x2, TRUE, TRUE, 0x1, TRUE, FALSE, 0x10, 0xC4000 },
-    { 0x3, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000 },
-    { 0x4, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xC4000 },
-    { 0x1, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xA0000 }
+    { FIELD_BOTTOM_SCREEN_POKETCH, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000 },
+    { FIELD_BOTTOM_SCREEN_UNDERGROUND, TRUE, TRUE, 0x1, TRUE, FALSE, 0x10, 0xC4000 },
+    { FIELD_BOTTOM_SCREEN_UNION_ROOM, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000 },
+    { FIELD_BOTTOM_SCREEN_POKETCH_UNAVAILABLE, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xC4000 },
+    { FIELD_BOTTOM_SCREEN_POKETCH, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xA0000 }
 };
 
 static const WindowTemplate sYesNoWindowTemplate = {
@@ -229,7 +232,7 @@ static void FieldMapChange_SetNewLocation(FieldSystem *fieldSystem, const Locati
         fieldSystem->location->x = warpEvent->x;
         fieldSystem->location->z = warpEvent->z;
 
-        if (warpEvent->destWarpID == 0x100) {
+        if (warpEvent->destWarpID == WARP_ID_DYNAMIC) {
             Location *v3, *entrance;
 
             v3 = FieldOverworldState_GetSpecialLocation(fieldState);
@@ -405,7 +408,7 @@ static void FieldMapChange_RemoveTerrainCollisionManager(FieldSystem *fieldSyste
     GF_ASSERT(fieldSystem->terrainCollisionMan != NULL);
 
     fieldSystem->terrainCollisionMan = NULL;
-    fieldSystem->bottomScreen = 5;
+    fieldSystem->bottomScreen = FIELD_BOTTOM_SCREEN_NONE;
 
     if (fieldSystem->mapLoadMode->useSeparateTerrainAttributes) {
         TerrainAttributes_Free(fieldSystem);
@@ -575,8 +578,8 @@ static BOOL FieldTask_LoadMapFromError(FieldTask *task)
         (*state)++;
         break;
     case 2:
-        fieldSystem->unk_7C = FieldSystem_InitCommUnionRoom(fieldSystem);
-        fieldSystem->unk_80 = sub_0205C22C(fieldSystem->unk_7C);
+        fieldSystem->unionRoomMan = FieldSystem_InitUnionRoom(fieldSystem);
+        fieldSystem->unk_80 = sub_0205C22C(fieldSystem->unionRoomMan);
         FieldTransition_StartMap(task);
         (*state)++;
         break;
@@ -1431,12 +1434,12 @@ void sub_020545EC(FieldSystem *fieldSystem)
     MI_CpuClear8(mapChangeData, sizeof(MapChangeUnionData));
 
     mapChangeData->location = *location;
-    sub_0205B388(fieldSystem);
+    FieldSystem_ExitUnionRoom(fieldSystem);
     sub_0205C2E0(fieldSystem->unk_80);
     fieldSystem->mapLoadType = MAP_LOAD_TYPE_OVERWORLD;
 
     FieldSystem_CreateTask(fieldSystem, sub_02054538, mapChangeData);
-    fieldSystem->unk_7C = NULL;
+    fieldSystem->unionRoomMan = NULL;
 }
 
 static BOOL sub_02054648(FieldTask *task)
@@ -1498,8 +1501,8 @@ void sub_02054708(FieldTask *task)
 
     Location_Set(&mapChangeData->location, MAP_HEADER_UNION_ROOM, -1, 8, 14, 0);
 
-    fieldSystem->unk_7C = FieldSystem_InitCommUnionRoom(fieldSystem);
-    fieldSystem->unk_80 = sub_0205C22C(fieldSystem->unk_7C);
+    fieldSystem->unionRoomMan = FieldSystem_InitUnionRoom(fieldSystem);
+    fieldSystem->unk_80 = sub_0205C22C(fieldSystem->unionRoomMan);
     fieldSystem->mapLoadType = MAP_LOAD_TYPE_UNION;
 
     FieldTask_InitCall(task, sub_02054648, mapChangeData);

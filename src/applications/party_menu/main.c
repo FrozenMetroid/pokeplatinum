@@ -575,7 +575,7 @@ static int sub_0207E5F4(PartyMenuApplication *application)
 
 static int HandleContextMenuInput(PartyMenuApplication *application)
 {
-    u32 input = Menu_ProcessInput(application->contextMenu);
+    MenuSelection input = Menu_ProcessInput(application->contextMenu);
     switch (input) {
     case MENU_NOTHING_CHOSEN:
         break;
@@ -629,10 +629,10 @@ static int DrawYesNoChoice(PartyMenuApplication *application)
 
 static int sub_0207E714(PartyMenuApplication *application)
 {
-    switch (Menu_ProcessInputAndHandleExit(application->contextMenu, 12)) {
-    case 0:
+    switch (Menu_ProcessInputAndHandleExit(application->contextMenu, HEAP_ID_PARTY_MENU)) {
+    case MENU_YES:
         return application->yesnoCallbacks.onYes(application);
-    case 0xfffffffe:
+    case MENU_CANCEL:
         return application->yesnoCallbacks.onNo(application);
     }
 
@@ -2426,12 +2426,12 @@ static int PartyMenu_GetTouchScreenPartyBallPressed(PartyMenuApplication *applic
 
 static u8 HandleWindowInputEvent(PartyMenuApplication *application, int *partyMenuState)
 {
-    u32 v0 = Menu_ProcessInput(application->contextMenu);
+    MenuSelection v0 = Menu_ProcessInput(application->contextMenu);
 
     switch (v0) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         break;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         Window_EraseMessageBox(&application->windows[33], 1);
         PartyMenu_ClearContextWindow(application);
 
@@ -2710,7 +2710,7 @@ static int ApplyItemEffectOnPokemon(PartyMenuApplication *app)
 
         if (Item_IsHerbalMedicine(app->partyMenu->usedItemID) == TRUE && app->partyMenu->broadcast != NULL) {
             Pokemon *mon = Party_GetPokemonBySlotIndex(app->partyMenu->party, app->currPartySlot);
-            FieldSystem_SaveTVSegment_HerbalMedicineTrainerSightingDummy(app->partyMenu->broadcast, mon, app->partyMenu->usedItemID);
+            TVSegment_Save_HerbalMedicineTrainerSightingDummy(app->partyMenu->broadcast, mon, app->partyMenu->usedItemID);
         }
 
         PartyMenu_SetItemUseCallback(app);
@@ -2922,7 +2922,7 @@ static int ProcessPokemonItemSwap(PartyMenuApplication *application)
         PartyMenu_AddLongMessagePrinter(application);
     }
         return v0;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         return ResetWindowOnInput(application);
     }
 

@@ -5,6 +5,7 @@ battle_sprites = []
 base_directory = meson.current_source_dir()
 base_build_directory = meson.current_build_dir()
 
+subdir('background')
 subdir('ball_throws')
 subdir('healthbox')
 subdir('interface')
@@ -15,7 +16,7 @@ subdir('type_icons')
 
 battle_sprites_narc = custom_target(
   'sprites.narc',
-  output: [ 'sprites.narc', 'sprites.naix' ],
+  output: [ 'sprites.narc', 'sprites.naix', 'sprites.recs' ],
   input: battle_sprites,
 
   command: [
