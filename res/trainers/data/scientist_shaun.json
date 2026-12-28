@@ -2,7 +2,7 @@
     "name": "Shaun",
     "class": "TRAINER_CLASS_SCIENTIST",
     "items": [
-        "ITEM_X_ATTACK"
+        "ITEM_X_SPECIAL"
     ],
     "ai_flags": [
         "AI_FLAG_BASIC",

@@ -2,7 +2,7 @@
     "name": "Stefano",
     "class": "TRAINER_CLASS_SCIENTIST",
     "items": [
-        "ITEM_X_DEFENSE"
+        "ITEM_X_SP_DEF"
     ],
     "ai_flags": [
         "AI_FLAG_BASIC",
@@ -11,9 +11,9 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RALTS",
+            "species": "SPECIES_KIRLIA",
             "form": 0,
-            "level": 26,
+            "level": 29,
             "item": null,
             "moves": [
                 "MOVE_PSYCHIC",
