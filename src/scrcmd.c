@@ -7589,3 +7589,9 @@ static BOOL ScriptContext_WaitCameraTranslation(ScriptContext *ctx)
     }
     return FALSE;
 }
+
+static BOOL ScrCmd_InitDailyFeebasRandomValues(ScriptContext *ctx)
+{
+    SaveData_DailyRandomizeFeebasValues(ctx->fieldSystem->saveData);
+    return FALSE;
+}

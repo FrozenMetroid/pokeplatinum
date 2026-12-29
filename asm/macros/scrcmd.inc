@@ -5143,6 +5143,10 @@
     .short SCRCMD_WAITCAMERATRANSLATION
     .endm
 
+    .macro InitDailyFeebasRandomValues
+    .short SCRCMD_INITDAILYFEEBASRANDOMVALUES
+    .endm
+
 
 
 // CONVENIENCE MACROS

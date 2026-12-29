@@ -13,6 +13,7 @@
     ScriptEntry TwinleafTownPlayerHouse2F_RivalTriggerWest
     ScriptEntry TwinleafTownPlayerHouse2F_RivalTriggerEast
     ScriptEntry TwinleafTownPlayerHouse2F_RivalTriggerSouth
+    ScriptEntry TwinleafTownPlayerHouse2F_Debugger // exists in the final rom because I can't be bothered, but can't be accessed
     ScriptEntryEnd
 
 TwinleafTownPlayerHouse2F_OnTransition:
@@ -41,7 +42,7 @@ TwinleafTownPlayerHouse2F_Wii:
 
 TwinleafTownPlayerHouse2F_PC:
 .if DEBUG_FLY_FROM_START
-    Debug_SetAllTownsVisited
+    Debug_SetAllTownsVisited:
     GiveBadge BADGE_ID_COAL
     GiveBadge BADGE_ID_FOREST
     GiveBadge BADGE_ID_COBBLE
@@ -261,6 +262,47 @@ TwinleafTownPlayerHouse2F_RivalLeaveSouth:
     ApplyMovement LOCALID_RIVAL, TwinleafTownPlayerHouse2F_Movement_RivalLeaveSouth
     WaitMovement
     Return
+
+TwinleafTownPlayerHouse2F_Debugger:
+    LockAll
+    GiveBadge BADGE_ID_COAL
+    GiveBadge BADGE_ID_FOREST
+    GiveBadge BADGE_ID_COBBLE
+    GiveBadge BADGE_ID_FEN
+    GiveBadge BADGE_ID_RELIC
+    GiveBadge BADGE_ID_MINE
+    GiveBadge BADGE_ID_ICICLE
+    GiveBadge BADGE_ID_BEACON
+    AddItem ITEM_HM01, 1, VAR_RESULT
+    AddItem ITEM_HM02, 1, VAR_RESULT
+    AddItem ITEM_HM03, 1, VAR_RESULT
+    AddItem ITEM_HM04, 1, VAR_RESULT
+    AddItem ITEM_HM05, 1, VAR_RESULT
+    AddItem ITEM_HM06, 1, VAR_RESULT
+    AddItem ITEM_HM07, 1, VAR_RESULT
+    AddItem ITEM_HM08, 1, VAR_RESULT
+    AddItem ITEM_SUPER_ROD, 1, VAR_RESULT
+    AddItem ITEM_BICYCLE, 1, VAR_RESULT
+    AddItem ITEM_MASTER_BALL, 999, VAR_RESULT
+    AddItem ITEM_MAX_REVIVE, 999, VAR_RESULT
+    AddItem ITEM_RARE_CANDY, 999, VAR_RESULT
+    AddItem ITEM_FULL_RESTORE, 999, VAR_RESULT
+    AddItem ITEM_MAX_ELIXIR, 999, VAR_RESULT
+    SetVar VAR_PLAYER_STARTER, SPECIES_CHIMCHAR
+    GivePokemon SPECIES_INFERNAPE, 100, 0, VAR_RESULT
+    GivePokemon SPECIES_STARAPTOR, 100, 0, VAR_RESULT
+    GivePokemon SPECIES_GARCHOMP, 100, 0, VAR_RESULT
+    GivePokemon SPECIES_ROSERADE, 100, 0, VAR_RESULT
+    GivePokemon SPECIES_FLOATZEL, 100, 0, VAR_RESULT
+    GivePokemon SPECIES_LUCARIO, 100, 0, VAR_RESULT
+    GivePokedex
+    FadeScreenOut
+    WaitFadeScreen
+    Warp 219, 0, 17, 17, 1
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
 
     .balign 4, 0
 TwinleafTownPlayerHouse2F_Movement_RivalEnterRoom:

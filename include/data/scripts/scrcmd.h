@@ -866,6 +866,7 @@ ScriptCommand(SCRCMD_CHECKOBTAINEDALLARCEUSPLATES,                         ScrCm
 ScriptCommand(SCRCMD_SETLEVEL,                                             ScrCmd_SetLevel)
 ScriptCommand(SCRCMD_CAMERATRANSLATION,                                    ScrCmd_CameraTranslation)
 ScriptCommand(SCRCMD_WAITCAMERATRANSLATION,                                ScrCmd_WaitCameraTranslation)
+ScriptCommand(SCRCMD_INITDAILYFEEBASRANDOMVALUES,                          ScrCmd_InitDailyFeebasRandomValues)
 
 // clang-format on
 

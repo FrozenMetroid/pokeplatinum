@@ -411,7 +411,7 @@ BOOL WildEncounters_TryFishingEncounter(FieldSystem *fieldSystem, enum Encounter
         int species;
         u8 maxLevel, minLevel;
 
-        LoadFeebasLevelRange(&maxLevel, &minLevel); // 10-20
+        LoadFeebasLevelRange(&maxLevel, &minLevel); // 20-30
         LoadFeebasFromNARC(&species);
 
         for (u8 i = 0; i < MAX_WATER_ENCOUNTERS; i++) { // guaranteed to find Feebas if the above checks pass.

@@ -499,7 +499,7 @@ static BOOL FishingTask_GenerateItem(FishingTask *fishingTask, PlayerAvatar *pla
     sub_02062A0C(playerMapObject, MAP_OBJ_UNK_A0_03); // makes the exclamation mark appear afaik
 
     static FishingItems sFishingItems[] = {
-        {ITEM_POKE_BALL,    30},
+        {ITEM_POKE_BALL,    255}, // will always default to Poké Ball if the random roll fails
         {ITEM_GREAT_BALL,   20},
         {ITEM_ULTRA_BALL,   10},
         {ITEM_STARDUST,     10},

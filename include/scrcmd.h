@@ -18,5 +18,6 @@ BOOL ScrCmd_CheckObtainedAllArceusPlates(ScriptContext *ctx);
 BOOL ScrCmd_SetLevel(ScriptContext *ctx);
 BOOL ScrCmd_CameraTranslation(ScriptContext *ctx);
 BOOL ScrCmd_WaitCameraTranslation(ScriptContext *ctx);
+BOOL ScrCmd_InitDailyFeebasRandomValues(ScriptContext *ctx);
 
 #endif // POKEPLATINUM_SCRCMD_H

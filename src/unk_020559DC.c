@@ -9,6 +9,7 @@
 #include "savedata/save_table.h"
 
 #include "berry_patch_manager.h"
+#include "feebas.h"
 #include "field_system.h"
 #include "inlines.h"
 #include "party.h"
@@ -120,6 +121,7 @@ static void sub_02055AC0(FieldSystem *fieldSystem, s32 daysPassed)
         SystemVars_InitDailyRandomLevel(fieldSystem->saveData);
     }
 
+    SaveData_DailyRandomizeFeebasValues(fieldSystem->saveData);
     SystemVars_UpdateVillaVisitor(fieldSystem->saveData);
     FieldSystem_ClearDailyHiddenItemFlags(fieldSystem);
     sub_0206C008(fieldSystem->saveData);

@@ -104,6 +104,7 @@ _0006:
     InitSizeContestRecord
     RandomizeJubilifeLottery
     InitDailyRandomLevel
+    InitDailyFeebasRandomValues
     SetFlag FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON
     SetFlag FLAG_HIDE_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_SAILOR_ELDRITCH
     SetFlag FLAG_HIDE_ROUTE_224_PROF_OAK

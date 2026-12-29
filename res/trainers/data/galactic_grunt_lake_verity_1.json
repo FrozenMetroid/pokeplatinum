@@ -21,6 +21,20 @@
             ],
             "iv_scale": 140,
             "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_MURKROW",
+            "form": 0,
+            "level": 38,
+            "item": null,
+            "moves": [
+                "MOVE_FEINT_ATTACK",
+                "MOVE_NIGHT_SHADE",
+                "MOVE_DRILL_PECK",
+                "MOVE_ASSURANCE"
+            ],
+            "iv_scale": 140,
+            "ball_seal": 0
         }
     ],
     "messages": [

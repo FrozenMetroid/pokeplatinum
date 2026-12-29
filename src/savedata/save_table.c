@@ -9,6 +9,7 @@
 #include "battle_regulation.h"
 #include "chatot_cry.h"
 #include "daycare_save.h"
+#include "feebas.h"
 #include "field_overworld_state.h"
 #include "game_records.h"
 #include "global_trade.h"
@@ -84,6 +85,7 @@ const SaveTableEntry gSaveTable[] = {
     { SAVE_TABLE_ENTRY_SENTENCE, SAVE_BLOCK_ID_NORMAL, (SaveEntrySizeFunc)Sentence_SaveSize, (SaveEntryInitFunc)SentenceSaveData_Init },
     { SAVE_TABLE_ENTRY_EMAIL, SAVE_BLOCK_ID_NORMAL, (SaveEntrySizeFunc)Email_SaveSize, (SaveEntryInitFunc)Email_Init },
     { SAVE_TABLE_ENTRY_WIFI_QUESTIONS, SAVE_BLOCK_ID_NORMAL, (SaveEntrySizeFunc)WiFiQuestion_SaveSize, (SaveEntryInitFunc)WiFiQuestion_Init },
+    { SAVE_TABLE_ENTRY_FEEBAS_RANDOMIZATION, SAVE_BLOCK_ID_NORMAL, (SaveEntrySizeFunc)Feebas_SaveSize, (SaveEntryInitFunc)Feebas_Init },
     { SAVE_TABLE_ENTRY_PC_BOXES, SAVE_BLOCK_ID_BOXES, (SaveEntrySizeFunc)PCBoxes_SaveSize, (SaveEntryInitFunc)PCBoxes_Init },
 };
 
@@ -173,3 +175,8 @@ void sub_020271A0(SaveData *saveData) {
 }
 
 #endif
+
+FeebasRandomization *SaveData_GetFeebasRandomization(SaveData *saveData)
+{
+    return SaveData_SaveTable(saveData, SAVE_TABLE_ENTRY_FEEBAS_RANDOMIZATION);
+}

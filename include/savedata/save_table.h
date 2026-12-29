@@ -7,6 +7,7 @@
 #include "struct_defs/tv.h"
 
 #include "battle_hall_win_records.h"
+#include "feebas.h"
 #include "hall_of_fame_entries.h"
 #include "mystery_gift.h"
 #include "pal_park_transfers.h"
@@ -126,5 +127,16 @@ BattleHallWinRecords *SaveData_BattleHallWinRecords(SaveData *saveData, enum Hea
  * @return Save-result opcode.
  */
 int SaveData_SaveBattleHallWinRecords(SaveData *saveData, BattleHallWinRecords *records);
+
+/**
+ * @brief Loads the FeebasRandomization sector of the save data.
+ *
+ * This routine does NOT perform any CRC on the sectors before loading them.
+ *
+ * @param saveData
+ * @return Address of the FeebasRandomization sector of the save data.
+ */
+
+struct FeebasRandomization *SaveData_GetFeebasRandomization(SaveData *saveData);
 
 #endif // POKEPLATINUM_SAVEDATA_LOAD_HELPERS_H

@@ -94,6 +94,10 @@ Thank you!
 
 # Battle Changes
 
+### Battle Features
+
+- Weathers in battle now have an icon in the move selection screen to remind players of the current weather when selecting a move
+
 ### Pokémon
 
 All Pokémon have received changes to any combination of their learnsets, Abilities, and/or stats.
@@ -314,6 +318,8 @@ Wild and Wonder Trade Pokémon will have randomly generated movesets based on wh
 - You can complete the Sinnoh regional Pokédex, but not the National Pokédex, through singleplayer, unless if you get lucky with Wonder Trading
 - Locations for the additional Pokémon in the regional Pokédex listed above
 - Honey Tree encounters' levels are randomized between 10 and 55 based on the number of Badges you currently have (see ``HoneyTree_GetLevel`` for the formula) and have a chance of evolving if the generated level meets their evolution level threshold
+- Feebas is now a guaranteed encounter on any Feebas tile rather than being a 50% encounter to remove time-wasting
+- Active Feebas tiles have been increased from 4 to 20 increase the chance of finding one and remove tedium
 - Other wild Pokémon locations are searchable in this repository for brevity...
 - Legendaries/Mythicals & Special Encounters:
     - Regi Trio (Regirock, Regice, Registeel)
@@ -354,3 +360,6 @@ Wild and Wonder Trade Pokémon will have randomly generated movesets based on wh
         - Gaspar the Haunter in Snowpoint City: level 40
         - Foppa the Magikarp on Route 226: level 35, perfect IVs
 - Warp pads are animated like HGSS
+- Galactic Grunts now have the same pre-battle animation as the commanders and Cyrus to better represent Team Galactic, like other evil team grunts in other games
+- Overworld TMs can be found in yellow Poké Balls
+- When fishing, if an encounter is not generated, there is a 10% chance (20% with Suction Cups or Sticky Hold on your first party Pokémon) that you will automatically reel in an item, such as a Poké Ball or Rare Candy. See `sFishingItems` for the items and their odds.

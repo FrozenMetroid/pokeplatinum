@@ -75,7 +75,7 @@
             "graphics_id": "OBJ_EVENT_GFX_GRUNT_M",
             "movement_type": "MOVEMENT_TYPE_LOOK_NORTH_AND_EAST",
             "trainer_type": "TRAINER_TYPE_NORMAL",
-            "hidden_flag": "0",
+            "hidden_flag": "FLAG_HIDE_LAKE_VALOR_GALACTIC",
             "script": "TRAINER_GALACTIC_GRUNT_LAKE_VALOR_1",
             "initial_dir": 0,
             "data": [
@@ -92,7 +92,7 @@
             "graphics_id": "OBJ_EVENT_GFX_GRUNT_F",
             "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH_AND_WEST",
             "trainer_type": "TRAINER_TYPE_NORMAL",
-            "hidden_flag": "0",
+            "hidden_flag": "FLAG_HIDE_LAKE_VALOR_GALACTIC",
             "script": "TRAINER_GALACTIC_GRUNT_LAKE_VALOR_3",
             "initial_dir": 1,
             "data": [
@@ -109,7 +109,7 @@
             "graphics_id": "OBJ_EVENT_GFX_GRUNT_M",
             "movement_type": "MOVEMENT_TYPE_LOOK_NORTH",
             "trainer_type": "TRAINER_TYPE_NORMAL",
-            "hidden_flag": "0",
+            "hidden_flag": "FLAG_HIDE_LAKE_VALOR_GALACTIC",
             "script": "TRAINER_GALACTIC_GRUNT_LAKE_VALOR_2",
             "initial_dir": 0,
             "data": [

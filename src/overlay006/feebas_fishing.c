@@ -5,6 +5,7 @@
 
 #include "field/field_system.h"
 
+#include "feebas.h"
 #include "heap.h"
 #include "inlines.h"
 #include "map_matrix.h"
@@ -12,11 +13,11 @@
 #include "record_mixed_rng.h"
 #include "unk_0205F180.h"
 
-// Calculates if the player is facing a Feebas tile, but exits early 50% of the time
-// to simulate Feebas having a 50% encounter rate.
+#define FEEBAS_ACTIVE_TILES 20 // upped from 4
+
 BOOL PlayerAvatar_IsFacingFeebasTile(FieldSystem *fieldSystem)
 {
-    u8 i;
+    u8 i, j, k;
     int numFishingtiles;
     int groupSize;
     u8 excessTiles;
@@ -24,9 +25,9 @@ BOOL PlayerAvatar_IsFacingFeebasTile(FieldSystem *fieldSystem)
     void *narcData;
     u16 *tileData;
     int mapCoordsSize;
-    int randTiles[4];
-    int feebasTileIndexes[4];
-    int feebasTileCoords[4];
+    int randTiles[FEEBAS_ACTIVE_TILES];
+    int feebasTileIndexes[FEEBAS_ACTIVE_TILES];
+    int feebasTileCoords[FEEBAS_ACTIVE_TILES];
     int facingTileCoord;
     BOOL isFeebasTile;
     u32 rand;
@@ -34,9 +35,10 @@ BOOL PlayerAvatar_IsFacingFeebasTile(FieldSystem *fieldSystem)
     int x, z;
 
     // 50% failure rate, responsible for the 50% encounter chance when on a Feebas tile
-    if (LCRNG_RandMod(2) == 0) {
-        return 0;
-    }
+    // REMOVED because fuck this
+    // if (LCRNG_RandMod(2) == 0) {
+    //     return 0;
+    // }
 
     rand = RecordMixedRNG_GetRand(SaveData_GetRecordMixedRNG(fieldSystem->saveData));
 
@@ -46,10 +48,22 @@ BOOL PlayerAvatar_IsFacingFeebasTile(FieldSystem *fieldSystem)
     mapMatrixWidth = MapMatrix_GetWidth(fieldSystem->mapMatrix);
     isFeebasTile = FALSE;
 
+    // first four random tiles are from record mixing
     randTiles[0] = (rand >> 24) & 0xff;
     randTiles[1] = (rand >> 16) & 0xff;
     randTiles[2] = (rand >> 8) & 0xff;
     randTiles[3] = rand & 0xff;
+
+    // remaining 16 slots are filled from global randomization that is done once per day
+    FeebasRandomization *feebas = SaveData_GetFeebasRandomization(fieldSystem->saveData);
+
+    for (i = 0; i < 4; i++) {
+        rand = feebas->randomValues[i];
+
+        for (j = 0; j < 4; j++) {
+            randTiles[4 + (i * 4) + j] = (rand >> (24 - (j * 8))) & 0xff;
+        }
+    }
 
     // The first 3 members of this narc are (2, 228, 300) from encounters_mt_coronet_b1f.json. They are u32, hence the cast to int
     narcData = NARC_AllocAtEndAndReadWholeMemberByIndexPair(NARC_INDEX_ARC__ENCDATA_EX, 1, HEAP_ID_FIELD1);
@@ -72,7 +86,7 @@ BOOL PlayerAvatar_IsFacingFeebasTile(FieldSystem *fieldSystem)
     excessTiles = numFishingtiles % 4;
     tileOverflow = 0;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < FEEBAS_ACTIVE_TILES; i++) {
         feebasTileIndexes[i] = groupSize * i + (randTiles[i] % groupSize) + tileOverflow;
         feebasTileCoords[i] = tileData[feebasTileIndexes[i]];
 
@@ -84,7 +98,7 @@ BOOL PlayerAvatar_IsFacingFeebasTile(FieldSystem *fieldSystem)
 
     facingTileCoord = (mapMatrixWidth * 32 * z) + x;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < FEEBAS_ACTIVE_TILES; i++) {
         if (feebasTileCoords[i] == facingTileCoord) {
             isFeebasTile = TRUE;
             break;
@@ -98,8 +112,8 @@ BOOL PlayerAvatar_IsFacingFeebasTile(FieldSystem *fieldSystem)
 
 void LoadFeebasLevelRange(u8 *maxLevel, u8 *minLevel)
 {
-    (*maxLevel) = 20;
-    (*minLevel) = 10;
+    (*maxLevel) = 30;
+    (*minLevel) = 20;
 }
 
 // I guess they didn't want to hardcode this...for some reason...
