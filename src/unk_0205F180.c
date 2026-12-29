@@ -317,9 +317,9 @@ static const Sound_TileBehaviorFootStep Sound_TileBehaviorFootStepData[] = {
     {TILE_BEHAVIOR_VERY_TALL_GRASS,     SEQ_SE_PL_ASHIOTO_GRASS}, // SEQ_SE_DP_KUSA plays in addition to this
     {TILE_BEHAVIOR_SAND,                SEQ_SE_PL_ASHIOTO_SAND},
     {TILE_BEHAVIOR_CAVE_FLOOR,          SEQ_SE_PL_ASHIOTO_CAVE},
-    {TILE_BEHAVIOR_FLAT_GRASS,          SEQ_SE_PL_ASHIOTO_GRASS}, // haven't defined this behavior on any maps because we can't edit map data in the decomp yet
-    {TILE_BEHAVIOR_METAL,               SEQ_SE_PL_ASHIOTO_METAL}, // haven't defined this behavior on any maps because we can't edit map data in the decomp yet
-    {TILE_BEHAVIOR_WOOD,                SEQ_SE_PL_ASHIOTO_WOOD}, // haven't defined this behavior on any maps because we can't edit map data in the decomp yet
+    {TILE_BEHAVIOR_FLAT_GRASS,          SEQ_SE_PL_ASHIOTO_GRASS},
+    {TILE_BEHAVIOR_METAL,               SEQ_SE_PL_ASHIOTO_METAL},
+    {TILE_BEHAVIOR_WOOD,                SEQ_SE_PL_ASHIOTO_WOOD},
     {TILE_BEHAVIOR_BRIDGE,              SEQ_SE_PL_ASHIOTO_WOOD}, // cycling road uses the bridge behavior and wood wouldn't make sense on it, but since you can only access the cycling road with the bicycle it works out since the sound effect is only used for walking
 };
 
@@ -379,14 +379,15 @@ static void PlayerAvatar_PlayWalkSE(PlayerAvatar *playerAvatar, FieldSystem *fie
     int moveState = Player_MoveState(playerAvatar);
     int avatarState = PlayerAvatar_MoveState(playerAvatar);
     u8 playerState = PlayerAvatar_GetPlayerState(playerAvatar);
+    u16 currentMapId = fieldSystem->location->mapId;
+    u16 seq = 0;
+    
     if (moveState == PLAYER_MOVE_STATE_NONE) {
         playerAvatar->stepsSE = 0;
     } else {
         playerAvatar->stepsSE = (playerAvatar->stepsSE + 1) & 1; // alternate between zero and one
     }
     if (playerAvatar->stepsSE == 0 && avatarState == AVATAR_MOVE_STATE_MOVING && playerState != PLAYER_STATE_CYCLING && playerState != PLAYER_STATE_SURFING) { // don't play the sound effect in you turn in place
-        u16 currentMapId = fieldSystem->location->mapId;
-        u16 seq = 0;
         if (currentMapId == MAP_HEADER_CANALAVE_CITY_GYM) {
             seq = SEQ_SE_PL_ASHIOTO_METAL; // entirely of canalave gym can play metal sound since the map is Weird
         } else {
