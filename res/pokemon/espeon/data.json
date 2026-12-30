@@ -101,7 +101,8 @@
             "MOVE_LAST_RESORT",
             "MOVE_TRICK",
             "MOVE_SWIFT",
-            "MOVE_MAGICAL_LEAF"
+            "MOVE_MAGICAL_LEAF",
+            "MOVE_YAWN"
         ]
     },
     "evolutions": [  ],

@@ -95,7 +95,8 @@
             "MOVE_LAST_RESORT",
             "MOVE_HEAT_WAVE",
             "MOVE_SWIFT",
-            "MOVE_FIRE_FANG"
+            "MOVE_FIRE_FANG",
+            "MOVE_YAWN"
         ]
     },
     "evolutions": [  ],

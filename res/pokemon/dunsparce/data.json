@@ -113,7 +113,8 @@
             "MOVE_ENDEAVOR",
             "MOVE_ANCIENT_POWER",
             "MOVE_ZEN_HEADBUTT",
-            "MOVE_LAST_RESORT"
+            "MOVE_LAST_RESORT",
+            "MOVE_YAWN"
         ],
         "egg_moves": [
             "MOVE_BIDE",

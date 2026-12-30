@@ -99,7 +99,8 @@
             "MOVE_SIGNAL_BEAM",
             "MOVE_LAST_RESORT",
             "MOVE_SWIFT",
-            "MOVE_ICE_FANG"
+            "MOVE_ICE_FANG",
+            "MOVE_YAWN"
         ]
     },
     "evolutions": [  ],

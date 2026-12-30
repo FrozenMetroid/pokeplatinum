@@ -121,7 +121,8 @@
             "MOVE_ENDEAVOR",
             "MOVE_OUTRAGE",
             "MOVE_SUCKER_PUNCH",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_YAWN"
         ],
         "egg_moves": [
             "MOVE_STOMP",

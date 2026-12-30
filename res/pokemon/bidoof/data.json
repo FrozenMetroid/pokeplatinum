@@ -99,7 +99,8 @@
             "MOVE_AQUA_TAIL",
             "MOVE_SNORE",
             "MOVE_LAST_RESORT",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_YAWN"
         ],
         "egg_moves": [
             "MOVE_QUICK_ATTACK",

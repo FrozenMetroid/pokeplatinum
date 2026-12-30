@@ -110,7 +110,8 @@
             "MOVE_SIGNAL_BEAM",
             "MOVE_ZEN_HEADBUTT",
             "MOVE_TRICK",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_YAWN"
         ],
         "egg_moves": [
             "MOVE_SAFEGUARD",

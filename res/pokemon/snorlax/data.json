@@ -114,7 +114,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_GUNK_SHOT",
             "MOVE_SEED_BOMB",
-            "MOVE_LAST_RESORT"
+            "MOVE_LAST_RESORT",
+            "MOVE_YAWN"
         ],
         "egg_moves": [
             "MOVE_LICK",

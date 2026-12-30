@@ -105,7 +105,8 @@
             "MOVE_SNORE",
             "MOVE_ANCIENT_POWER",
             "MOVE_EARTH_POWER",
-            "MOVE_BOUNCE"
+            "MOVE_BOUNCE",
+            "MOVE_YAWN"
         ],
         "egg_moves": [
             "MOVE_MAGNITUDE",

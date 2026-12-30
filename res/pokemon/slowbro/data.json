@@ -126,7 +126,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_IRON_DEFENSE",
             "MOVE_TRICK",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_YAWN"
         ]
     },
     "evolutions": [  ],

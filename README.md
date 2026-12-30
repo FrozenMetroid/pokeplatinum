@@ -364,8 +364,11 @@ Wild and Wonder Trade Pokémon will have randomly generated movesets based on wh
 - When fishing, if an encounter is not generated, there is a 10% chance (20% with Suction Cups or Sticky Hold on your first party Pokémon) that you will automatically reel in an item, such as a Poké Ball or Rare Candy. See `sFishingItems` for the items and their odds.
 - Move tutor moves now only require 1 or 2 shards of a single type
 - Additional move tutor moves have been added:
+    - Route 212
+        - Magical Leaf
     - Snowpoint City
         - Spikes
+        - Yawn
     - Survival Area
         - Fire Fang
         - Ice Fang

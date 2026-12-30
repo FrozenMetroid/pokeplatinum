@@ -88,7 +88,8 @@
             "MOVE_ROLLOUT",
             "MOVE_SNORE",
             "MOVE_EARTH_POWER",
-            "MOVE_HEAT_WAVE"
+            "MOVE_HEAT_WAVE",
+            "MOVE_YAWN"
         ],
         "egg_moves": [
             "MOVE_HOWL",

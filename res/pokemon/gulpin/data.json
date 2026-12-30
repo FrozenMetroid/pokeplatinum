@@ -99,7 +99,8 @@
             "MOVE_GASTRO_ACID",
             "MOVE_SNORE",
             "MOVE_GUNK_SHOT",
-            "MOVE_SEED_BOMB"
+            "MOVE_SEED_BOMB",
+            "MOVE_YAWN"
         ],
         "egg_moves": [
             "MOVE_DREAM_EATER",

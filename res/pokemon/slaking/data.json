@@ -116,7 +116,8 @@
             "MOVE_ICE_PUNCH",
             "MOVE_SNORE",
             "MOVE_GUNK_SHOT",
-            "MOVE_SUCKER_PUNCH"
+            "MOVE_SUCKER_PUNCH",
+            "MOVE_YAWN"
         ]
     },
     "evolutions": [  ],

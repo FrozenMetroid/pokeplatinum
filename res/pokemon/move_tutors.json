@@ -342,5 +342,13 @@
         "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
+    },
+    {
+        "move": "MOVE_YAWN",
+        "redCost": 0,
+        "blueCost": 0,
+        "yellowCost": 1,
+        "greenCost": 0,
+        "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     }
 ]

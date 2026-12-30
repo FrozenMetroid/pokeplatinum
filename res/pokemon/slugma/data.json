@@ -88,7 +88,8 @@
             "MOVE_ANCIENT_POWER",
             "MOVE_EARTH_POWER",
             "MOVE_IRON_DEFENSE",
-            "MOVE_HEAT_WAVE"
+            "MOVE_HEAT_WAVE",
+            "MOVE_YAWN"
         ],
         "egg_moves": [
             "MOVE_ACID_ARMOR",
