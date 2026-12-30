@@ -118,7 +118,8 @@
             "MOVE_SNORE",
             "MOVE_EARTH_POWER",
             "MOVE_KNOCK_OFF",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_SPIKES"
         ]
     },
     "evolutions": [  ],

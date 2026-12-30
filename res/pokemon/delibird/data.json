@@ -108,7 +108,8 @@
             "MOVE_ICE_BALL",
             "MOVE_ICE_SHARD",
             "MOVE_ICE_PUNCH",
-            "MOVE_FAKE_OUT"
+            "MOVE_FAKE_OUT",
+            "MOVE_SPIKES"
         ]
     },
     "evolutions": [  ],

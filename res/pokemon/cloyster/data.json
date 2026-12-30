@@ -94,7 +94,8 @@
             "MOVE_SNORE",
             "MOVE_SIGNAL_BEAM",
             "MOVE_IRON_DEFENSE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_SPIKES"
         ]
     },
     "evolutions": [  ],

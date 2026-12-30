@@ -271,8 +271,8 @@
     {
       "id": "SandgemTown_Text_BarryMomGiveParcel",
       "en_US": [
-        "Hiya, {STRVAR_1 3, 0, 0}!\n",
-        "Are you on your way out\f",
+        "Hiya, {STRVAR_1 3, 0, 0}!\r",
+        "Are you on your way out\n",
         "of Sandgem Town?\r",
         "You are? That’s great!\n",
         "I was just on my way to Jubilife City\f",

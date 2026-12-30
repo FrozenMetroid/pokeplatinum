@@ -10209,8 +10209,9 @@ static void BattleScript_GetExpTask(SysTask *task, void *inData)
             EmulatorLog("No more slots need EXP messages");
             #endif
         }
-        // redundant for the "else" case above but needed for the other two
-        mon = BattleSystem_GetPartyPokemon(data->battleSys, expBattler, slot);
+        if (slot < partyCount) {
+            mon = BattleSystem_GetPartyPokemon(data->battleSys, expBattler, slot);
+        }
     }
 
     if (slot == partyCount) { // if we've gone through every slot, end the sequence
@@ -10781,14 +10782,12 @@ static void BattleScript_GetExpTask(SysTask *task, void *inData)
         break;
 
     case SEQ_GET_EXP_DONE:
-        if (Text_IsPrinterActive(data->tmpData[GET_EXP_MSG_INDEX]) == FALSE) {
-            data->battleCtx->taskData = NULL;
-            Heap_Free(inData);
-            SysTask_Done(task);
-            #ifdef DEBUG_EXP_GAIN
-            EmulatorLog("Done with Get EXP sequence");
-            #endif
-        }
+        data->battleCtx->taskData = NULL;
+        Heap_Free(inData);
+        SysTask_Done(task);
+        #ifdef DEBUG_EXP_GAIN
+        EmulatorLog("Done with Get EXP sequence");
+        #endif
         break;
     }
 }

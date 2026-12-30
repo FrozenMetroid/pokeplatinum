@@ -101,7 +101,8 @@
             "MOVE_AIR_CUTTER",
             "MOVE_ENDEAVOR",
             "MOVE_SIGNAL_BEAM",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_SPIKES"
         ]
     },
     "evolutions": [  ],

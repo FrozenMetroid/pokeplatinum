@@ -90,7 +90,8 @@
         "by_tutor": [
             "MOVE_ROLLOUT",
             "MOVE_SNORE",
-            "MOVE_IRON_DEFENSE"
+            "MOVE_IRON_DEFENSE",
+            "MOVE_SPIKES"
         ],
         "egg_moves": [
             "MOVE_REFLECT",

@@ -109,7 +109,8 @@
             "MOVE_SPITE",
             "MOVE_SIGNAL_BEAM",
             "MOVE_TRICK",
-            "MOVE_SUCKER_PUNCH"
+            "MOVE_SUCKER_PUNCH",
+            "MOVE_SPIKES"
         ]
     },
     "evolutions": [  ],

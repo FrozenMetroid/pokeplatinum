@@ -1,17 +1,17 @@
 [
     {
         "move": "MOVE_DIVE",
-        "redCost": 2,
-        "blueCost": 4,
-        "yellowCost": 2,
+        "redCost": 0,
+        "blueCost": 1,
+        "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_MUD_SLAP",
-        "redCost": 4,
-        "blueCost": 4,
-        "yellowCost": 0,
+        "redCost": 0,
+        "blueCost": 0,
+        "yellowCost": 1,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
@@ -301,6 +301,14 @@
         "blueCost": 0,
         "yellowCost": 6,
         "greenCost": 2,
+        "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
+    },
+    {
+        "move": "MOVE_SPIKES",
+        "redCost": 0,
+        "blueCost": 0,
+        "yellowCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     }
 ]

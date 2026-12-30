@@ -98,7 +98,8 @@
             "MOVE_SNORE",
             "MOVE_ZEN_HEADBUTT",
             "MOVE_EARTH_POWER",
-            "MOVE_BOUNCE"
+            "MOVE_BOUNCE",
+            "MOVE_SPIKES"
         ]
     },
     "evolutions": [  ],
