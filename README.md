@@ -34,8 +34,7 @@ Thank you!
     - Trainers' Pokémon can have custom Poké Balls, Abilities, EVs, IVs, etc.
 - Most if not all Pokémon sprites in battle have been updated to use HeartGold/SoulSilver's and/or my own edits (e.g. improving Hoenn palettes)
 - Move reminder is accessible from the party menu outside of special situations
-- Footstep sounds for walking, running, metal, grass, wood, and caves from HeartGold and Soulsilver
-    - Metal has not been used yet
+- Footstep sounds for walking, running, metal, grass, wood, and caves from HeartGold and SoulSilver
 - Multiple Premier Balls when buying Poké Balls of any type
 - Shiny Charm
 - Catching Charm (raises catch rate by 20%)
