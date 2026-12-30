@@ -128,7 +128,8 @@
             "MOVE_HELPING_HAND",
             "MOVE_ENDEAVOR",
             "MOVE_ZEN_HEADBUTT",
-            "MOVE_LAST_RESORT"
+            "MOVE_LAST_RESORT",
+            "MOVE_HEAL_BELL"
         ]
     },
     "evolutions": [  ],

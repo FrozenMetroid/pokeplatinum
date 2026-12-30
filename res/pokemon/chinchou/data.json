@@ -91,7 +91,8 @@
             "MOVE_SNORE",
             "MOVE_SIGNAL_BEAM",
             "MOVE_BOUNCE",
-            "MOVE_SUCKER_PUNCH"
+            "MOVE_SUCKER_PUNCH",
+            "MOVE_HEAL_BELL"
         ],
         "egg_moves": [
             "MOVE_FLAIL",

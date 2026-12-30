@@ -126,7 +126,8 @@
             "MOVE_HEAT_WAVE",
             "MOVE_SWIFT",
             "MOVE_MAGICAL_LEAF",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_HEAL_BELL"
         ]
     },
     "evolutions": [  ],

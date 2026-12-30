@@ -102,7 +102,8 @@
             "MOVE_BOUNCE",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_LOW_KICK"
+            "MOVE_LOW_KICK",
+            "MOVE_HEAL_BELL"
         ],
         "egg_moves": [
             "MOVE_FAKE_TEARS",

@@ -116,7 +116,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_TRICK",
             "MOVE_SWIFT",
-            "MOVE_MAGICAL_LEAF"
+            "MOVE_MAGICAL_LEAF",
+            "MOVE_HEAL_BELL"
         ]
     },
     "evolutions": [  ],

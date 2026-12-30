@@ -107,7 +107,8 @@
             "MOVE_SUCKER_PUNCH",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_MAGICAL_LEAF"
+            "MOVE_MAGICAL_LEAF",
+            "MOVE_HEAL_BELL"
         ],
         "egg_moves": [
             "MOVE_SCREECH",

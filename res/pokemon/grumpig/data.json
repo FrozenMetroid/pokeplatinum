@@ -120,7 +120,8 @@
             "MOVE_BOUNCE",
             "MOVE_TRICK",
             "MOVE_SWIFT",
-            "MOVE_LOW_KICK"
+            "MOVE_LOW_KICK",
+            "MOVE_HEAL_BELL"
         ]
     },
     "evolutions": [  ],

@@ -98,7 +98,8 @@
             "MOVE_LAST_RESORT",
             "MOVE_SWIFT",
             "MOVE_THUNDER_FANG",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_HEAL_BELL"
         ]
     },
     "evolutions": [  ],

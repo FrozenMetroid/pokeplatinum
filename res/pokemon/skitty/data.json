@@ -103,7 +103,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_LAST_RESORT",
             "MOVE_SUCKER_PUNCH",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_HEAL_BELL"
         ],
         "egg_moves": [
             "MOVE_HELPING_HAND",

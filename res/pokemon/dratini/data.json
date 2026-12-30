@@ -96,7 +96,8 @@
             "MOVE_SNORE",
             "MOVE_OUTRAGE",
             "MOVE_TWISTER",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_HEAL_BELL"
         ],
         "egg_moves": [
             "MOVE_LIGHT_SCREEN",

@@ -99,7 +99,8 @@
             "MOVE_LAST_RESORT",
             "MOVE_SUCKER_PUNCH",
             "MOVE_SWIFT",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_HEAL_BELL"
         ]
     },
     "evolutions": [  ],

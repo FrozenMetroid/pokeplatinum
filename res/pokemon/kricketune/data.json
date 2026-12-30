@@ -95,7 +95,8 @@
             "MOVE_ENDEAVOR",
             "MOVE_KNOCK_OFF",
             "MOVE_UPROAR",
-            "MOVE_BUG_BITE"
+            "MOVE_BUG_BITE",
+            "MOVE_HEAL_BELL"
         ]
     },
     "evolutions": [  ],

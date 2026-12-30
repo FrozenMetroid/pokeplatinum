@@ -107,7 +107,8 @@
             "MOVE_TRICK",
             "MOVE_KNOCK_OFF",
             "MOVE_UPROAR",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_HEAL_BELL"
         ],
         "egg_moves": [
             "MOVE_DISABLE",

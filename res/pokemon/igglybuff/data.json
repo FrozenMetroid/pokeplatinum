@@ -93,7 +93,8 @@
             "MOVE_LAST_RESORT",
             "MOVE_BOUNCE",
             "MOVE_UPROAR",
-            "MOVE_MAGICAL_LEAF"
+            "MOVE_MAGICAL_LEAF",
+            "MOVE_HEAL_BELL"
         ],
         "egg_moves": [
             "MOVE_PERISH_SONG",

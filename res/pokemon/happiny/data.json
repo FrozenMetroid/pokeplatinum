@@ -93,7 +93,8 @@
             "MOVE_ENDEAVOR",
             "MOVE_ZEN_HEADBUTT",
             "MOVE_LAST_RESORT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_HEAL_BELL"
         ],
         "egg_moves": [
             "MOVE_PRESENT",

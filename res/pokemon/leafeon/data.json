@@ -103,7 +103,8 @@
             "MOVE_KNOCK_OFF",
             "MOVE_SWIFT",
             "MOVE_MAGICAL_LEAF",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_HEAL_BELL"
         ]
     },
     "evolutions": [  ],

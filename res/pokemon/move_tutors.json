@@ -366,5 +366,13 @@
         "yellowCost": 0,
         "greenCost": 1,
         "location": "TUTOR_LOCATION_ROUTE_212"
+    },
+    {
+        "move": "MOVE_HEAL_BELL",
+        "redCost": 0,
+        "blueCost": 0,
+        "yellowCost": 1,
+        "greenCost": 0,
+        "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     }
 ]

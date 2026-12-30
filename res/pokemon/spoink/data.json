@@ -103,7 +103,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_BOUNCE",
             "MOVE_TRICK",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_HEAL_BELL"
         ],
         "egg_moves": [
             "MOVE_FUTURE_SIGHT",
