@@ -84,7 +84,8 @@
             "MOVE_SNORE",
             "MOVE_SIGNAL_BEAM",
             "MOVE_ZEN_HEADBUTT",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_BUG_BITE"
         ],
         "egg_moves": [
             "MOVE_BATON_PASS",

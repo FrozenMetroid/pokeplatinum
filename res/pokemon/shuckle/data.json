@@ -93,7 +93,8 @@
             "MOVE_SNORE",
             "MOVE_HELPING_HAND",
             "MOVE_ANCIENT_POWER",
-            "MOVE_EARTH_POWER"
+            "MOVE_EARTH_POWER",
+            "MOVE_BUG_BITE"
         ],
         "egg_moves": [
             "MOVE_SWEET_SCENT",

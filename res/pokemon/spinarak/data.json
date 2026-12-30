@@ -86,7 +86,8 @@
         "by_tutor": [
             "MOVE_SIGNAL_BEAM",
             "MOVE_BOUNCE",
-            "MOVE_SUCKER_PUNCH"
+            "MOVE_SUCKER_PUNCH",
+            "MOVE_BUG_BITE"
         ],
         "egg_moves": [
             "MOVE_PSYBEAM",

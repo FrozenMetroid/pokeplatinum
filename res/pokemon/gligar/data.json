@@ -114,7 +114,10 @@
             "MOVE_KNOCK_OFF",
             "MOVE_SWIFT",
             "MOVE_SPIKES",
-            "MOVE_FIRE_FANG"
+            "MOVE_FIRE_FANG",
+            "MOVE_THUNDER_FANG",
+            "MOVE_ICE_FANG",
+            "MOVE_BUG_BITE"
         ],
         "egg_moves": [
             "MOVE_METAL_CLAW",

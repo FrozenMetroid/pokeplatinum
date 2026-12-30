@@ -103,7 +103,8 @@
             "MOVE_AIR_CUTTER",
             "MOVE_KNOCK_OFF",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_BUG_BITE"
         ],
         "egg_moves": [
             "MOVE_PSYBEAM",

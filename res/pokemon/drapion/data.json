@@ -112,7 +112,8 @@
             "MOVE_KNOCK_OFF",
             "MOVE_FIRE_FANG",
             "MOVE_THUNDER_FANG",
-            "MOVE_ICE_FANG"
+            "MOVE_ICE_FANG",
+            "MOVE_BUG_BITE"
         ]
     },
     "evolutions": [  ],

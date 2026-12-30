@@ -106,7 +106,8 @@
             "MOVE_METAL_CLAW",
             "MOVE_BUG_BITE",
             "MOVE_CROSS_POISON",
-            "MOVE_AGILITY"
+            "MOVE_AGILITY",
+            "MOVE_BUG_BITE"
         ]
     },
     "evolutions": [

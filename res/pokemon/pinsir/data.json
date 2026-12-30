@@ -108,7 +108,8 @@
             "MOVE_FEINT_ATTACK",
             "MOVE_QUICK_ATTACK",
             "MOVE_CLOSE_COMBAT",
-            "MOVE_FEINT"
+            "MOVE_FEINT",
+            "MOVE_BUG_BITE"
         ]
     },
     "evolutions": [  ],

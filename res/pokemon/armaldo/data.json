@@ -106,7 +106,8 @@
             "MOVE_EARTH_POWER",
             "MOVE_IRON_DEFENSE",
             "MOVE_KNOCK_OFF",
-            "MOVE_LOW_KICK"
+            "MOVE_LOW_KICK",
+            "MOVE_BUG_BITE"
         ]
     },
     "evolutions": [  ],

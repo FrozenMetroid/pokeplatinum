@@ -46,7 +46,8 @@
             "MOVE_MUD_SLAP",
             "MOVE_SNORE",
             "MOVE_ENDEAVOR",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_BUG_BITE"
         ]
     },
     "evolutions": [

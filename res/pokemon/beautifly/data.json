@@ -91,7 +91,8 @@
             "MOVE_AIR_CUTTER",
             "MOVE_SIGNAL_BEAM",
             "MOVE_TWISTER",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_BUG_BITE"
         ]
     },
     "evolutions": [  ],

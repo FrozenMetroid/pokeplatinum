@@ -103,7 +103,8 @@
             "MOVE_AIR_CUTTER",
             "MOVE_HELPING_HAND",
             "MOVE_ZEN_HEADBUTT",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_BUG_BITE"
         ],
         "egg_moves": [
             "MOVE_BATON_PASS",

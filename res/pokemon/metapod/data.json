@@ -40,7 +40,7 @@
             [ 15, "MOVE_BUG_BITE" ]
         ],
         "by_tm": [  ],
-        "by_tutor": [ "MOVE_IRON_DEFENSE" ]
+        "by_tutor": [ "MOVE_IRON_DEFENSE", "MOVE_BUG_BITE" ]
     },
     "evolutions": [
         [

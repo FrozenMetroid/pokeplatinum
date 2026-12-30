@@ -41,7 +41,7 @@
             [ 10, "MOVE_BUG_BITE" ]
         ],
         "by_tm": [  ],
-        "by_tutor": [  ]
+        "by_tutor": [ "MOVE_BUG_BITE" ]
     },
     "evolutions": [
         [

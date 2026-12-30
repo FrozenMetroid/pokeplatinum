@@ -107,7 +107,8 @@
             "MOVE_IRON_DEFENSE",
             "MOVE_HEAT_WAVE",
             "MOVE_UPROAR",
-            "MOVE_FIRE_FANG"
+            "MOVE_FIRE_FANG",
+            "MOVE_BUG_BITE"
         ]
     },
     "evolutions": [  ],

@@ -91,7 +91,8 @@
             "MOVE_ROLLOUT",
             "MOVE_SNORE",
             "MOVE_IRON_DEFENSE",
-            "MOVE_SPIKES"
+            "MOVE_SPIKES",
+            "MOVE_BUG_BITE"
         ],
         "egg_moves": [
             "MOVE_REFLECT",

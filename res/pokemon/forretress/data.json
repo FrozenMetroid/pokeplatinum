@@ -102,7 +102,8 @@
             "MOVE_SIGNAL_BEAM",
             "MOVE_IRON_DEFENSE",
             "MOVE_MAGNET_RISE",
-            "MOVE_SPIKES"
+            "MOVE_SPIKES",
+            "MOVE_BUG_BITE"
         ]
     },
     "evolutions": [  ],

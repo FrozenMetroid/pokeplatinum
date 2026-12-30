@@ -160,7 +160,8 @@
             "MOVE_THUNDER_FANG",
             "MOVE_MAGICAL_LEAF",
             "MOVE_YAWN",
-            "MOVE_LOW_KICK"
+            "MOVE_LOW_KICK",
+            "MOVE_BUG_BITE"
         ]
     },
     "evolutions": [  ],

@@ -45,7 +45,7 @@
             [ 15, "MOVE_HIDDEN_POWER" ]
         ],
         "by_tm": [  ],
-        "by_tutor": [ "MOVE_SNORE" ]
+        "by_tutor": [ "MOVE_SNORE", "MOVE_BUG_BITE" ]
     },
     "evolutions": [
         [

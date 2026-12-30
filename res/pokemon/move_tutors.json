@@ -358,5 +358,13 @@
         "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
+    },
+    {
+        "move": "MOVE_BUG_BITE",
+        "redCost": 0,
+        "blueCost": 0,
+        "yellowCost": 0,
+        "greenCost": 1,
+        "location": "TUTOR_LOCATION_ROUTE_212"
     }
 ]

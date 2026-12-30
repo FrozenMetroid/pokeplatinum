@@ -365,6 +365,7 @@ Wild and Wonder Trade Pokémon will have randomly generated movesets based on wh
 - Move tutor moves now only require 1 or 2 shards of a single type
 - Additional move tutor moves have been added:
     - Route 212
+        - Bug Bite
         - Low Kick
         - Magical Leaf
     - Snowpoint City
