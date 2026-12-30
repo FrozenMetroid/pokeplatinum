@@ -109,7 +109,8 @@
             "MOVE_SEED_BOMB",
             "MOVE_LAST_RESORT",
             "MOVE_SWIFT",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_CRUNCH",

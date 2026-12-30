@@ -112,7 +112,8 @@
             "MOVE_GUNK_SHOT",
             "MOVE_BOUNCE",
             "MOVE_KNOCK_OFF",
-            "MOVE_SUCKER_PUNCH"
+            "MOVE_SUCKER_PUNCH",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_ME_FIRST",

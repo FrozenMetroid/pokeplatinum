@@ -106,7 +106,8 @@
             "MOVE_UPROAR",
             "MOVE_FIRE_FANG",
             "MOVE_THUNDER_FANG",
-            "MOVE_ICE_FANG"
+            "MOVE_ICE_FANG",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [

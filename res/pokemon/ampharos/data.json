@@ -102,7 +102,8 @@
             "MOVE_OUTRAGE",
             "MOVE_SIGNAL_BEAM",
             "MOVE_MAGNET_RISE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

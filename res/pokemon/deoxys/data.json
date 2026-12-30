@@ -123,7 +123,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_TRICK",
             "MOVE_KNOCK_OFF",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

@@ -103,7 +103,8 @@
             "MOVE_AQUA_TAIL",
             "MOVE_SNORE",
             "MOVE_SWIFT",
-            "MOVE_ICE_FANG"
+            "MOVE_ICE_FANG",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

@@ -119,7 +119,8 @@
             "MOVE_OUTRAGE",
             "MOVE_ANCIENT_POWER",
             "MOVE_UPROAR",
-            "MOVE_ICE_FANG"
+            "MOVE_ICE_FANG",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

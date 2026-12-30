@@ -91,7 +91,8 @@
             "MOVE_SIGNAL_BEAM",
             "MOVE_MAGNET_RISE",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_KARATE_CHOP",

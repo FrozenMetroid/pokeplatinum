@@ -110,7 +110,8 @@
             "MOVE_SNORE",
             "MOVE_HEAT_WAVE",
             "MOVE_SWIFT",
-            "MOVE_FIRE_FANG"
+            "MOVE_FIRE_FANG",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

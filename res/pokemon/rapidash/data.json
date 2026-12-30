@@ -88,7 +88,8 @@
             "MOVE_SNORE",
             "MOVE_BOUNCE",
             "MOVE_HEAT_WAVE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

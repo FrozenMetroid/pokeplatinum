@@ -93,7 +93,8 @@
             "MOVE_ENDEAVOR",
             "MOVE_KNOCK_OFF",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

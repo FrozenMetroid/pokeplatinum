@@ -101,7 +101,8 @@
             "MOVE_VACUUM_WAVE",
             "MOVE_IRON_DEFENSE",
             "MOVE_KNOCK_OFF",
-            "MOVE_SPIKES"
+            "MOVE_SPIKES",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_HARDEN",

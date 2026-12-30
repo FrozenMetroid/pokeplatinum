@@ -99,7 +99,8 @@
             "MOVE_SPITE",
             "MOVE_ANCIENT_POWER",
             "MOVE_UPROAR",
-            "MOVE_ICE_FANG"
+            "MOVE_ICE_FANG",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_CRUNCH",

@@ -122,7 +122,8 @@
             "MOVE_SNORE",
             "MOVE_SPITE",
             "MOVE_KNOCK_OFF",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

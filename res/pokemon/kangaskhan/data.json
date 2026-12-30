@@ -122,7 +122,8 @@
             "MOVE_OUTRAGE",
             "MOVE_SUCKER_PUNCH",
             "MOVE_UPROAR",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_STOMP",

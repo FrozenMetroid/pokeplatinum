@@ -94,7 +94,8 @@
             "MOVE_ICY_WIND",
             "MOVE_SNORE",
             "MOVE_HELPING_HAND",
-            "MOVE_BOUNCE"
+            "MOVE_BOUNCE",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

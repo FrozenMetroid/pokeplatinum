@@ -107,7 +107,8 @@
             "MOVE_GUNK_SHOT",
             "MOVE_SEED_BOMB",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_ROCK_SLIDE",

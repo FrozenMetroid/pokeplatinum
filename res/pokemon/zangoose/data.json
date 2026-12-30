@@ -117,7 +117,8 @@
             "MOVE_ENDEAVOR",
             "MOVE_LAST_RESORT",
             "MOVE_KNOCK_OFF",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_FLAIL",

@@ -76,7 +76,8 @@
             "MOVE_HELPING_HAND",
             "MOVE_VACUUM_WAVE",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_RAPID_SPIN",

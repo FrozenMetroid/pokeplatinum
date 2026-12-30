@@ -120,7 +120,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_TRICK",
             "MOVE_KNOCK_OFF",
-            "MOVE_SUCKER_PUNCH"
+            "MOVE_SUCKER_PUNCH",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_PSYCH_UP",

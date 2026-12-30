@@ -120,7 +120,8 @@
             "MOVE_VACUUM_WAVE",
             "MOVE_IRON_DEFENSE",
             "MOVE_MAGNET_RISE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

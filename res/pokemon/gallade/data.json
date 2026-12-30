@@ -135,7 +135,8 @@
             "MOVE_TRICK",
             "MOVE_KNOCK_OFF",
             "MOVE_SWIFT",
-            "MOVE_MAGICAL_LEAF"
+            "MOVE_MAGICAL_LEAF",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

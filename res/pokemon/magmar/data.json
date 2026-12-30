@@ -92,7 +92,8 @@
             "MOVE_FIRE_PUNCH",
             "MOVE_SNORE",
             "MOVE_HELPING_HAND",
-            "MOVE_HEAT_WAVE"
+            "MOVE_HEAT_WAVE",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [

@@ -101,7 +101,8 @@
             "MOVE_LAST_RESORT",
             "MOVE_BOUNCE",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_FAKE_TEARS",

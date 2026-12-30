@@ -118,7 +118,8 @@
             "MOVE_LAST_RESORT",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

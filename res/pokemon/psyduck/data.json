@@ -101,7 +101,8 @@
             "MOVE_SIGNAL_BEAM",
             "MOVE_ZEN_HEADBUTT",
             "MOVE_SWIFT",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_HYPNOSIS",

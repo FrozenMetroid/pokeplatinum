@@ -109,7 +109,8 @@
             "MOVE_HELPING_HAND",
             "MOVE_SIGNAL_BEAM",
             "MOVE_MAGNET_RISE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

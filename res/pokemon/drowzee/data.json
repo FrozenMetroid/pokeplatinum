@@ -100,7 +100,8 @@
             "MOVE_ICE_PUNCH",
             "MOVE_SIGNAL_BEAM",
             "MOVE_ZEN_HEADBUTT",
-            "MOVE_TRICK"
+            "MOVE_TRICK",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_BARRIER",

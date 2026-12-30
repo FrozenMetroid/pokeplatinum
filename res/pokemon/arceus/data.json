@@ -159,7 +159,8 @@
             "MOVE_ICE_FANG",
             "MOVE_THUNDER_FANG",
             "MOVE_MAGICAL_LEAF",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

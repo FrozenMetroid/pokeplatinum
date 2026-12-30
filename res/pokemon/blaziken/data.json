@@ -116,7 +116,8 @@
             "MOVE_BOUNCE",
             "MOVE_HEAT_WAVE",
             "MOVE_KNOCK_OFF",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ],

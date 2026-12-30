@@ -107,7 +107,8 @@
             "MOVE_LAST_RESORT",
             "MOVE_FIRE_FANG",
             "MOVE_ICE_FANG",
-            "MOVE_THUNDER_FANG"
+            "MOVE_THUNDER_FANG",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_METRONOME",

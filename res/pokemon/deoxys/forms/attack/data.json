@@ -118,7 +118,8 @@
             "MOVE_SNORE",
             "MOVE_SIGNAL_BEAM",
             "MOVE_ZEN_HEADBUTT",
-            "MOVE_TRICK"
+            "MOVE_TRICK",
+            "MOVE_LOW_KICK"
         ]
     },
     "evolutions": [  ]

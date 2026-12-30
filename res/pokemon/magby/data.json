@@ -86,7 +86,8 @@
             "MOVE_SNORE",
             "MOVE_HELPING_HAND",
             "MOVE_HEAT_WAVE",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_LOW_KICK"
         ],
         "egg_moves": [
             "MOVE_KARATE_CHOP",
