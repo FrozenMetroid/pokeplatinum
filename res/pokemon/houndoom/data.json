@@ -101,7 +101,9 @@
             "MOVE_HEAT_WAVE",
             "MOVE_SUCKER_PUNCH",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_FIRE_FANG",
+            "MOVE_THUNDER_FANG"
         ]
     },
     "evolutions": [  ],

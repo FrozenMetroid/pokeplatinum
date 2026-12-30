@@ -100,7 +100,9 @@
             "MOVE_EARTH_POWER",
             "MOVE_TWISTER",
             "MOVE_SWIFT",
-            "MOVE_SPIKES"
+            "MOVE_SPIKES",
+            "MOVE_FIRE_FANG",
+            "MOVE_THUNDER_FANG"
         ]
     },
     "evolutions": [

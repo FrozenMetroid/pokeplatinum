@@ -85,7 +85,8 @@
             "MOVE_ROLLOUT",
             "MOVE_SNORE",
             "MOVE_SPITE",
-            "MOVE_SPIKES"
+            "MOVE_SPIKES",
+            "MOVE_ICE_FANG"
         ],
         "egg_moves": [
             "MOVE_BLOCK",

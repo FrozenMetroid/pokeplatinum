@@ -110,7 +110,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_BOUNCE",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_ICE_FANG"
         ]
     },
     "evolutions": [  ],

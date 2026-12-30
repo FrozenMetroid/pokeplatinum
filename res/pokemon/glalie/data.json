@@ -101,7 +101,8 @@
             "MOVE_SNORE",
             "MOVE_SPITE",
             "MOVE_SIGNAL_BEAM",
-            "MOVE_SPIKES"
+            "MOVE_SPIKES",
+            "MOVE_ICE_FANG"
         ]
     },
     "evolutions": [  ],

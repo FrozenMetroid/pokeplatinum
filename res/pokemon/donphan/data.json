@@ -107,7 +107,9 @@
             "MOVE_SEED_BOMB",
             "MOVE_IRON_DEFENSE",
             "MOVE_BOUNCE",
-            "MOVE_KNOCK_OFF"
+            "MOVE_KNOCK_OFF",
+            "MOVE_FIRE_FANG",
+            "MOVE_THUNDER_FANG"
         ]
     },
     "evolutions": [  ],

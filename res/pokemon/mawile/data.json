@@ -114,7 +114,10 @@
             "MOVE_IRON_DEFENSE",
             "MOVE_MAGNET_RISE",
             "MOVE_KNOCK_OFF",
-            "MOVE_SUCKER_PUNCH"
+            "MOVE_SUCKER_PUNCH",
+            "MOVE_FIRE_FANG",
+            "MOVE_ICE_FANG",
+            "MOVE_THUNDER_FANG"
         ],
         "egg_moves": [
             "MOVE_SWORDS_DANCE",

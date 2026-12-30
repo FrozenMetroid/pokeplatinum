@@ -106,7 +106,8 @@
             "MOVE_EARTH_POWER",
             "MOVE_IRON_DEFENSE",
             "MOVE_HEAT_WAVE",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_FIRE_FANG"
         ]
     },
     "evolutions": [  ],

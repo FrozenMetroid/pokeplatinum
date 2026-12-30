@@ -189,7 +189,9 @@
             "MOVE_SUCKER_PUNCH",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_SPIKES"
+            "MOVE_SPIKES",
+            "MOVE_FIRE_FANG",
+            "MOVE_ICE_FANG"
         ]
     },
     "evolutions": [  ],

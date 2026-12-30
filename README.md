@@ -362,3 +362,11 @@ Wild and Wonder Trade Pokémon will have randomly generated movesets based on wh
 - Galactic Grunts now have the same pre-battle animation as the commanders and Cyrus to better represent Team Galactic, like other evil team grunts in other games
 - Overworld TMs can be found in yellow Poké Balls
 - When fishing, if an encounter is not generated, there is a 10% chance (20% with Suction Cups or Sticky Hold on your first party Pokémon) that you will automatically reel in an item, such as a Poké Ball or Rare Candy. See `sFishingItems` for the items and their odds.
+- Move tutor moves now only require 1 or 2 shards of a single type
+- Additional move tutor moves have been added:
+    - Snowpoint City
+        - Spikes
+    - Survival Area
+        - Fire Fang
+        - Ice Fang
+        - Thunder Fang

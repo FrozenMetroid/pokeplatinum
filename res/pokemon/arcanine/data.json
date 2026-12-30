@@ -96,7 +96,9 @@
             "MOVE_SNORE",
             "MOVE_HELPING_HAND",
             "MOVE_HEAT_WAVE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_FIRE_FANG",
+            "MOVE_THUNDER_FANG"
         ]
     },
     "evolutions": [  ],

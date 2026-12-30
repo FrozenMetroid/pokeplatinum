@@ -91,7 +91,10 @@
             "MOVE_SNORE",
             "MOVE_SPITE",
             "MOVE_SUCKER_PUNCH",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_FIRE_FANG",
+            "MOVE_ICE_FANG",
+            "MOVE_THUNDER_FANG"
         ],
         "egg_moves": [
             "MOVE_ASTONISH",

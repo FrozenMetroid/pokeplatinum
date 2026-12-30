@@ -93,7 +93,9 @@
             "MOVE_OUTRAGE",
             "MOVE_ZEN_HEADBUTT",
             "MOVE_TWISTER",
-            "MOVE_IRON_DEFENSE"
+            "MOVE_IRON_DEFENSE",
+            "MOVE_FIRE_FANG",
+            "MOVE_THUNDER_FANG"
         ]
     },
     "evolutions": [

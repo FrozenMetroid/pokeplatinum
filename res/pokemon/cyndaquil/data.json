@@ -88,7 +88,8 @@
             "MOVE_ROLLOUT",
             "MOVE_SNORE",
             "MOVE_HEAT_WAVE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_FIRE_FANG"
         ],
         "egg_moves": [
             "MOVE_FURY_SWIPES",

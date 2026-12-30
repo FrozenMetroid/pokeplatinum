@@ -10,39 +10,39 @@
     {
         "move": "MOVE_MUD_SLAP",
         "redCost": 0,
-        "blueCost": 0,
-        "yellowCost": 1,
+        "blueCost": 1,
+        "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_FURY_CUTTER",
         "redCost": 0,
-        "blueCost": 8,
+        "blueCost": 0,
         "yellowCost": 0,
-        "greenCost": 0,
+        "greenCost": 1,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_ICY_WIND",
         "redCost": 0,
-        "blueCost": 6,
+        "blueCost": 1,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_ROLLOUT",
-        "redCost": 4,
-        "blueCost": 2,
+        "redCost": 0,
+        "blueCost": 0,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_THUNDER_PUNCH",
         "redCost": 2,
-        "blueCost": 6,
+        "blueCost": 0,
         "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
@@ -50,14 +50,14 @@
     {
         "move": "MOVE_FIRE_PUNCH",
         "redCost": 2,
-        "blueCost": 6,
+        "blueCost": 0,
         "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_SUPERPOWER",
-        "redCost": 8,
+        "redCost": 2,
         "blueCost": 0,
         "yellowCost": 0,
         "greenCost": 0,
@@ -66,177 +66,177 @@
     {
         "move": "MOVE_ICE_PUNCH",
         "redCost": 2,
-        "blueCost": 6,
+        "blueCost": 0,
         "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_IRON_HEAD",
-        "redCost": 6,
+        "redCost": 1,
         "blueCost": 0,
-        "yellowCost": 2,
+        "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_AQUA_TAIL",
-        "redCost": 6,
+        "redCost": 2,
         "blueCost": 0,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_OMINOUS_WIND",
         "redCost": 0,
-        "blueCost": 6,
+        "blueCost": 1,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_GASTRO_ACID",
-        "redCost": 4,
+        "redCost": 0,
         "blueCost": 0,
-        "yellowCost": 2,
-        "greenCost": 2,
+        "yellowCost": 1,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_SNORE",
-        "redCost": 2,
+        "redCost": 0,
         "blueCost": 0,
-        "yellowCost": 4,
-        "greenCost": 2,
+        "yellowCost": 0,
+        "greenCost": 1,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     },
     {
         "move": "MOVE_SPITE",
         "redCost": 0,
         "blueCost": 0,
-        "yellowCost": 8,
+        "yellowCost": 1,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     },
     {
         "move": "MOVE_AIR_CUTTER",
-        "redCost": 2,
-        "blueCost": 4,
+        "redCost": 1,
+        "blueCost": 0,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_HELPING_HAND",
-        "redCost": 2,
+        "redCost": 0,
         "blueCost": 0,
-        "yellowCost": 4,
-        "greenCost": 2,
+        "yellowCost": 1,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     },
     {
         "move": "MOVE_ENDEAVOR",
-        "redCost": 4,
-        "blueCost": 0,
-        "yellowCost": 4,
+        "redCost": 1,
+        "blueCost": 1,
+        "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_OUTRAGE",
-        "redCost": 6,
-        "blueCost": 0,
-        "yellowCost": 2,
+        "redCost": 1,
+        "blueCost": 1,
+        "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_ANCIENT_POWER",
-        "redCost": 6,
-        "blueCost": 0,
+        "redCost": 0,
+        "blueCost": 1,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_SYNTHESIS",
         "redCost": 0,
         "blueCost": 0,
-        "yellowCost": 2,
-        "greenCost": 6,
+        "yellowCost": 1,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     },
     {
         "move": "MOVE_SIGNAL_BEAM",
-        "redCost": 2,
-        "blueCost": 2,
-        "yellowCost": 2,
-        "greenCost": 2,
+        "redCost": 1,
+        "blueCost": 0,
+        "yellowCost": 0,
+        "greenCost": 1,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_ZEN_HEADBUTT",
-        "redCost": 0,
-        "blueCost": 4,
-        "yellowCost": 4,
+        "redCost": 2,
+        "blueCost": 0,
+        "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_VACUUM_WAVE",
-        "redCost": 2,
-        "blueCost": 4,
+        "redCost": 0,
+        "blueCost": 1,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_EARTH_POWER",
-        "redCost": 6,
-        "blueCost": 0,
+        "redCost": 0,
+        "blueCost": 2,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_GUNK_SHOT",
-        "redCost": 4,
-        "blueCost": 2,
+        "redCost": 2,
+        "blueCost": 0,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_TWISTER",
-        "redCost": 6,
+        "redCost": 0,
         "blueCost": 0,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 1,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_SEED_BOMB",
-        "redCost": 4,
+        "redCost": 1,
         "blueCost": 0,
         "yellowCost": 0,
-        "greenCost": 4,
+        "greenCost": 1,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_IRON_DEFENSE",
-        "redCost": 4,
-        "blueCost": 2,
-        "yellowCost": 2,
+        "redCost": 0,
+        "blueCost": 0,
+        "yellowCost": 1,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_MAGNET_RISE",
         "redCost": 0,
-        "blueCost": 2,
-        "yellowCost": 4,
-        "greenCost": 2,
+        "blueCost": 0,
+        "yellowCost": 1,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     },
     {
@@ -244,37 +244,37 @@
         "redCost": 0,
         "blueCost": 0,
         "yellowCost": 0,
-        "greenCost": 8,
+        "greenCost": 1,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     },
     {
         "move": "MOVE_BOUNCE",
-        "redCost": 4,
-        "blueCost": 0,
-        "yellowCost": 2,
-        "greenCost": 2,
+        "redCost": 0,
+        "blueCost": 1,
+        "yellowCost": 0,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_TRICK",
         "redCost": 0,
-        "blueCost": 4,
-        "yellowCost": 4,
+        "blueCost": 0,
+        "yellowCost": 1,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_HEAT_WAVE",
-        "redCost": 4,
-        "blueCost": 2,
+        "redCost": 2,
+        "blueCost": 0,
         "yellowCost": 0,
-        "greenCost": 2,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     },
     {
         "move": "MOVE_KNOCK_OFF",
-        "redCost": 4,
-        "blueCost": 4,
+        "redCost": 0,
+        "blueCost": 1,
         "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
@@ -282,25 +282,25 @@
     {
         "move": "MOVE_SUCKER_PUNCH",
         "redCost": 0,
-        "blueCost": 6,
-        "yellowCost": 2,
+        "blueCost": 1,
+        "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_ROUTE_212"
     },
     {
         "move": "MOVE_SWIFT",
-        "redCost": 0,
-        "blueCost": 2,
-        "yellowCost": 2,
-        "greenCost": 4,
+        "redCost": 1,
+        "blueCost": 0,
+        "yellowCost": 0,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     },
     {
         "move": "MOVE_UPROAR",
-        "redCost": 0,
+        "redCost": 1,
         "blueCost": 0,
-        "yellowCost": 6,
-        "greenCost": 2,
+        "yellowCost": 0,
+        "greenCost": 0,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     },
     {
@@ -310,5 +310,29 @@
         "yellowCost": 2,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
+    },
+    {
+        "move": "MOVE_THUNDER_FANG",
+        "redCost": 1,
+        "blueCost": 0,
+        "yellowCost": 0,
+        "greenCost": 0,
+        "location": "TUTOR_LOCATION_SURVIVAL_AREA"
+    },
+    {
+        "move": "MOVE_FIRE_FANG",
+        "redCost": 1,
+        "blueCost": 0,
+        "yellowCost": 0,
+        "greenCost": 0,
+        "location": "TUTOR_LOCATION_SURVIVAL_AREA"
+    },
+    {
+        "move": "MOVE_ICE_FANG",
+        "redCost": 1,
+        "blueCost": 0,
+        "yellowCost": 0,
+        "greenCost": 0,
+        "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     }
 ]

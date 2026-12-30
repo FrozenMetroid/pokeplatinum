@@ -109,7 +109,10 @@
             "MOVE_ENDEAVOR",
             "MOVE_ANCIENT_POWER",
             "MOVE_EARTH_POWER",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_FIRE_FANG",
+            "MOVE_ICE_FANG",
+            "MOVE_THUNDER_FANG"
         ],
         "egg_moves": [
             "MOVE_CRUNCH",

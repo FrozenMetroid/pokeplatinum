@@ -154,7 +154,9 @@
             "MOVE_TRICK",
             "MOVE_HEAT_WAVE",
             "MOVE_SWIFT",
-            "MOVE_SPIKES"
+            "MOVE_SPIKES",
+            "MOVE_FIRE_FANG",
+            "MOVE_ICE_FANG"
         ]
     },
     "evolutions": [  ],

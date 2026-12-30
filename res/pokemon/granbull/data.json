@@ -113,7 +113,10 @@
             "MOVE_SUPERPOWER",
             "MOVE_ICE_PUNCH",
             "MOVE_SNORE",
-            "MOVE_LAST_RESORT"
+            "MOVE_LAST_RESORT",
+            "MOVE_FIRE_FANG",
+            "MOVE_ICE_FANG",
+            "MOVE_THUNDER_FANG"
         ]
     },
     "evolutions": [  ],
