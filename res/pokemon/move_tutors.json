@@ -334,5 +334,13 @@
         "yellowCost": 0,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SURVIVAL_AREA"
+    },
+    {
+        "move": "MOVE_MAGICAL_LEAF",
+        "redCost": 0,
+        "blueCost": 1,
+        "yellowCost": 0,
+        "greenCost": 0,
+        "location": "TUTOR_LOCATION_ROUTE_212"
     }
 ]

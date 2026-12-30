@@ -102,7 +102,8 @@
             "MOVE_SNORE",
             "MOVE_SYNTHESIS",
             "MOVE_SEED_BOMB",
-            "MOVE_KNOCK_OFF"
+            "MOVE_KNOCK_OFF",
+            "MOVE_MAGICAL_LEAF"
         ],
         "egg_moves": [
             "MOVE_SLEEP_POWDER",

@@ -110,7 +110,8 @@
             "MOVE_SPITE",
             "MOVE_SYNTHESIS",
             "MOVE_SEED_BOMB",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_MAGICAL_LEAF"
         ]
     },
     "evolutions": [

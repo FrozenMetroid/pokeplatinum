@@ -117,7 +117,8 @@
             "MOVE_ENDEAVOR",
             "MOVE_LAST_RESORT",
             "MOVE_BOUNCE",
-            "MOVE_KNOCK_OFF"
+            "MOVE_KNOCK_OFF",
+            "MOVE_MAGICAL_LEAF"
         ]
     },
     "evolutions": [  ],

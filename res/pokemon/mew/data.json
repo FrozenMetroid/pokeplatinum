@@ -191,7 +191,8 @@
             "MOVE_UPROAR",
             "MOVE_SPIKES",
             "MOVE_FIRE_FANG",
-            "MOVE_ICE_FANG"
+            "MOVE_ICE_FANG",
+            "MOVE_MAGICAL_LEAF"
         ]
     },
     "evolutions": [  ],

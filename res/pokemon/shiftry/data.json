@@ -126,7 +126,8 @@
             "MOVE_BOUNCE",
             "MOVE_KNOCK_OFF",
             "MOVE_SUCKER_PUNCH",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_MAGICAL_LEAF"
         ]
     },
     "evolutions": [  ],

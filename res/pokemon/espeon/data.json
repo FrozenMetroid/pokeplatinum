@@ -100,7 +100,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_LAST_RESORT",
             "MOVE_TRICK",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_MAGICAL_LEAF"
         ]
     },
     "evolutions": [  ],

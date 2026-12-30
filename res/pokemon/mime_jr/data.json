@@ -111,7 +111,8 @@
             "MOVE_HELPING_HAND",
             "MOVE_SIGNAL_BEAM",
             "MOVE_TRICK",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_MAGICAL_LEAF"
         ],
         "egg_moves": [
             "MOVE_FUTURE_SIGHT",

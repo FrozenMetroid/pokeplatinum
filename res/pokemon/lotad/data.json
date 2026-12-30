@@ -90,7 +90,8 @@
             "MOVE_SYNTHESIS",
             "MOVE_ZEN_HEADBUTT",
             "MOVE_SEED_BOMB",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_MAGICAL_LEAF"
         ],
         "egg_moves": [
             "MOVE_SYNTHESIS",

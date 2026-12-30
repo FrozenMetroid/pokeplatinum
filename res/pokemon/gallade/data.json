@@ -134,7 +134,8 @@
             "MOVE_VACUUM_WAVE",
             "MOVE_TRICK",
             "MOVE_KNOCK_OFF",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_MAGICAL_LEAF"
         ]
     },
     "evolutions": [  ],

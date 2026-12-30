@@ -103,7 +103,10 @@
             "MOVE_ICE_PUNCH",
             "MOVE_SNORE",
             "MOVE_ZEN_HEADBUTT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_FIRE_FANG",
+            "MOVE_THUNDER_FANG",
+            "MOVE_ICE_FANG"
         ]
     },
     "evolutions": [
