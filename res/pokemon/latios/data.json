@@ -122,7 +122,8 @@
             "MOVE_LAST_RESORT",
             "MOVE_TRICK",
             "MOVE_SWIFT",
-            "MOVE_MAGIC_COAT"
+            "MOVE_MAGIC_COAT",
+            "MOVE_TAILWIND"
         ]
     },
     "evolutions": [  ],

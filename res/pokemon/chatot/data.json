@@ -96,7 +96,8 @@
             "MOVE_NIGHT_SHADE",
             "MOVE_AGILITY",
             "MOVE_NASTY_PLOT",
-            "MOVE_SUPERSONIC"
+            "MOVE_SUPERSONIC",
+            "MOVE_TAILWIND"
         ]
     },
     "evolutions": [  ],

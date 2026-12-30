@@ -92,7 +92,8 @@
             "MOVE_TWISTER",
             "MOVE_KNOCK_OFF",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_MIST",

@@ -117,7 +117,8 @@
             "MOVE_FIRE_FANG",
             "MOVE_THUNDER_FANG",
             "MOVE_ICE_FANG",
-            "MOVE_BUG_BITE"
+            "MOVE_BUG_BITE",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_METAL_CLAW",

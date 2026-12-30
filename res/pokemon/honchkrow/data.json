@@ -112,7 +112,8 @@
             "MOVE_SUCKER_PUNCH",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_ICY_WIND"
+            "MOVE_ICY_WIND",
+            "MOVE_TAILWIND"
         ]
     },
     "evolutions": [  ],

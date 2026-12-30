@@ -105,7 +105,8 @@
             "MOVE_GUNK_SHOT",
             "MOVE_SEED_BOMB",
             "MOVE_BOUNCE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_TWISTER",

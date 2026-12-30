@@ -90,7 +90,8 @@
             "MOVE_AIR_CUTTER",
             "MOVE_HELPING_HAND",
             "MOVE_BOUNCE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_TWISTER",

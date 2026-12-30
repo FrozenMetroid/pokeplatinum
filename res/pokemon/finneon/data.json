@@ -98,7 +98,8 @@
             "MOVE_AIR_CUTTER",
             "MOVE_TWISTER",
             "MOVE_BOUNCE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_SWEET_KISS",

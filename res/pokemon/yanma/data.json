@@ -100,7 +100,8 @@
             "MOVE_SIGNAL_BEAM",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_BUG_BITE"
+            "MOVE_BUG_BITE",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_WHIRLWIND",

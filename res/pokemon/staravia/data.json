@@ -86,7 +86,8 @@
             "MOVE_ENDEAVOR",
             "MOVE_TWISTER",
             "MOVE_HEAT_WAVE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_TAILWIND"
         ]
     },
     "evolutions": [

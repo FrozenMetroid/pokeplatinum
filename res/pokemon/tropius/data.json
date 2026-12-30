@@ -106,7 +106,8 @@
             "MOVE_OUTRAGE",
             "MOVE_SYNTHESIS",
             "MOVE_TWISTER",
-            "MOVE_MAGICAL_LEAF"
+            "MOVE_MAGICAL_LEAF",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_HEADBUTT",

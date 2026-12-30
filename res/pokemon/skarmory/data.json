@@ -107,7 +107,8 @@
             "MOVE_TWISTER",
             "MOVE_IRON_DEFENSE",
             "MOVE_SWIFT",
-            "MOVE_SPIKES"
+            "MOVE_SPIKES",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_DRILL_PECK",

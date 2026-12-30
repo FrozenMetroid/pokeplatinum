@@ -372,6 +372,7 @@ Wild and Wonder Trade Pokémon will have randomly generated movesets based on wh
         - Heal Bell
         - Magical Coat
         - Spikes
+        - Tailwind
         - Yawn
     - Survival Area
         - Fire Fang

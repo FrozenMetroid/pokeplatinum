@@ -88,7 +88,8 @@
             "MOVE_KNOCK_OFF",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_LOW_KICK"
+            "MOVE_LOW_KICK",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_QUICK_ATTACK",

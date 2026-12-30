@@ -106,7 +106,8 @@
             "MOVE_SIGNAL_BEAM",
             "MOVE_ZEN_HEADBUTT",
             "MOVE_SWIFT",
-            "MOVE_BUG_BITE"
+            "MOVE_BUG_BITE",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_BATON_PASS",

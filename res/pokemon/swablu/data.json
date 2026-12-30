@@ -96,7 +96,8 @@
             "MOVE_HEAT_WAVE",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_HEAL_BELL"
+            "MOVE_HEAL_BELL",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_AGILITY",

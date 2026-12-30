@@ -97,7 +97,8 @@
             "MOVE_HEAT_WAVE",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_MAGIC_COAT"
+            "MOVE_MAGIC_COAT",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_MIRROR_MOVE",

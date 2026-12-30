@@ -109,7 +109,8 @@
             "MOVE_SEED_BOMB",
             "MOVE_KNOCK_OFF",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_TAILWIND"
         ]
     },
     "evolutions": [  ],

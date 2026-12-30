@@ -122,7 +122,8 @@
             "MOVE_MAGICAL_LEAF",
             "MOVE_YAWN",
             "MOVE_HEAL_BELL",
-            "MOVE_MAGIC_COAT"
+            "MOVE_MAGIC_COAT",
+            "MOVE_TAILWIND"
         ]
     },
     "evolutions": [

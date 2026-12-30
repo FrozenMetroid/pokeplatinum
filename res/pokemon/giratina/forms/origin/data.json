@@ -119,7 +119,8 @@
             "MOVE_EARTH_POWER",
             "MOVE_TWISTER",
             "MOVE_SWIFT",
-            "MOVE_MAGIC_COAT"
+            "MOVE_MAGIC_COAT",
+            "MOVE_TAILWIND"
         ]
     },
     "evolutions": [  ]

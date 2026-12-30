@@ -103,7 +103,8 @@
             "MOVE_IRON_DEFENSE",
             "MOVE_KNOCK_OFF",
             "MOVE_SWIFT",
-            "MOVE_BUG_BITE"
+            "MOVE_BUG_BITE",
+            "MOVE_TAILWIND"
         ]
     },
     "evolutions": [  ],

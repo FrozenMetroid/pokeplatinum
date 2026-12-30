@@ -102,7 +102,8 @@
             "MOVE_HEAT_WAVE",
             "MOVE_SUCKER_PUNCH",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_TAILWIND"
         ],
         "egg_moves": [
             "MOVE_WHIRLWIND",

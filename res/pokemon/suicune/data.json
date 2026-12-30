@@ -104,7 +104,8 @@
             "MOVE_SNORE",
             "MOVE_SIGNAL_BEAM",
             "MOVE_SWIFT",
-            "MOVE_ICE_FANG"
+            "MOVE_ICE_FANG",
+            "MOVE_TAILWIND"
         ]
     },
     "evolutions": [  ],
