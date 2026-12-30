@@ -120,7 +120,8 @@
             "MOVE_TWISTER",
             "MOVE_SWIFT",
             "MOVE_MAGIC_COAT",
-            "MOVE_TAILWIND"
+            "MOVE_TAILWIND",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ],

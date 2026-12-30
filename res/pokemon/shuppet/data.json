@@ -104,7 +104,8 @@
             "MOVE_TRICK",
             "MOVE_KNOCK_OFF",
             "MOVE_SUCKER_PUNCH",
-            "MOVE_MAGIC_COAT"
+            "MOVE_MAGIC_COAT",
+            "MOVE_PAIN_SPLIT"
         ],
         "egg_moves": [
             "MOVE_DISABLE",

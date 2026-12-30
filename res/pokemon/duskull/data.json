@@ -99,7 +99,8 @@
             "MOVE_SNORE",
             "MOVE_SPITE",
             "MOVE_TRICK",
-            "MOVE_SUCKER_PUNCH"
+            "MOVE_SUCKER_PUNCH",
+            "MOVE_PAIN_SPLIT"
         ],
         "egg_moves": [
             "MOVE_IMPRISON",

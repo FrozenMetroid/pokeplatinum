@@ -88,7 +88,8 @@
             "MOVE_SPITE",
             "MOVE_ZEN_HEADBUTT",
             "MOVE_HEAT_WAVE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_PAIN_SPLIT"
         ],
         "egg_moves": [
             "MOVE_FEINT_ATTACK",

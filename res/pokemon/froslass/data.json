@@ -111,7 +111,8 @@
             "MOVE_TRICK",
             "MOVE_SUCKER_PUNCH",
             "MOVE_SPIKES",
-            "MOVE_ICE_FANG"
+            "MOVE_ICE_FANG",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ],

@@ -111,7 +111,8 @@
             "MOVE_EARTH_POWER",
             "MOVE_IRON_DEFENSE",
             "MOVE_MAGNET_RISE",
-            "MOVE_MAGIC_COAT"
+            "MOVE_MAGIC_COAT",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ],

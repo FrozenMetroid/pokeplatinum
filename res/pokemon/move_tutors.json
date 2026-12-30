@@ -390,5 +390,13 @@
         "yellowCost": 2,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
+    },
+    {
+        "move": "MOVE_PAIN_SPLIT",
+        "redCost": 0,
+        "blueCost": 0,
+        "yellowCost": 0,
+        "greenCost": 1,
+        "location": "TUTOR_LOCATION_SURVIVAL_AREA"
     }
 ]

@@ -117,7 +117,8 @@
             "MOVE_TRICK",
             "MOVE_SWIFT",
             "MOVE_LOW_KICK",
-            "MOVE_MAGIC_COAT"
+            "MOVE_MAGIC_COAT",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ],

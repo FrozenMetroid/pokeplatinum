@@ -137,7 +137,8 @@
             "MOVE_SWIFT",
             "MOVE_MAGICAL_LEAF",
             "MOVE_LOW_KICK",
-            "MOVE_MAGIC_COAT"
+            "MOVE_MAGIC_COAT",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ],

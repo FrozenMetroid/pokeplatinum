@@ -103,7 +103,8 @@
             "MOVE_KNOCK_OFF",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_SPIKES"
+            "MOVE_SPIKES",
+            "MOVE_PAIN_SPLIT"
         ],
         "egg_moves": [
             "MOVE_SPITE",

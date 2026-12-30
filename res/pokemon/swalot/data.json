@@ -107,7 +107,8 @@
             "MOVE_SNORE",
             "MOVE_GUNK_SHOT",
             "MOVE_SEED_BOMB",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ],

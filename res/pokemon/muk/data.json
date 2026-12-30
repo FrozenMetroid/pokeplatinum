@@ -107,7 +107,8 @@
             "MOVE_FIRE_PUNCH",
             "MOVE_ICE_PUNCH",
             "MOVE_SNORE",
-            "MOVE_GUNK_SHOT"
+            "MOVE_GUNK_SHOT",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ],

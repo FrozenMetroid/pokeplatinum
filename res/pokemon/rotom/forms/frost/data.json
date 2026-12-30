@@ -100,7 +100,8 @@
             "MOVE_TRICK",
             "MOVE_SUCKER_PUNCH",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ]

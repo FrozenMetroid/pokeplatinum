@@ -107,7 +107,8 @@
             "MOVE_SUCKER_PUNCH",
             "MOVE_SWIFT",
             "MOVE_MAGIC_COAT",
-            "MOVE_TAILWIND"
+            "MOVE_TAILWIND",
+            "MOVE_PAIN_SPLIT"
         ],
         "egg_moves": [
             "MOVE_HAZE",

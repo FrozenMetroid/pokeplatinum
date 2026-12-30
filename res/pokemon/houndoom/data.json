@@ -103,7 +103,8 @@
             "MOVE_SWIFT",
             "MOVE_UPROAR",
             "MOVE_FIRE_FANG",
-            "MOVE_THUNDER_FANG"
+            "MOVE_THUNDER_FANG",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ],

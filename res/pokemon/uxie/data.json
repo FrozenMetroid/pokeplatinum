@@ -112,7 +112,8 @@
             "MOVE_SWIFT",
             "MOVE_YAWN",
             "MOVE_HEAL_BELL",
-            "MOVE_MAGIC_COAT"
+            "MOVE_MAGIC_COAT",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ],

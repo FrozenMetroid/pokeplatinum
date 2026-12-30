@@ -91,7 +91,8 @@
             "MOVE_ROLLOUT",
             "MOVE_SNORE",
             "MOVE_SPITE",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_PAIN_SPLIT"
         ],
         "egg_moves": [
             "MOVE_SCREECH",

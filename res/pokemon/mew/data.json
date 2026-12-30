@@ -198,7 +198,8 @@
             "MOVE_BUG_BITE",
             "MOVE_HEAL_BELL",
             "MOVE_MAGIC_COAT",
-            "MOVE_TAILWIND"
+            "MOVE_TAILWIND",
+            "MOVE_PAIN_SPLIT"
         ]
     },
     "evolutions": [  ],

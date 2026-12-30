@@ -371,6 +371,7 @@ Wild and Wonder Trade Pokémon will have randomly generated movesets based on wh
     - Snowpoint City
         - Heal Bell
         - Magical Coat
+        - Pain Split
         - Spikes
         - Tailwind
         - Yawn
