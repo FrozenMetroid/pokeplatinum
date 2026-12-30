@@ -108,7 +108,8 @@
             "MOVE_TRICK",
             "MOVE_KNOCK_OFF",
             "MOVE_SUCKER_PUNCH",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_MAGIC_COAT"
         ],
         "egg_moves": [
             "MOVE_MEMENTO",

@@ -103,7 +103,8 @@
             "MOVE_SWIFT",
             "MOVE_UPROAR",
             "MOVE_LOW_KICK",
-            "MOVE_HEAL_BELL"
+            "MOVE_HEAL_BELL",
+            "MOVE_MAGIC_COAT"
         ],
         "egg_moves": [
             "MOVE_FAKE_TEARS",

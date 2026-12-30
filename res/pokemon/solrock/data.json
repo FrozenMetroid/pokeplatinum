@@ -115,7 +115,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_EARTH_POWER",
             "MOVE_IRON_DEFENSE",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_MAGIC_COAT"
         ]
     },
     "evolutions": [  ],

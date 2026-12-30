@@ -162,7 +162,8 @@
             "MOVE_YAWN",
             "MOVE_LOW_KICK",
             "MOVE_BUG_BITE",
-            "MOVE_HEAL_BELL"
+            "MOVE_HEAL_BELL",
+            "MOVE_MAGIC_COAT"
         ]
     },
     "evolutions": [  ],

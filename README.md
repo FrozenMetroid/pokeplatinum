@@ -370,6 +370,7 @@ Wild and Wonder Trade Pokémon will have randomly generated movesets based on wh
         - Magical Leaf
     - Snowpoint City
         - Heal Bell
+        - Magical Coat
         - Spikes
         - Yawn
     - Survival Area

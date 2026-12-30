@@ -114,7 +114,8 @@
             "MOVE_ANCIENT_POWER",
             "MOVE_ZEN_HEADBUTT",
             "MOVE_LAST_RESORT",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_MAGIC_COAT"
         ],
         "egg_moves": [
             "MOVE_BIDE",

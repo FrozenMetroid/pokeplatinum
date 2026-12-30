@@ -119,7 +119,8 @@
             "MOVE_BOUNCE",
             "MOVE_KNOCK_OFF",
             "MOVE_MAGICAL_LEAF",
-            "MOVE_HEAL_BELL"
+            "MOVE_HEAL_BELL",
+            "MOVE_MAGIC_COAT"
         ]
     },
     "evolutions": [  ],

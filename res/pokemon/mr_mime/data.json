@@ -121,7 +121,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_IRON_DEFENSE",
             "MOVE_TRICK",
-            "MOVE_MAGICAL_LEAF"
+            "MOVE_MAGICAL_LEAF",
+            "MOVE_MAGIC_COAT"
         ],
         "egg_moves": [
             "MOVE_FUTURE_SIGHT",

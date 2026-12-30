@@ -112,7 +112,8 @@
             "MOVE_SUCKER_PUNCH",
             "MOVE_SWIFT",
             "MOVE_UPROAR",
-            "MOVE_LOW_KICK"
+            "MOVE_LOW_KICK",
+            "MOVE_MAGIC_COAT"
         ],
         "egg_moves": [
             "MOVE_TAKE_DOWN",

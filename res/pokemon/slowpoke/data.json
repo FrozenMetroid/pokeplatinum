@@ -111,7 +111,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_TRICK",
             "MOVE_SWIFT",
-            "MOVE_YAWN"
+            "MOVE_YAWN",
+            "MOVE_MAGIC_COAT"
         ],
         "egg_moves": [
             "MOVE_SAFEGUARD",

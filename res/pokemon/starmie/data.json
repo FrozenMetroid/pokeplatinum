@@ -101,7 +101,8 @@
             "MOVE_SIGNAL_BEAM",
             "MOVE_TWISTER",
             "MOVE_TRICK",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_MAGIC_COAT"
         ]
     },
     "evolutions": [  ],

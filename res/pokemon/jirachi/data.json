@@ -118,7 +118,8 @@
             "MOVE_LAST_RESORT",
             "MOVE_TRICK",
             "MOVE_SWIFT",
-            "MOVE_UPROAR"
+            "MOVE_UPROAR",
+            "MOVE_MAGIC_COAT"
         ]
     },
     "evolutions": [  ],

@@ -90,7 +90,8 @@
             "MOVE_SIGNAL_BEAM",
             "MOVE_MAGNET_RISE",
             "MOVE_SUCKER_PUNCH",
-            "MOVE_SWIFT"
+            "MOVE_SWIFT",
+            "MOVE_MAGIC_COAT"
         ]
     },
     "evolutions": [

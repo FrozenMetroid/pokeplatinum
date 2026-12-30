@@ -374,5 +374,21 @@
         "yellowCost": 1,
         "greenCost": 0,
         "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
+    },
+    {
+        "move": "MOVE_MAGIC_COAT",
+        "redCost": 0,
+        "blueCost": 0,
+        "yellowCost": 2,
+        "greenCost": 0,
+        "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
+    },
+    {
+        "move": "MOVE_TAILWIND",
+        "redCost": 0,
+        "blueCost": 0,
+        "yellowCost": 2,
+        "greenCost": 0,
+        "location": "TUTOR_LOCATION_SNOWPOINT_CITY"
     }
 ]

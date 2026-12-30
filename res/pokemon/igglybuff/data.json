@@ -94,7 +94,8 @@
             "MOVE_BOUNCE",
             "MOVE_UPROAR",
             "MOVE_MAGICAL_LEAF",
-            "MOVE_HEAL_BELL"
+            "MOVE_HEAL_BELL",
+            "MOVE_MAGIC_COAT"
         ],
         "egg_moves": [
             "MOVE_PERISH_SONG",

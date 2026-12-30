@@ -104,7 +104,8 @@
             "MOVE_BOUNCE",
             "MOVE_TRICK",
             "MOVE_SWIFT",
-            "MOVE_HEAL_BELL"
+            "MOVE_HEAL_BELL",
+            "MOVE_MAGIC_COAT"
         ],
         "egg_moves": [
             "MOVE_FUTURE_SIGHT",

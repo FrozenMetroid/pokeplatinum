@@ -101,7 +101,8 @@
             "MOVE_ZEN_HEADBUTT",
             "MOVE_TRICK",
             "MOVE_UPROAR",
-            "MOVE_HEAL_BELL"
+            "MOVE_HEAL_BELL",
+            "MOVE_MAGIC_COAT"
         ],
         "egg_moves": [
             "MOVE_MEDITATE",

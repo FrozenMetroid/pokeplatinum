@@ -119,7 +119,8 @@
             "MOVE_SWIFT",
             "MOVE_UPROAR",
             "MOVE_MAGICAL_LEAF",
-            "MOVE_HEAL_BELL"
+            "MOVE_HEAL_BELL",
+            "MOVE_MAGIC_COAT"
         ]
     },
     "evolutions": [  ],

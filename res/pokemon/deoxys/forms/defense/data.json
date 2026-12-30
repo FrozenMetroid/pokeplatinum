@@ -124,7 +124,8 @@
             "MOVE_TRICK",
             "MOVE_KNOCK_OFF",
             "MOVE_SPIKES",
-            "MOVE_LOW_KICK"
+            "MOVE_LOW_KICK",
+            "MOVE_MAGIC_COAT"
         ]
     },
     "evolutions": [  ]

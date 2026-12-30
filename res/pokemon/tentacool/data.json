@@ -90,7 +90,8 @@
             "MOVE_DIVE",
             "MOVE_ICY_WIND",
             "MOVE_SNORE",
-            "MOVE_KNOCK_OFF"
+            "MOVE_KNOCK_OFF",
+            "MOVE_MAGIC_COAT"
         ],
         "egg_moves": [
             "MOVE_AURORA_BEAM",
